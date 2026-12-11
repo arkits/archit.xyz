@@ -3,6 +3,22 @@ title: "Stuff that I've worked on"
 layout: "projects"
 intro: "Things I've built across web, games, tooling, and data visualization. Most started because something annoyed me or looked fun to take apart."
 projects:
+  - name: "moonlight-rs"
+    year: "2026"
+    status: "wip"
+    tagline: "Moonlight game-streaming client and Sunshine-compatible host in Rust."
+    description: "A gpui desktop client with hardware decoding and zero-copy rendering, plus a host that streams to moonlight-qt, the mobile apps, or any browser over WebRTC. Client and host share one Rust implementation of the GameStream protocol, with no moonlight-common-c."
+    highlights:
+      - "Vectorised Reed-Solomon FEC (NEON, AVX2, SSSE3): parity for a 4K60 frame went from 4.3 ms to 0.10 ms."
+      - "Loss recovery without keyframes on NVENC, x264, AMF, Quick Sync and VideoToolbox."
+    tech: ["Rust", "gpui", "VideoToolbox", "FFmpeg", "NVENC", "WebRTC"]
+    links:
+      - label: "docs"
+        url: "https://arkits.github.io/moonlight-rs/"
+      - label: "github"
+        url: "https://github.com/arkits/moonlight-rs"
+      - label: "blog post"
+        url: "/posts/moonlight-rs"
   - name: "tagore"
     year: "2026"
     status: "wip"
