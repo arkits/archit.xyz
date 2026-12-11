@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>moonlight-rs workspace: client and host share one protocol implementation</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a8f98"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#202124"/>
+
+  <!-- client -->
+  <rect x="30" y="40" width="270" height="260" rx="10" fill="#26282c" stroke="#5b8def" stroke-width="2"/>
+  <text x="50" y="74" fill="#5b8def" font-size="18" font-weight="700">moonlight</text>
+  <text x="50" y="96" fill="#a0a4ab" font-size="13">client app</text>
+  <g fill="#e6e6e6" font-size="14">
+    <text x="50" y="136">gpui desktop UI</text>
+    <text x="50" y="164">mDNS, Wake-on-LAN</text>
+    <text x="50" y="192">VideoToolbox / FFmpeg</text>
+    <text x="50" y="212" fill="#a0a4ab" font-size="13">  hardware decode</text>
+    <text x="50" y="240">zero-copy surfaces</text>
+    <text x="50" y="268">SDL3 gamepads</text>
+  </g>
+
+  <!-- host -->
+  <rect x="660" y="40" width="270" height="260" rx="10" fill="#26282c" stroke="#6aa84f" stroke-width="2"/>
+  <text x="680" y="74" fill="#6aa84f" font-size="18" font-weight="700">moonlight-host</text>
+  <text x="680" y="96" fill="#a0a4ab" font-size="13">CLI + desktop app</text>
+  <g fill="#e6e6e6" font-size="14">
+    <text x="680" y="136">screen capture</text>
+    <text x="680" y="164">NVENC, AMF, QSV,</text>
+    <text x="680" y="184">VideoToolbox, x264</text>
+    <text x="680" y="212">input injection</text>
+    <text x="680" y="240">virtual gamepads</text>
+    <text x="680" y="268">WebRTC (str0m)</text>
+  </g>
+
+  <!-- shared -->
+  <rect x="340" y="20" width="280" height="300" rx="10" fill="#2b2520" stroke="#e0803f" stroke-width="2"/>
+  <text x="360" y="54" fill="#e0803f" font-size="18" font-weight="700">shared protocol</text>
+  <text x="360" y="76" fill="#a0a4ab" font-size="13">moonlight-common + -stream</text>
+  <g fill="#e6e6e6" font-size="14">
+    <text x="360" y="114">pairing, both sides</text>
+    <text x="360" y="142">encrypted RTSP</text>
+    <text x="360" y="170">ENet control, AES-GCM</text>
+    <text x="360" y="198">RTP video</text>
+    <text x="360" y="218" fill="#a0a4ab" font-size="13">  + Reed-Solomon FEC</text>
+    <text x="360" y="246">Opus audio + 4+2 FEC</text>
+    <text x="360" y="274">input packets</text>
+  </g>
+  <text x="360" y="304" fill="#a0a4ab" font-size="12">sans-IO, tested in memory</text>
+
+  <line x1="302" y1="170" x2="336" y2="170" stroke="#8a8f98" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="658" y1="170" x2="624" y2="170" stroke="#8a8f98" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- peers -->
+  <line x1="165" y1="302" x2="165" y2="376" stroke="#8a8f98" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="175" y="344" fill="#a0a4ab" font-size="12">GameStream</text>
+  <rect x="30" y="380" width="270" height="110" rx="10" fill="none" stroke="#3a3d42" stroke-width="2"/>
+  <text x="50" y="410" fill="#a0a4ab" font-size="13">streams from</text>
+  <g fill="#e6e6e6" font-size="14">
+    <text x="50" y="436">Sunshine</text>
+    <text x="50" y="458">GeForce Experience</text>
+    <text x="50" y="480">moonlight-host</text>
+  </g>
+
+  <line x1="795" y1="376" x2="795" y2="302" stroke="#8a8f98" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="805" y="344" fill="#a0a4ab" font-size="12">GameStream / WebRTC</text>
+  <rect x="660" y="380" width="270" height="110" rx="10" fill="none" stroke="#3a3d42" stroke-width="2"/>
+  <text x="680" y="410" fill="#a0a4ab" font-size="13">serves</text>
+  <g fill="#e6e6e6" font-size="14">
+    <text x="680" y="436">moonlight-qt, phone apps</text>
+    <text x="680" y="458">the moonlight client</text>
+    <text x="680" y="480">any browser</text>
+  </g>
+
+  <text x="480" y="420" fill="#a0a4ab" font-size="13" text-anchor="middle">one implementation,</text>
+  <text x="480" y="440" fill="#a0a4ab" font-size="13" text-anchor="middle">no moonlight-common-c</text>
+</svg>

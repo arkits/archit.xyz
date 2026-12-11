@@ -512,3 +512,33 @@ img {
     grid-column: auto;
   }
 }
+
+.post-content figure {
+  margin: 2rem 0;
+}
+
+.post-content figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+.post-content figure figcaption {
+  background: none;
+  color: inherit;
+  font-size: 0.85rem;
+  opacity: 0.6;
+  text-align: center;
+  margin-top: 0.6rem;
+  padding: 0;
+}
+
+.post-content figure.wide {
+  width: min(960px, calc(100vw - 32px));
+  max-width: none;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}

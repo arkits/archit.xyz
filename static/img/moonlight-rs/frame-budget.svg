@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 270" width="960" height="270" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>Where one 1440p60 frame spends its time, capture to decoded</title>
+  <rect width="960" height="270" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">One 1440p60 frame, capture to decoded: 17.4 ms</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">80 Mbps, HEVC, host and client on one M3 Pro over loopback</text>
+
+  <!-- scale: 900px = 17.4 ms -> 51.72 px/ms ; start x=30 -->
+  <!-- encode 14 ms = 724 ; transport 1.1 ms = 57 ; decode 2.3 ms = 119 -->
+  <rect x="30" y="100" width="722" height="56" rx="4" fill="#6b6f76"/>
+  <rect x="754" y="100" width="55" height="56" fill="#e0803f"/>
+  <rect x="811" y="100" width="119" height="56" rx="4" fill="#6b6f76"/>
+
+  <text x="50" y="134" fill="#ffffff" font-size="15" font-weight="700">hardware encode, about 14 ms</text>
+  <text x="870" y="134" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">decode</text>
+
+  <line x1="781" y1="158" x2="781" y2="190" stroke="#e0803f" stroke-width="2"/>
+  <text x="781" y="210" fill="#e6e6e6" font-size="14" text-anchor="middle">everything else: about 1.1 ms</text>
+  <text x="781" y="230" fill="#a0a4ab" font-size="12" text-anchor="middle">packetize, FEC, paced send, reassembly</text>
+  <text x="870" y="86" fill="#a0a4ab" font-size="13" text-anchor="middle">2.3 ms</text>
+</svg>

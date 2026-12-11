@@ -23,7 +23,7 @@ Six days later, [arkits/moonlight-rs](https://github.com/arkits/moonlight-rs) ha
 - **`moonlight`**, a desktop client built on [gpui](https://gpui.rs). It streams from Sunshine, GeForce Experience, or its own host, with hardware decoding and zero-copy rendering.
 - **`moonlight-host`**, a Sunshine-compatible host. moonlight-qt and the phone apps can connect to it, and so can any web browser over WebRTC.
 
-{{< image src="/img/moonlight-rs-hosts.jpg" alt="The moonlight-rs client listing a host ready to pair and an offline host it can wake" position="center" >}}
+{{< figure src="/img/moonlight-rs/client-hosts.jpg" class="wide" alt="The moonlight-rs client listing a host ready to pair and an offline host it can wake" caption="The client's computers screen. Each host gets one card and one next action: pair, open, resume or wake." >}}
 
 I wrote almost none of the code. Claude Code did. Of the 61 non-merge commits, 56 carry an Opus 5.5 trailer and the 5 from the benchmark work carry Fable 5.2. My part was the prompts, the screenshots of what looked wrong, and deciding what to work on next. This post covers the techniques that I think are worth stealing, and what went wrong.
 
@@ -36,6 +36,8 @@ I didn't, because I already knew I wanted the host too. Sunshine speaks the same
 - `moonlight-common` holds sans-IO pieces: identity, certificates, XML models, and pairing state machines for both sides.
 - `moonlight-stream` is a from-scratch port of moonlight-common-c.
 - The client and host crates are mostly I/O and platform glue around those.
+
+{{< figure src="/img/moonlight-rs/architecture.svg" class="wide" alt="Diagram: the moonlight client and moonlight-host both build on one shared protocol crate" caption="Both apps sit on the same protocol code. The client can stream from Sunshine, and the host can serve moonlight-qt." >}}
 
 The pairing state machines are the part I like best. Both the client and the server side are plain structs that take bytes and return bytes, with no sockets. So the test suite pairs our client against our server in memory, wrong-PIN case included, before either one has seen a network. Sharing the code also caught bugs from both ends. When the host had to build packets that moonlight-qt would accept, any mismatch turned up as a bug in the client too.
 
@@ -59,6 +61,8 @@ The result is `moonlight-bench`, which runs the host and the client in one proce
 
 The baseline was embarrassing. Computing FEC parity cost the host 4.3 ms per 4K60 frame and 49 ms for a 1 MB keyframe, because the Reed-Solomon multiply was a scalar table lookup per byte. The fix splits the multiply into two 16-entry nibble tables, so one shuffle instruction does 16 lookups: `vqtbl1q_u8` on NEON and `pshufb` on SSSE3 and AVX2. The packetizer also started writing packets and parity into one buffer.
 
+{{< figure src="/img/moonlight-rs/fec-speedup.svg" class="wide" alt="Bar chart: packetize plus FEC went from 4.3 ms to 0.10 ms per 4K60 frame, and from 49 ms to 0.84 ms per 1 MB keyframe" caption="The same Reed-Solomon math, one shuffle instruction per 16 bytes instead of one table lookup per byte." >}}
+
 | on an M3 Pro | before | after |
 |---|---|---|
 | Packetize + FEC, 4K60 frame at 80 Mbps | 4.3 ms | 0.10 ms |
@@ -68,6 +72,8 @@ The baseline was embarrassing. Computing FEC parity cost the host 4.3 ms per 4K6
 | 1080p120 loopback: frame rate, capture to decoder | 104 fps, 9.0 ms | 119 fps, 7.5 ms |
 
 The 4K60 row didn't come from FEC alone. The loop showed encode running at 19% CPU while taking 26 ms a frame, which meant the time was hardware latency, not work. VideoToolbox's low-latency mode can't hold 4K60 on that chip. Standard mode can, so the host now drops to standard mode when it falls behind.
+
+{{< figure src="/img/moonlight-rs/frame-budget.svg" class="wide" alt="Bar: of a 17.4 ms frame, about 14 ms is hardware encode, 2.3 ms is decode, and about 1.1 ms is everything else" caption="After the fixes, the code we control is a thin orange sliver. The rest belongs to the video hardware." >}}
 
 The loop was just as good at proving things that don't help. These all made no difference to VideoToolbox, and I'd have spent days on each of them:
 
@@ -92,6 +98,8 @@ Every encoder exposes this differently, which is where most of the host work wen
 - **x264** has `x264_encoder_invalidate_reference`, but FFmpeg's wrapper gives no way to call it. The host binds libx264 directly whenever FFmpeg would have picked it, using FFmpeg's own zerolatency tuning.
 - **AMF, Quick Sync and VideoToolbox** only offer long-term reference slots. A small shared planner in `video/ltr.rs` marks a frame into a slot four times a second. On a loss starting at frame N it drops every slot holding frame N or later and predicts the next frame from the newest slot left. If no slot is left, it sends a keyframe.
 
+{{< figure src="/img/moonlight-rs/ltr-recovery.svg" class="wide" alt="Diagram: frame 10 is lost, frames 11 to 13 depend on it, and frame 14 is encoded from long-term reference frame 8" caption="The long-term reference planner. Frame 14 skips over the damage and predicts from frame 8." >}}
+
 The x264 test is the kind I want every agent to write. It encodes a clip, drops frames, decodes the rest with FFmpeg and compares against the source. With invalidation, the worst 16x16 block stays within 0.16 of the source. Without it, the same loss is off by up to 137. At 20% simulated loss on loopback the host got 178 RFI requests and zero IDR requests.
 
 ## A browser client, because GameStream can't run in one
@@ -100,7 +108,7 @@ I asked whether a browser could connect to the host. It can't speak GameStream. 
 
 The browser path reuses the same capture, encoders and audio as GameStream. Input comes back on two data channels. Keys, buttons and scroll go on a reliable channel, and pointer motion and controller state go on an unreliable one, where a late sample is worse than a lost one. The encoder bitrate follows str0m's send-side bandwidth estimate, with the user's setting as the ceiling. The page needs a secure context for the Gamepad API, so it uses the host's self-signed cert and an access code that the host app shows on screen.
 
-{{< image src="/img/moonlight-rs-host-app.jpg" alt="The moonlight-rs host desktop app showing its address, detected encoders and the browser client's access code" position="center" >}}
+{{< figure src="/img/moonlight-rs/host-app.jpg" class="wide" alt="The moonlight-rs host desktop app showing its address, detected encoders and the browser client's access code" caption="The host app. The browser address and access code are under Play in a browser." >}}
 
 ## What went wrong
 
@@ -127,8 +135,16 @@ The browser path reuses the same capture, encoders and audio as GameStream. Inpu
 - The client streams end to end from Sunshine on macOS. Windows and Linux are type-checked and unit-tested in CI, and the Windows build has a zero-copy D3D11 path.
 - The host streams end to end on macOS with ScreenCaptureKit and VideoToolbox. NVENC is tested on an RTX 4070 Ti, and Linux runs an end-to-end test on Xvfb in CI.
 - HDR10 works end to end on macOS, with VideoToolbox Main10 in both directions and EDR rendering.
+
+{{< figure src="/img/moonlight-rs/client-settings.jpg" class="wide" alt="Client settings for resolution, frame rate, bitrate, codecs, HDR and frame pacing" caption="Client settings: resolution, frame rate, bitrate, codec, HDR and frame pacing." >}}
 - Nightly builds publish from every green build of `main`, with a one-line installer.
 
+It also has ten app icons. I asked for ten options that followed Apple's design guidelines, picked Tide, and the other nine are a setting now. None of that was on the roadmap.
+
+{{< figure src="/img/moonlight-rs/icons.png" class="wide" alt="Ten moonlight-rs app icon designs: Tide, Amber Crescent, Eclipse, Liquid Glass, Lunar Pad, Moonbeam, Moonrise Display, Play Crescent, Rust Crescent, Signal Moon" caption="All ten icons. Tide is the default, and you can switch in Settings." >}}
+
 Still open: STUN/TURN so the browser client works outside the LAN, a virtual DualSense on the host so touchpad and motion work, touch and pen input in the client, and real hardware for everything I listed under "code that has never run".
+
+{{< figure src="/img/moonlight-rs/docs-site.jpg" class="wide" alt="The moonlight-rs docs site landing page: Game streaming, both ends, in Rust" caption="The docs site, which Claude also designed and redid to match the Tide icon's colours." >}}
 
 The docs and install script are at [arkits.github.io/moonlight-rs](https://arkits.github.io/moonlight-rs/). The code is at [github.com/arkits/moonlight-rs](https://github.com/arkits/moonlight-rs).

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>Loss recovery with long-term reference frames</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e0803f"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#2a2b2e"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#55585e" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="360" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">Recovering from a lost frame without a keyframe</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">Here every 4th frame goes into a long-term reference slot. The real host does it four times a second.</text>
+
+  <!-- 15 frames, x = 30 + i*60, width 50 -->
+  <g font-size="14" text-anchor="middle">
+    <!-- normal frames 1..9 -->
+    <rect x="30"  y="150" width="50" height="50" rx="6" fill="#33363b"/><text x="55"  y="180" fill="#e6e6e6">1</text>
+    <rect x="90"  y="150" width="50" height="50" rx="6" fill="#33363b"/><text x="115" y="180" fill="#e6e6e6">2</text>
+    <rect x="150" y="150" width="50" height="50" rx="6" fill="#33363b"/><text x="175" y="180" fill="#e6e6e6">3</text>
+    <rect x="210" y="150" width="50" height="50" rx="6" fill="#33363b" stroke="#5b8def" stroke-width="3"/><text x="235" y="180" fill="#e6e6e6">4</text>
+    <rect x="270" y="150" width="50" height="50" rx="6" fill="#33363b"/><text x="295" y="180" fill="#e6e6e6">5</text>
+    <rect x="330" y="150" width="50" height="50" rx="6" fill="#33363b"/><text x="355" y="180" fill="#e6e6e6">6</text>
+    <rect x="390" y="150" width="50" height="50" rx="6" fill="#33363b"/><text x="415" y="180" fill="#e6e6e6">7</text>
+    <rect x="450" y="150" width="50" height="50" rx="6" fill="#33363b" stroke="#5b8def" stroke-width="3"/><text x="475" y="180" fill="#e6e6e6">8</text>
+    <rect x="510" y="150" width="50" height="50" rx="6" fill="#33363b"/><text x="535" y="180" fill="#e6e6e6">9</text>
+    <!-- lost 10 -->
+    <rect x="570" y="150" width="50" height="50" rx="6" fill="#2a2b2e" stroke="#e05a5a" stroke-width="3" stroke-dasharray="6 4"/>
+    <text x="595" y="180" fill="#e05a5a" font-weight="700">10</text>
+    <!-- broken 11..13 -->
+    <rect x="630" y="150" width="50" height="50" rx="6" fill="url(#hatch)"/><text x="655" y="180" fill="#a0a4ab">11</text>
+    <rect x="690" y="150" width="50" height="50" rx="6" fill="url(#hatch)" stroke="#5b8def" stroke-width="3" stroke-dasharray="3 4"/><text x="715" y="180" fill="#a0a4ab">12</text>
+    <rect x="750" y="150" width="50" height="50" rx="6" fill="url(#hatch)"/><text x="775" y="180" fill="#a0a4ab">13</text>
+    <!-- recovery 14 -->
+    <rect x="810" y="150" width="50" height="50" rx="6" fill="#33363b" stroke="#e0803f" stroke-width="3"/><text x="835" y="180" fill="#e6e6e6" font-weight="700">14</text>
+    <rect x="870" y="150" width="50" height="50" rx="6" fill="#33363b"/><text x="895" y="180" fill="#e6e6e6">15</text>
+  </g>
+
+  <!-- arrow from 8 to 14 -->
+  <path d="M 475 146 C 520 100, 790 100, 832 144" fill="none" stroke="#e0803f" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="655" y="94" fill="#e0803f" font-size="13" text-anchor="middle">14 predicts from slot 8, the newest one older than 10</text>
+
+  <!-- labels below -->
+  <g font-size="12" fill="#a0a4ab" text-anchor="middle">
+    <text x="595" y="222" fill="#e05a5a">lost</text>
+    <text x="715" y="222">depend on 10</text>
+    <text x="715" y="240">slot 12 dropped</text>
+    <text x="595" y="240" fill="#e05a5a">&#160;</text>
+    <text x="835" y="222" fill="#e0803f">small</text>
+    <text x="835" y="240" fill="#e0803f">P-frame</text>
+  </g>
+
+  <!-- legend -->
+  <g font-size="13" fill="#a0a4ab">
+    <rect x="30" y="280" width="16" height="16" rx="3" fill="#33363b" stroke="#5b8def" stroke-width="3"/>
+    <text x="56" y="293">frame held in a long-term reference slot</text>
+    <rect x="30" y="310" width="16" height="16" rx="3" fill="#2a2b2e" stroke="#e05a5a" stroke-width="3" stroke-dasharray="4 3"/>
+    <text x="56" y="323">client reports frame 10 lost; host drops every slot holding frame 10 or later</text>
+  </g>
+</svg>
