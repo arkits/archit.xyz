@@ -15,6 +15,21 @@ projects:
     links:
       - label: "github"
         url: "https://github.com/arkits/tagore"
+  - name: "gpu-demo-gallery"
+    year: "2026"
+    tagline: "72 GPU vendor tech demos from 1997 to 2014, playable in the browser."
+    description: "Ports of 3dfx, NVIDIA, ATI, Matrox, STMicroelectronics and ELSA demos to Rust and wgpu. Each one reads the original models, textures, shaders and audio, and runs on WebGPU, WebGL2 and as a native app."
+    highlights:
+      - "Shader translators from DXBC, PTX and NVIDIA vertex programs to WGSL, with Direct3D 11 tessellation and CUDA kernels run as compute."
+      - "Formats, constants and controls recovered from the original executables by static analysis. The original programs were never run."
+    tech: ["Rust", "wgpu", "WebGPU", "WGSL", "WebAssembly"]
+    links:
+      - label: "play"
+        url: "https://gpu-demo-gallery.pages.dev"
+      - label: "github"
+        url: "https://github.com/arkits/gpu-demo-gallery"
+      - label: "blog post"
+        url: "/posts/gpu-demo-gallery"
   - name: "road-rash"
     year: "2026"
     tagline: "Native C++/SDL3 port of the 1996 Windows Road Rash."
