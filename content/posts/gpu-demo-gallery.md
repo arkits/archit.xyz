@@ -101,14 +101,6 @@ A smaller one I liked: the Ruby engine restarted a chapter's scripts whenever a 
 
 *Toy Shop, the demo that ran at 3 fps after one stall.*
 
-## The monorepo detour
-
-The first 37 ports each had their own GitHub repo, because I'd said so on day one. By day four the shared crates had drifted. Car Paint's copy of the Sushi engine differed from Pipe Dream's in nine files. So I asked an agent to make "the gpu-demos repo" into a monorepo.
-
-It turned my local `gpu-demos` folder into a git repo and created a new public `arkits/gpu-demos` on GitHub. I meant `gpu-demo-gallery`. My reply was "NO WTFFFFFF". It undid everything, then imported all 37 ports into `gpu-demo-gallery/demos/` with their full history. Another session was still editing the nine 3dfx ports, so it wrote `scripts/absorb.sh`. The script merges a standalone repo's later commits with `-X subtree=demos/NAME/`, moves the folder in, and parks the old `.git` in `_standalone-git`. That's why the early history has six identical commits called "Give the page a body so Cloudflare Web Analytics can be added". Each one was a separate repo once.
-
-The ambiguity was mine. Still, the agent created a public repo and couldn't delete it, because `gh` lacked the scope. I should have pasted the URL.
-
 ## Production
 
 On December 2 I added Sentry and PostHog to every page. The ports had passed every local check, including a headless Chrome sweep over all 72 live routes. Real visitors found a different set of bugs within hours. For the next week a scheduled T3 Code task ran twice a day with one instruction: "Check Sentry for error. Investigate and fix all errors. Commit, push to main. Redeploy to Prod."
@@ -139,8 +131,6 @@ One triage run resolved 49 issues and left a comment on each. In its report it t
 **Look at it yourself.** Pixel diffs between my own builds told me the browser was faithful to native. They never told me native was faithful to 2003. Side-by-side screenshots with a YouTube capture of the original did.
 
 **Put telemetry in before launch.** The local checks were green the whole time. Sentry found leaks, Safari quirks and Firefox re-entry in the first afternoon.
-
-**Name things exactly.** "The gpu-demos repo" cost a detour and a stray public repository.
 
 The agents were good at this kind of work. Reading a decompiled UE4 shadow cascade function and matching its texel snapping is tedious, exact work, and nobody does it for a hobby project. That's why hobby ports usually aren't exact. They were less good at noticing when a frame looked wrong, and at admitting a workaround was hiding something. They needed me for that. It's the same split as Road Rash.
 
