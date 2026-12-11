@@ -1,6 +1,6 @@
 +++
 title = "GPU Demo Gallery: 72 Tech Demos in Seventeen Days"
-date = "2026-12-11"
+date = "2026-11-24"
 author = "Archit"
 description = "Porting 72 GPU vendor tech demos from 1997 to 2014 to Rust and WebGPU by reading the original executables, mostly by directing AI agents. What worked, what didn't, and what production taught us."
 tags = ["gpu-demo-gallery", "reverse-engineering", "rust", "wgpu", "webgpu", "ai-agents", "retro", "dev-log"]
