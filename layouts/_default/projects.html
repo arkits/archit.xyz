@@ -21,6 +21,11 @@
     {{ end }}
     <article class="card">
       <header class="card-head">
+        {{ with $p.icon }}
+          <img class="card-icon{{ if $p.icon_pixelated }} is-pixelated{{ end }}" src="{{ . | relURL }}" alt="" width="32" height="32" loading="lazy">
+        {{ else }}
+          <span class="card-icon card-icon-fallback" aria-hidden="true">{{ substr $p.name 0 1 }}</span>
+        {{ end }}
         <h3 class="card-title">{{ $p.name }}</h3>
         {{ with $p.status }}<span class="card-status">[{{ . }}]</span>{{ end }}
       </header>

@@ -162,11 +162,39 @@ img {
 
 .card-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.9rem;
   padding: 0.7rem 1.25rem;
   border-bottom: 1px solid var(--p-border);
   font-family: var(--p-mono);
+}
+
+.card-icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  object-fit: contain;
+}
+
+.card-icon.is-pixelated {
+  image-rendering: pixelated;
+}
+
+.card-icon-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--p-border-strong);
+  color: var(--accent);
+  font-family: var(--p-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 1;
 }
 
 .card-title {
