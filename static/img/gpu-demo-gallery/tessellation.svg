@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <rect width="800" height="400" fill="#202124"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a8d91"/>
+    </marker>
+  </defs>
+  <text x="30" y="36" fill="#f2f2f2" font-size="16">Direct3D 11 tessellation, as the ports run it on WebGPU</text>
+
+  <!-- D3D11 row -->
+  <text x="30" y="80" fill="#8a8d91" font-size="12">Direct3D 11, fixed function in the middle</text>
+  <g font-size="13" text-anchor="middle">
+    <rect x="30"  y="92" width="140" height="48" rx="4" fill="none" stroke="#5f6368"/>
+    <text x="100" y="121" fill="#c8c8c8">vertex shader</text>
+    <rect x="215" y="92" width="140" height="48" rx="4" fill="none" stroke="#5f6368"/>
+    <text x="285" y="121" fill="#c8c8c8">hull shader</text>
+    <rect x="400" y="92" width="140" height="48" rx="4" fill="none" stroke="#5f6368" stroke-dasharray="4 3"/>
+    <text x="470" y="121" fill="#c8c8c8">tessellator</text>
+    <rect x="585" y="92" width="170" height="48" rx="4" fill="none" stroke="#5f6368"/>
+    <text x="670" y="121" fill="#c8c8c8">domain shader</text>
+  </g>
+  <g stroke="#8a8d91" marker-end="url(#a)">
+    <line x1="170" y1="116" x2="212" y2="116"/><line x1="355" y1="116" x2="397" y2="116"/><line x1="540" y1="116" x2="582" y2="116"/>
+  </g>
+
+  <!-- mapping arrows -->
+  <g stroke="#3c3f44" stroke-dasharray="2 4">
+    <line x1="100" y1="140" x2="100" y2="180"/><line x1="285" y1="140" x2="285" y2="180"/>
+    <line x1="470" y1="140" x2="470" y2="180"/><line x1="670" y1="140" x2="670" y2="180"/>
+  </g>
+
+  <!-- WebGPU row -->
+  <text x="30" y="198" fill="#ffa86a" font-size="12">WebGPU port: three compute passes, then one indirect draw</text>
+  <g font-size="11" text-anchor="middle">
+    <rect x="30"  y="210" width="140" height="66" rx="4" fill="#2d2f33" stroke="#ffa86a"/>
+    <text x="100" y="234" fill="#f2f2f2">compute</text>
+    <text x="100" y="252" fill="#c8c8c8">VS writes control</text>
+    <text x="100" y="267" fill="#c8c8c8">points to a buffer</text>
+
+    <rect x="215" y="210" width="140" height="66" rx="4" fill="#2d2f33" stroke="#ffa86a"/>
+    <text x="285" y="234" fill="#f2f2f2">compute</text>
+    <text x="285" y="252" fill="#c8c8c8">HS phases per patch</text>
+    <text x="285" y="267" fill="#c8c8c8">write tess factors</text>
+
+    <rect x="400" y="210" width="140" height="66" rx="4" fill="#2d2f33" stroke="#ffa86a"/>
+    <text x="470" y="234" fill="#f2f2f2">compute</text>
+    <text x="470" y="252" fill="#c8c8c8">tessellator in WGSL</text>
+    <text x="470" y="267" fill="#c8c8c8">16.16 fixed point</text>
+
+    <rect x="585" y="210" width="170" height="66" rx="4" fill="#2d2f33" stroke="#8ab4f8"/>
+    <text x="670" y="234" fill="#f2f2f2">drawIndirect</text>
+    <text x="670" y="252" fill="#c8c8c8">DS runs as the vertex</text>
+    <text x="670" y="267" fill="#c8c8c8">shader over the points</text>
+  </g>
+  <g stroke="#ffa86a" marker-end="url(#a)">
+    <line x1="170" y1="243" x2="212" y2="243"/><line x1="355" y1="243" x2="397" y2="243"/><line x1="540" y1="243" x2="582" y2="243"/>
+  </g>
+
+  <g font-size="12" fill="#8a8d91">
+    <text x="30" y="318">Every shader stage comes from the demo's own DXBC, translated to WGSL.</text>
+    <text x="30" y="338">The tessellator is a WGSL port of Microsoft's reference: triangle domain,</text>
+    <text x="30" y="358">fractional-odd partitioning, max factor 16. Used by Stone Giant, Endless City</text>
+    <text x="30" y="378">and Apollo 11, whose 12-point PN-AEN patches have multi-phase hull shaders.</text>
+  </g>
+</svg>

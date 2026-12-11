@@ -12,6 +12,10 @@ On November 24 I asked Codex to go to NVIDIA's demo page and download everything
 
 None of these are recordings or emulators. Each port reads the original demo's models, textures, shaders and audio, and redoes the rendering in Rust with [wgpu](https://wgpu.rs/). Nobody ran the original programs. Everything came from static analysis of the executables.
 
+{{< image src="/img/gpu-demo-gallery/mosaic.jpg" alt="Twelve port screenshots in a grid, from Wizards Tower in 1997 to Human Head" position="center" >}}
+
+*Twelve of the 72, oldest first. Top row: Wizards Tower, Racing, Borg, Donut. Middle: Small Pond, Radeon's Ark, Chameleon, Parhelia Reef. Bottom: Car Paint, Ogre, Clear Sailing, Human Head. Every frame is from the Rust port.*
+
 As with [Road Rash](/posts/road-rash/), I wrote almost none of the code. About 47 Claude Code sessions and 15 Codex sessions did, with a few OpenCode runs and T3 Code handing threads between them. This post covers how that went, which techniques turned out to be the interesting ones, and what broke once real people opened the pages.
 
 ## The prompt
@@ -43,13 +47,25 @@ On day one the planning session sorted 44 downloaded demos into families and put
 
 All five are in the gallery now, and they were all started on November 29. They're the best part of the project, because none of them could be done by hand-porting shaders. Each one needed a translator.
 
+{{< image src="/img/gpu-demo-gallery/not-recommended.jpg" alt="Apollo 11, Design Garage, Endless City and Supersonic Sled running as ports" position="center" >}}
+
+*Four of the five: Apollo 11, Design Garage, Endless City and Supersonic Sled.*
+
 ## Translate the bytecode, don't rewrite the shaders
 
 The early demos were small enough that an agent could read a shader and write the WGSL equivalent. That stops working when a demo ships a thousand compiled shader stages.
 
 **DXBC to WGSL.** Stone Giant is a 2010 BitSquid engine benchmark. Its shader libraries hold compiled Direct3D 11 bytecode for six stages per program. `src/shader/dxbc.rs` parses the chunks, and `src/shader/wgsl.rs` turns each stage into WGSL the first time it's used. Every register becomes a `vec4<f32>`, integer ops become bitcasts, and constant buffers are laid out the way the RDEF chunk says. A test translates all 1,012 stages and validates every one with naga. That translator then went into Apollo 11 with more opcodes: gather4, switch, udiv, bitfield ops, f16 packing, typed UAVs.
 
+{{< image src="/img/gpu-demo-gallery/stone-giant.jpg" alt="The Stone Giant port: a stone giant holding a glowing green crystal in a cave" position="center" >}}
+
+*Stone Giant. All 1,012 shader stages are its own DXBC, translated to WGSL.*
+
 **Tessellation as compute.** WebGPU has no hull or domain shaders. So for Stone Giant, Endless City and Apollo 11 a tessellated draw becomes a chain of compute passes. The vertex shader writes control points to a buffer. The hull shader's control-point and fork phases run per patch and write tessellation factors. Then a WGSL port of Microsoft's reference tessellator generates domain points and triangles in 16.16 fixed point, with fractional-odd partitioning, into an indirect draw. The domain shader runs as an ordinary vertex shader over those points. Apollo 11 uses 12-point PN-AEN patches with multi-phase hull shaders, and that still runs in a browser tab.
+
+{{< image src="/img/gpu-demo-gallery/tessellation.svg" alt="Diagram mapping Direct3D 11's vertex, hull, tessellator and domain stages to three compute passes and an indirect draw" position="center" >}}
+
+*How a Direct3D 11 tessellated draw runs on WebGPU.*
 
 **PTX to WGSL.** Design Garage is NVIDIA's 2010 OptiX car configurator, a path tracer. Its six OptiX programs are compiled into the executable as PTX 1.4, NVIDIA's GPU assembly. `src/ptx.rs` translates them to WGSL one instruction at a time. `_rt_trace` calls a BVH traversal for its ray type. The awkward part is that WGSL has no recursion and Whitted ray tracing is recursive by definition. Each closest-hit program runs as a coroutine instead. It suspends at every `rtTrace`, saves only the registers that a liveness pass finds live, and a frame stack drives the recursion. The CPU side came from the decompile too: the Preetham sky and the sun colour, integrated over a 38-wavelength solar spectrum. The port reproduces the scene files' stored sky values exactly and the sun colour to 2×10⁻⁵. The original's unrolled loop pairs X with the next wavelength's samples, which is a bug. The port keeps it.
 
@@ -73,9 +89,17 @@ The pixel gate checked that the browser builds matched the native build. It said
 
 That last one is a good story. The agent's next report found the real cause. The port only rotated the eyeballs about their pivot points. Every other part rotated about the wrong point, so glasses arms, leaves and flytrap heads floated away and both movie cameras aimed at nothing. An earlier session had added a made-up "turn the camera toward his head" correction, which hid the bug. Once the pivots were right, the cameras played as animated and the demo's actual story appeared: a beetle lands on a plant, Timbury picks it up, a vine grabs him. The agent also admitted its earlier "the beetle is staged offscreen" explanation was wrong. The original program adds a fixed offset of about 14,600 units to the beetle's path right after loading. That was in the decompile all along.
 
+{{< image src="/img/gpu-demo-gallery/timbury.jpg" alt="The Timbury port: a green beetle on a curled vine under a blue sky, with the demo's menu" position="center" >}}
+
+*Timbury after the pivot fix. The beetle is back on the plant.*
+
 The lesson I keep relearning with agents is that a plausible workaround is worse than a visible bug. It turns a bug I can see into one I can't.
 
 A smaller one I liked: the Ruby engine restarted a chapter's scripts whenever a frame came more than a quarter second after the last. In a browser, deep into a long chapter, one stall made the next frame late, which restarted the scripts, which made the next frame late. Toy Shop ran at 3 fps for 50 seconds after one hiccup. The fix treats a frame up to a second late as "run the scripts for the frames in between without drawing", not as a seek.
+
+{{< image src="/img/gpu-demo-gallery/toy-shop.jpg" alt="The ATI Toy Shop port: a shop front with a neon TOYS sign" position="center" >}}
+
+*Toy Shop, the demo that ran at 3 fps after one stall.*
 
 ## The monorepo detour
 
@@ -101,6 +125,10 @@ I asked why none of this was caught before. The honest answer is that every chec
 Half the work was deciding what counts as a bug. A phone without WebGPU isn't a bug in the demo, but it still deserves a clear message and not a blank canvas. Sentry now files the visitor's-machine failures, like no adapter, dropped connections and out of memory, as warnings, so the errors left are mostly real.
 
 One triage run resolved 49 issues and left a comment on each. In its report it then admitted that the comment on the crawler issue claimed a fix it couldn't confirm it had made. It hadn't. The real fix landed five days later. I'm glad it said so. Resolution comments written by an agent need the same review as its code.
+
+{{< image src="/img/gpu-demo-gallery/commits.svg" alt="Bar chart of commits per day: 81, 69, 87, 42 and 79 in late November, then a few a day in December" position="center" >}}
+
+*Commits per day. Nearly all the porting happened in six days. December is reviews and Sentry fixes.*
 
 ## What I'd tell myself on November 24
 
