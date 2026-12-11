@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>Poll timeline: a new request starts every second whether or not the previous one finished; each response becomes one database row keyed by the second it started</title>
+  <rect width="960" height="410" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">The poll loop never waits</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">Every tick starts a goroutine. A slow answer runs alongside the next ones. Timings illustrative.</text>
+  <path d="M110 96 V236" stroke="#33353a" stroke-width="1"/>
+  <path d="M110 236 V244" stroke="#6c717b" stroke-width="1.5"/>
+  <text x="110" y="262" fill="#a0a4ab" font-size="11" text-anchor="middle">21:00:00</text>
+  <path d="M235 96 V236" stroke="#33353a" stroke-width="1"/>
+  <path d="M235 236 V244" stroke="#6c717b" stroke-width="1.5"/>
+  <text x="235" y="262" fill="#a0a4ab" font-size="11" text-anchor="middle">21:00:01</text>
+  <path d="M360 96 V236" stroke="#33353a" stroke-width="1"/>
+  <path d="M360 236 V244" stroke="#6c717b" stroke-width="1.5"/>
+  <text x="360" y="262" fill="#a0a4ab" font-size="11" text-anchor="middle">21:00:02</text>
+  <path d="M485 96 V236" stroke="#33353a" stroke-width="1"/>
+  <path d="M485 236 V244" stroke="#6c717b" stroke-width="1.5"/>
+  <text x="485" y="262" fill="#a0a4ab" font-size="11" text-anchor="middle">21:00:03</text>
+  <path d="M610 96 V236" stroke="#33353a" stroke-width="1"/>
+  <path d="M610 236 V244" stroke="#6c717b" stroke-width="1.5"/>
+  <text x="610" y="262" fill="#a0a4ab" font-size="11" text-anchor="middle">21:00:04</text>
+  <path d="M735 96 V236" stroke="#33353a" stroke-width="1"/>
+  <path d="M735 236 V244" stroke="#6c717b" stroke-width="1.5"/>
+  <text x="735" y="262" fill="#a0a4ab" font-size="11" text-anchor="middle">21:00:05</text>
+  <path d="M860 96 V236" stroke="#33353a" stroke-width="1"/>
+  <path d="M860 236 V244" stroke="#6c717b" stroke-width="1.5"/>
+  <text x="860" y="262" fill="#a0a4ab" font-size="11" text-anchor="middle">21:00:06</text>
+  <path d="M110 240 H930" stroke="#6c717b" stroke-width="1.5"/>
+  <text x="30" y="132" fill="#6c717b" font-size="11">poll</text>
+  <text x="30" y="194" fill="#6c717b" font-size="11">poll</text>
+  <text x="30" y="292" fill="#6c717b" font-size="11">row</text>
+  <rect x="110" y="112" width="52" height="30" rx="4" fill="#2a2b2f" stroke="#57ab5a" stroke-opacity="0.6"/>
+  <text x="116" y="132" fill="#e6e6e6" font-size="11">0.42s</text>
+  <text x="110" y="292" fill="#57ab5a" font-size="11" text-anchor="middle">1611637200</text>
+  <rect x="235" y="112" width="48" height="30" rx="4" fill="#2a2b2f" stroke="#57ab5a" stroke-opacity="0.6"/>
+  <text x="241" y="132" fill="#e6e6e6" font-size="11">0.38s</text>
+  <text x="235" y="292" fill="#57ab5a" font-size="11" text-anchor="middle">1611637201</text>
+  <rect x="360" y="112" width="64" height="30" rx="4" fill="#2a2b2f" stroke="#57ab5a" stroke-opacity="0.6"/>
+  <text x="366" y="132" fill="#e6e6e6" font-size="11">0.51s</text>
+  <text x="360" y="292" fill="#57ab5a" font-size="11" text-anchor="middle">1611637202</text>
+  <rect x="610" y="112" width="56" height="30" rx="4" fill="#2a2b2f" stroke="#57ab5a" stroke-opacity="0.6"/>
+  <text x="616" y="132" fill="#e6e6e6" font-size="11">0.45s</text>
+  <text x="610" y="292" fill="#57ab5a" font-size="11" text-anchor="middle">1611637204</text>
+  <rect x="735" y="112" width="50" height="30" rx="4" fill="#2a2b2f" stroke="#57ab5a" stroke-opacity="0.6"/>
+  <text x="741" y="132" fill="#e6e6e6" font-size="11">0.40s</text>
+  <text x="735" y="292" fill="#57ab5a" font-size="11" text-anchor="middle">1611637205</text>
+  <rect x="860" y="112" width="55" height="30" rx="4" fill="#2a2b2f" stroke="#57ab5a" stroke-opacity="0.6"/>
+  <text x="866" y="132" fill="#e6e6e6" font-size="11">0.44s</text>
+  <text x="860" y="292" fill="#57ab5a" font-size="11" text-anchor="middle">1611637206</text>
+  <rect x="485" y="174" width="325" height="30" rx="4" fill="#2d2520" stroke="#e0803f" stroke-opacity="0.8"/>
+  <text x="493" y="194" fill="#e0803f" font-size="12">2.6 s, Google took its time</text>
+  <text x="485" y="292" fill="#e0803f" font-size="11" text-anchor="middle">1611637203</text>
+  <text x="485" y="308" fill="#e0803f" font-size="11" text-anchor="middle">written 2.6 s late</text>
+  <path d="M810 204 V226" stroke="#e0803f" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="816" y="224" fill="#e0803f" font-size="11">insert</text>
+  <text x="30" y="350" fill="#e6e6e6" font-size="13">86,400 rows a day. 2.6 million a month. Nothing ever deleted them.</text>
+  <text x="30" y="374" fill="#a0a4ab" font-size="12">Go's default http.Client has no timeout. Until Feb 7, 2021, a request that never came back</text>
+  <text x="30" y="392" fill="#a0a4ab" font-size="12">kept its goroutine alive forever. The fix was one line: Timeout: time.Second * 10.</text>
+</svg>

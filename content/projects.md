@@ -150,13 +150,13 @@ projects:
         url: "/posts/sba-cli"
   - name: "onhub-web"
     year: "2021"
-    tagline: "Home network dashboard for Google OnHub and Google Wifi."
-    description: "A web client that pulls metrics from the Google Foyer APIs and turns them into a responsive UI plus Prometheus and Grafana integrations."
+    tagline: "Per-device traffic history for Google Wifi."
+    description: "A Go server on a Raspberry Pi that polls Google's private Foyer API once a second, keeps every answer, and serves a live React UI plus a Prometheus endpoint for Grafana."
     image: "/img/ohw-web-ui.png"
     image_alt: "onhub-web dashboard"
     highlights:
-      - "Built a metrics pipeline to surface device health and performance."
-      - "Shipped a clean UI for monitoring home network devices."
+      - "Signs in as Google's OnHub app with a two-step token exchange and caches the token."
+      - "Exports whole-network and per-device upload and download to Prometheus."
     tech: ["Go", "React", "Prometheus", "Grafana"]
     links:
       - label: "github"

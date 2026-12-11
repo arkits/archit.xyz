@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>onhub-web's layout: a Go binary on a Raspberry Pi gets a token from Google, polls the Foyer API once a second, stores each response in SQLite, and serves a React UI and a Prometheus endpoint that Grafana reads</title>
+  <rect width="960" height="400" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">One binary on a Raspberry Pi</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">Go server with the React build packed inside it. Everything else talks to it over HTTP.</text>
+
+  <!-- google -->
+  <text x="30" y="118" fill="#6c717b" font-size="12">GOOGLE</text>
+  <rect x="30" y="130" width="250" height="64" rx="8" fill="#2a2b2f"/>
+  <text x="46" y="155" fill="#e6e6e6" font-size="14" font-weight="700">OAuth endpoints</text>
+  <text x="46" y="176" fill="#a0a4ab" font-size="11">oauth2/v4/token, issuetoken</text>
+  <rect x="30" y="214" width="250" height="84" rx="8" fill="#2a2b2f"/>
+  <text x="46" y="239" fill="#e6e6e6" font-size="14" font-weight="700">Foyer API</text>
+  <text x="46" y="260" fill="#a0a4ab" font-size="11">googlehomefoyer-pa.googleapis.com</text>
+  <text x="46" y="278" fill="#a0a4ab" font-size="11">/v2/groups/{id}/realtimeMetrics</text>
+
+  <!-- pi -->
+  <rect x="330" y="92" width="300" height="286" rx="10" fill="#2d2520" stroke="#e0803f" stroke-opacity="0.7"/>
+  <text x="346" y="118" fill="#e0803f" font-size="14" font-weight="700">Raspberry Pi 4: onhub-web</text>
+  <rect x="346" y="130" width="268" height="48" rx="6" fill="#2a2b2f"/>
+  <text x="360" y="150" fill="#e6e6e6" font-size="13" font-weight="700">token cache</text>
+  <text x="360" y="168" fill="#a0a4ab" font-size="12">renews 5 s before expiry</text>
+  <rect x="346" y="186" width="268" height="48" rx="6" fill="#2a2b2f"/>
+  <text x="360" y="206" fill="#e6e6e6" font-size="13" font-weight="700">poller</text>
+  <text x="360" y="224" fill="#a0a4ab" font-size="12">new goroutine every 1000 ms</text>
+  <rect x="346" y="242" width="268" height="48" rx="6" fill="#2a2b2f"/>
+  <text x="360" y="262" fill="#e6e6e6" font-size="13" font-weight="700">SQLite or Postgres</text>
+  <text x="360" y="280" fill="#a0a4ab" font-size="12">one JSON row per second</text>
+  <rect x="346" y="298" width="268" height="66" rx="6" fill="#2a2b2f"/>
+  <text x="360" y="318" fill="#e6e6e6" font-size="13" font-weight="700">gin on :4209</text>
+  <text x="360" y="336" fill="#a0a4ab" font-size="12">/ohw/api/network-metrics</text>
+  <text x="360" y="354" fill="#a0a4ab" font-size="12">/ohw/api/metrics, React UI</text>
+
+  <!-- consumers -->
+  <text x="700" y="118" fill="#6c717b" font-size="12">READERS</text>
+  <rect x="700" y="130" width="230" height="84" rx="8" fill="#2a2b2f"/>
+  <text x="716" y="155" fill="#e6e6e6" font-size="14" font-weight="700">Browser</text>
+  <text x="716" y="176" fill="#a0a4ab" font-size="12">asks for the last 30</text>
+  <text x="716" y="194" fill="#a0a4ab" font-size="12">rows, every second</text>
+  <rect x="700" y="232" width="230" height="64" rx="8" fill="#2a2b2f"/>
+  <text x="716" y="257" fill="#e6e6e6" font-size="14" font-weight="700">Prometheus</text>
+  <text x="716" y="278" fill="#a0a4ab" font-size="12">scrapes /ohw/api/metrics</text>
+  <rect x="700" y="314" width="230" height="64" rx="8" fill="#2a2b2f"/>
+  <text x="716" y="339" fill="#e6e6e6" font-size="14" font-weight="700">Grafana</text>
+  <text x="716" y="360" fill="#a0a4ab" font-size="12">history and per-device</text>
+
+  <g stroke="#6b6f76" stroke-width="1.5" fill="none">
+    <path d="M280 162 C310 162, 310 154, 338 154"/>
+    <path d="M280 256 C310 256, 310 210, 338 210"/>
+    <path d="M614 320 C660 320, 660 172, 692 172"/>
+    <path d="M614 340 C660 340, 660 264, 692 264"/>
+    <path d="M815 296 V306"/>
+  </g>
+  <g fill="#6b6f76">
+    <path d="M338 149 l8 5 -8 5z"/><path d="M338 205 l8 5 -8 5z"/>
+    <path d="M692 167 l8 5 -8 5z"/><path d="M692 259 l8 5 -8 5z"/>
+    <path d="M810 306 l5 8 5 -8z"/>
+  </g>
+</svg>
