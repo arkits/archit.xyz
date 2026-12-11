@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>The track ring has 128 slots. Sample 287 and sample 159 share slot 31, so a traffic car behind the camera at sample 159 reads the lane word written for sample 287</title>
+  <rect width="960" height="420" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">Tick 1995: reading the wrong lap of the ring</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">The ring spans 0x8000 in Q8, which is 128 samples. A slot holds whichever sample was written last.</text>
+  <text x="30" y="108" fill="#6c717b" font-size="12" text-anchor="start">TRACK SAMPLES</text>
+  <rect x="60" y="120" width="840" height="34" rx="4" fill="#2a2b2f"/>
+  <path d="M60.0 154 V160" stroke="#6c717b"/>
+  <text x="60.0" y="174" fill="#6c717b" font-size="11" text-anchor="middle">120</text>
+  <path d="M144.0 154 V160" stroke="#6c717b"/>
+  <text x="144.0" y="174" fill="#6c717b" font-size="11" text-anchor="middle">140</text>
+  <path d="M228.0 154 V160" stroke="#6c717b"/>
+  <text x="228.0" y="174" fill="#6c717b" font-size="11" text-anchor="middle">160</text>
+  <path d="M312.0 154 V160" stroke="#6c717b"/>
+  <text x="312.0" y="174" fill="#6c717b" font-size="11" text-anchor="middle">180</text>
+  <path d="M396.0 154 V160" stroke="#6c717b"/>
+  <text x="396.0" y="174" fill="#6c717b" font-size="11" text-anchor="middle">200</text>
+  <path d="M480.0 154 V160" stroke="#6c717b"/>
+  <text x="480.0" y="174" fill="#6c717b" font-size="11" text-anchor="middle">220</text>
+  <path d="M564.0 154 V160" stroke="#6c717b"/>
+  <text x="564.0" y="174" fill="#6c717b" font-size="11" text-anchor="middle">240</text>
+  <path d="M648.0 154 V160" stroke="#6c717b"/>
+  <text x="648.0" y="174" fill="#6c717b" font-size="11" text-anchor="middle">260</text>
+  <path d="M732.0 154 V160" stroke="#6c717b"/>
+  <text x="732.0" y="174" fill="#6c717b" font-size="11" text-anchor="middle">280</text>
+  <path d="M816.0 154 V160" stroke="#6c717b"/>
+  <text x="816.0" y="174" fill="#6c717b" font-size="11" text-anchor="middle">300</text>
+  <path d="M900.0 154 V160" stroke="#6c717b"/>
+  <text x="900.0" y="174" fill="#6c717b" font-size="11" text-anchor="middle">320</text>
+  <rect x="396.0" y="120" width="504.0" height="34" rx="4" fill="#57ab5a" fill-opacity="0.18"/>
+  <text x="404.0" y="142" fill="#57ab5a" font-size="12" text-anchor="start">ring holds samples 200 to 327 right now</text>
+  <path d="M396.0 112 V162" stroke="#e6e6e6" stroke-width="2"/>
+  <text x="396.0" y="104" fill="#e6e6e6" font-size="12" text-anchor="middle">camera</text>
+  <circle cx="223.8" cy="137" r="7" fill="#e0803f"/>
+  <text x="223.8" y="104" fill="#e0803f" font-size="12" text-anchor="middle">traffic car</text>
+  <circle cx="761.4" cy="137" r="5" fill="#6cb6ff"/>
+  <text x="30" y="226" fill="#6c717b" font-size="12" text-anchor="start">RING SLOTS (sample mod 128)</text>
+  <rect x="61.0" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="74.1" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="87.2" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="100.4" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="113.5" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="126.6" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="139.8" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="152.9" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="166.0" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="179.1" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="192.2" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="205.4" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="218.5" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="231.6" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="244.8" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="257.9" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="271.0" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="284.1" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="297.2" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="310.4" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="323.5" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="336.6" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="349.8" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="362.9" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="376.0" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="389.1" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="402.2" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="415.4" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="428.5" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="441.6" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="454.8" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="467.9" y="238" width="11.1" height="26" rx="2" fill="#2d2520" stroke="#e0803f"/>
+  <rect x="481.0" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="494.1" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="507.2" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="520.4" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="533.5" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="546.6" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="559.8" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="572.9" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="586.0" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="599.1" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="612.2" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="625.4" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="638.5" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="651.6" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="664.8" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="677.9" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="691.0" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="704.1" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="717.2" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="730.4" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="743.5" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="756.6" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="769.8" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="782.9" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="796.0" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="809.1" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="822.2" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="835.4" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="848.5" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="861.6" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="874.8" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <rect x="887.9" y="238" width="11.1" height="26" rx="2" fill="#2a2b2f"/>
+  <text x="473.4" y="284" fill="#e0803f" font-size="12" text-anchor="middle">slot 31</text>
+  <text x="900" y="284" fill="#6c717b" font-size="11" text-anchor="end">slots 0 to 63 of 128 shown</text>
+  <path d="M761.4 146 L487.0 233.6" stroke="#6cb6ff" stroke-width="1.5" fill="none"/>
+  <path d="M479.4 236 L488.5 238.3 L485.5 228.8z" fill="#6cb6ff"/>
+  <path d="M223.8 146 L459.9 233.2" stroke="#e0803f" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
+  <path d="M467.4 236 L461.6 228.5 L458.2 237.9z" fill="#e0803f"/>
+  <text x="930" y="196" fill="#6cb6ff" font-size="12" text-anchor="end">sample 287 wrote its lane word here last</text>
+  <text x="213.8" y="196" fill="#e0803f" font-size="12" text-anchor="end">the car at 159 reads it</text>
+  <text x="30" y="326" fill="#e6e6e6" font-size="13" text-anchor="start">287 - 128 = 159. The car behind the camera reads a lane word meant for a road 128 samples ahead,</text>
+  <text x="30" y="346" fill="#e6e6e6" font-size="13" text-anchor="start">which is why the original removed one car at tick 1995. A probe confirmed route[287] = 512/512.</text>
+  <text x="30" y="380" fill="#6c717b" font-size="12" text-anchor="start">The port now reads the same stale slot on purpose. Positions here are illustrative except sample 287.</text>
+</svg>

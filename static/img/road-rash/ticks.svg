@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>How the first divergent tick moved: 189, then 371, then 702, then a full 1431 of 1431 on a human-driven capture, and 2400 of 2400 for the full 14-rider Napa field</title>
+  <rect width="960" height="400" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">Chasing the first bad tick</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">Each row is one round of &quot;find the first divergence, fix it, rerun&quot;.</text>
+  <rect x="250" y="100" width="670" height="14" rx="3" fill="#2a2b2f"/>
+  <rect x="250" y="100" width="52.8" height="14" rx="3" fill="#57ab5a" fill-opacity="0.8"/>
+  <rect x="300.8" y="96" width="4" height="22" fill="#e5534b"/>
+  <text x="236" y="112" fill="#e5534b" font-size="13" text-anchor="end" font-weight="700">tick 189</text>
+  <text x="250" y="134" fill="#e6e6e6" font-size="12" text-anchor="start">terrain walker drew RNG in a different order</text>
+  <text x="920" y="134" fill="#a0a4ab" font-size="12" text-anchor="end">fix: port the ring setup walks</text>
+  <rect x="250" y="156" width="670" height="14" rx="3" fill="#2a2b2f"/>
+  <rect x="250" y="156" width="103.6" height="14" rx="3" fill="#57ab5a" fill-opacity="0.8"/>
+  <rect x="351.6" y="152" width="4" height="22" fill="#e5534b"/>
+  <text x="236" y="168" fill="#e5534b" font-size="13" text-anchor="end" font-weight="700">tick 371</text>
+  <text x="250" y="190" fill="#e6e6e6" font-size="12" text-anchor="start">rider velocity mismatch</text>
+  <text x="920" y="190" fill="#a0a4ab" font-size="12" text-anchor="end">fix: ring-built terrain feeds physics ground</text>
+  <rect x="250" y="212" width="670" height="14" rx="3" fill="#2a2b2f"/>
+  <rect x="250" y="212" width="196.0" height="14" rx="3" fill="#57ab5a" fill-opacity="0.8"/>
+  <rect x="444.0" y="208" width="4" height="22" fill="#e5534b"/>
+  <text x="236" y="224" fill="#e5534b" font-size="13" text-anchor="end" font-weight="700">tick 702</text>
+  <text x="250" y="246" fill="#e6e6e6" font-size="12" text-anchor="start">RNG drift at solid roadside objects</text>
+  <text x="920" y="246" fill="#a0a4ab" font-size="12" text-anchor="end">fix: frame-2 collision boxes, x86 imul wrap</text>
+  <rect x="250" y="268" width="670" height="14" rx="3" fill="#2a2b2f"/>
+  <rect x="250" y="268" width="399.5" height="14" rx="3" fill="#57ab5a" fill-opacity="0.8"/>
+  <text x="236" y="280" fill="#57ab5a" font-size="13" text-anchor="end" font-weight="700">1431 / 1431</text>
+  <text x="250" y="302" fill="#e6e6e6" font-size="12" text-anchor="start">human-driven capture: 1431 / 1431 match</text>
+  <rect x="250" y="324" width="670" height="14" rx="3" fill="#2a2b2f"/>
+  <rect x="250" y="324" width="670.0" height="14" rx="3" fill="#57ab5a" fill-opacity="0.8"/>
+  <text x="236" y="336" fill="#57ab5a" font-size="13" text-anchor="end" font-weight="700">2400 / 2400</text>
+  <text x="250" y="358" fill="#e6e6e6" font-size="12" text-anchor="start">14-rider field: 2400 / 2400 match</text>
+  <text x="30" y="384" fill="#6c717b" font-size="12" text-anchor="start">Level 5 needed more: a crashed body that calls rand() once (tick 713) and a stale ring slot (tick 1995).</text>
+</svg>

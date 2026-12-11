@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>The oracle: the original game runs under Wine with a fake AWEMAN32.DLL that patches call sites to dump every tick; the native port replays the same inputs and a diff reports the first divergent tick</title>
+  <rect width="960" height="430" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">The oracle</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">Ask the original game what it would do, then make the port do the same thing.</text>
+  <text x="30" y="104" fill="#6c717b" font-size="12" text-anchor="start">ORIGINAL, UNDER WINE</text>
+  <rect x="30" y="116" width="410" height="64" rx="8" fill="#2a2b2f"/>
+  <text x="46" y="142" fill="#e6e6e6" font-size="14" text-anchor="start" font-weight="700">ROADRASH.EXE, unmodified</text>
+  <text x="46" y="162" fill="#a0a4ab" font-size="12" text-anchor="start">stripped 32-bit x86, 1996</text>
+  <rect x="30" y="196" width="410" height="104" rx="8" fill="#2d2520" stroke="#e0803f" stroke-opacity="0.7"/>
+  <text x="46" y="222" fill="#e0803f" font-size="14" text-anchor="start" font-weight="700">fake AWEMAN32.DLL</text>
+  <text x="46" y="244" fill="#a0a4ab" font-size="12" text-anchor="start">forwards the one real import to the driver</text>
+  <text x="46" y="262" fill="#a0a4ab" font-size="12" text-anchor="start">on load: finds E8 call sites, checks targets,</text>
+  <text x="46" y="280" fill="#a0a4ab" font-size="12" text-anchor="start">rewrites them to jump into dump hooks</text>
+  <path d="M235 196 L235.0 192.0" stroke="#e0803f" stroke-width="1.5" fill="none"/>
+  <path d="M235 184 L230.0 192.0 L240.0 192.0z" fill="#e0803f"/>
+  <rect x="30" y="316" width="410" height="64" rx="8" fill="#2a2b2f"/>
+  <text x="46" y="342" fill="#e6e6e6" font-size="14" text-anchor="start" font-weight="700">per-tick dump</text>
+  <text x="46" y="362" fill="#a0a4ab" font-size="12" text-anchor="start">positions, velocities, anims, RNG, draw list</text>
+  <path d="M235 300 L235.0 304.0" stroke="#6b6f76" stroke-width="1.5" fill="none"/>
+  <path d="M235 312 L240.0 304.0 L230.0 304.0z" fill="#6b6f76"/>
+  <text x="520" y="104" fill="#6c717b" font-size="12" text-anchor="start">NATIVE PORT</text>
+  <rect x="520" y="116" width="410" height="64" rx="8" fill="#2a2b2f"/>
+  <text x="536" y="142" fill="#e6e6e6" font-size="14" text-anchor="start" font-weight="700">C++20 / SDL3 simulation</text>
+  <text x="536" y="162" fill="#a0a4ab" font-size="12" text-anchor="start">same course, same seed, same inputs</text>
+  <rect x="520" y="316" width="410" height="64" rx="8" fill="#2a2b2f"/>
+  <text x="536" y="342" fill="#e6e6e6" font-size="14" text-anchor="start" font-weight="700">per-tick state</text>
+  <text x="536" y="362" fill="#a0a4ab" font-size="12" text-anchor="start">same fields, same order</text>
+  <path d="M725 180 L725.0 304.0" stroke="#6b6f76" stroke-width="1.5" fill="none"/>
+  <path d="M725 312 L730.0 304.0 L720.0 304.0z" fill="#6b6f76"/>
+  <text x="725" y="250" fill="#a0a4ab" font-size="12" text-anchor="middle">replay the recorded inputs</text>
+  <path d="M440 348 L508.0 348.0" stroke="#6b6f76" stroke-width="1.5" fill="none"/>
+  <path d="M516 348 L508.0 343.0 L508.0 353.0z" fill="#6b6f76"/>
+  <rect x="300" y="392" width="360" height="30" rx="6" fill="#2a2b2f" stroke="#e5534b" stroke-opacity="0.6"/>
+  <text x="480" y="412" fill="#e6e6e6" font-size="13" text-anchor="middle">diff: first divergence at tick 702</text>
+  <path d="M235 380 V407 H296" stroke="#6b6f76" stroke-width="1.5" fill="none"/><path d="M725 380 V407 H664" stroke="#6b6f76" stroke-width="1.5" fill="none"/>
+</svg>

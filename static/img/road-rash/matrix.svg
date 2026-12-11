@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>Determinism matrix: bots on macOS, Linux x86-64, Linux ARM64, Windows x64, Windows ARM64 and WebAssembly join one live room and finish with equal race hashes</title>
+  <rect width="960" height="360" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">Six platforms, one race, one hash</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">In CI, a bot on each platform joins the same online room and races. Only 16-bit inputs cross the wire.</text>
+  <rect x="30" y="92" width="220" height="30" rx="8" fill="#2a2b2f"/>
+  <text x="46" y="112" fill="#e6e6e6" font-size="13" text-anchor="start">macOS ARM64</text>
+  <path d="M250 107 C330 107, 330 196, 392 196" stroke="#6b6f76" stroke-width="1.5" fill="none"/>
+  <rect x="30" y="130" width="220" height="30" rx="8" fill="#2a2b2f"/>
+  <text x="46" y="150" fill="#e6e6e6" font-size="13" text-anchor="start">Linux x86-64</text>
+  <path d="M250 145 C330 145, 330 196, 392 196" stroke="#6b6f76" stroke-width="1.5" fill="none"/>
+  <rect x="30" y="168" width="220" height="30" rx="8" fill="#2a2b2f"/>
+  <text x="46" y="188" fill="#e6e6e6" font-size="13" text-anchor="start">Linux ARM64</text>
+  <path d="M250 183 C330 183, 330 196, 392 196" stroke="#6b6f76" stroke-width="1.5" fill="none"/>
+  <rect x="30" y="206" width="220" height="30" rx="8" fill="#2a2b2f"/>
+  <text x="46" y="226" fill="#e6e6e6" font-size="13" text-anchor="start">Windows x64</text>
+  <path d="M250 221 C330 221, 330 196, 392 196" stroke="#6b6f76" stroke-width="1.5" fill="none"/>
+  <rect x="30" y="244" width="220" height="30" rx="8" fill="#2a2b2f"/>
+  <text x="46" y="264" fill="#e6e6e6" font-size="13" text-anchor="start">Windows ARM64</text>
+  <path d="M250 259 C330 259, 330 196, 392 196" stroke="#6b6f76" stroke-width="1.5" fill="none"/>
+  <rect x="30" y="282" width="220" height="30" rx="8" fill="#2a2b2f"/>
+  <text x="46" y="302" fill="#e6e6e6" font-size="13" text-anchor="start">Wasm in Node</text>
+  <path d="M250 297 C330 297, 330 196, 392 196" stroke="#6b6f76" stroke-width="1.5" fill="none"/>
+  <rect x="400" y="150" width="190" height="92" rx="8" fill="#2d2520" stroke="#e0803f" stroke-opacity="0.7"/>
+  <text x="495" y="180" fill="#e0803f" font-size="15" text-anchor="middle" font-weight="700">rr-netd</text>
+  <text x="495" y="202" fill="#a0a4ab" font-size="12" text-anchor="middle">seals one input</text>
+  <text x="495" y="220" fill="#a0a4ab" font-size="12" text-anchor="middle">timeline per race</text>
+  <path d="M590 196 L642.0 196.0" stroke="#6b6f76" stroke-width="1.5" fill="none"/>
+  <path d="M650 196 L642.0 191.0 L642.0 201.0z" fill="#6b6f76"/>
+  <rect x="660" y="136" width="270" height="120" rx="8" fill="#2a2b2f"/>
+  <text x="676" y="164" fill="#a0a4ab" font-size="12" text-anchor="start">every client runs the</text>
+  <text x="676" y="182" fill="#a0a4ab" font-size="12" text-anchor="start">full 60 Hz integer sim</text>
+  <text x="676" y="214" fill="#e6e6e6" font-size="13" text-anchor="start" font-weight="700">race hash</text>
+  <text x="676" y="236" fill="#57ab5a" font-size="13" text-anchor="start" font-weight="700">equal on all six</text>
+  <text x="30" y="344" fill="#6c717b" font-size="12" text-anchor="start">Rollback handles late inputs. If any platform rounded one value differently, the hashes would split.</text>
+</svg>
