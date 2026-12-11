@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>The parity harness: the original C and the Rust port render the same frame, and the framebuffers are compared byte for byte</title>
+  <rect width="960" height="400" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">How "identical" gets checked</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">Same seed, same scripted clock, same window size, same keys. Then compare every byte.</text>
+
+  <!-- top row: original -->
+  <rect x="30" y="92" width="200" height="104" rx="8" fill="#2a2b2f"/>
+  <text x="46" y="120" fill="#e6e6e6" font-size="14" font-weight="700">FLYBY2/*.c</text>
+  <text x="46" y="142" fill="#a0a4ab" font-size="12">Soji's 1990s C,</text>
+  <text x="46" y="160" fill="#a0a4ab" font-size="12">unmodified</text>
+
+  <rect x="270" y="92" width="250" height="104" rx="8" fill="#2a2b2f"/>
+  <text x="286" y="120" fill="#e6e6e6" font-size="14" font-weight="700">tools/ref/build.sh</text>
+  <text x="286" y="142" fill="#a0a4ab" font-size="12">clang, x86-64, long = 32 bit</text>
+  <text x="286" y="160" fill="#a0a4ab" font-size="12">fake Win32 headers → memory DIB</text>
+  <text x="286" y="178" fill="#a0a4ab" font-size="12">clock() made deterministic</text>
+
+  <rect x="560" y="92" width="170" height="104" rx="8" fill="#2a2b2f"/>
+  <text x="576" y="120" fill="#e6e6e6" font-size="14" font-weight="700">Rosetta</text>
+  <text x="576" y="142" fill="#a0a4ab" font-size="12">so (int)NaN is</text>
+  <text x="576" y="160" fill="#a0a4ab" font-size="12">0x80000000, as</text>
+  <text x="576" y="178" fill="#a0a4ab" font-size="12">on real x64</text>
+
+  <!-- bottom row: port -->
+  <rect x="30" y="236" width="200" height="104" rx="8" fill="#2d2520" stroke="#e0803f" stroke-opacity="0.6"/>
+  <text x="46" y="264" fill="#e6e6e6" font-size="14" font-weight="700">src/impulse/</text>
+  <text x="46" y="286" fill="#a0a4ab" font-size="12">the Rust port,</text>
+  <text x="46" y="304" fill="#a0a4ab" font-size="12">expression for</text>
+  <text x="46" y="322" fill="#a0a4ab" font-size="12">expression</text>
+
+  <rect x="270" y="236" width="460" height="104" rx="8" fill="#2d2520" stroke="#e0803f" stroke-opacity="0.6"/>
+  <text x="286" y="264" fill="#e6e6e6" font-size="14" font-weight="700">cargo run -- --seed 1 --frames 400 --dump</text>
+  <text x="286" y="286" fill="#a0a4ab" font-size="12">native on macOS and Linux, and as wasm in Node.</text>
+  <text x="286" y="304" fill="#a0a4ab" font-size="12">Both sides take sin/cos/tan/atan from the same</text>
+  <text x="286" y="322" fill="#a0a4ab" font-size="12">libm crate, so the math can't drift.</text>
+
+  <!-- arrows -->
+  <g stroke="#6b6f76" stroke-width="1.5" fill="none">
+    <path d="M230 144 H266"/><path d="M520 144 H556"/>
+    <path d="M230 288 H266"/>
+    <path d="M730 144 H780 V200"/><path d="M730 288 H780 V236"/>
+  </g>
+  <g fill="#6b6f76">
+    <path d="M266 139 l8 5 -8 5z"/><path d="M556 139 l8 5 -8 5z"/><path d="M266 283 l8 5 -8 5z"/>
+  </g>
+
+  <!-- compare -->
+  <rect x="760" y="196" width="180" height="44" rx="8" fill="#1f2a22" stroke="#57ab5a" stroke-opacity="0.8"/>
+  <text x="850" y="223" fill="#57ab5a" font-size="14" text-anchor="middle" font-weight="700">cmp framebuffers</text>
+  <text x="30" y="376" fill="#a0a4ab" font-size="12">Result: 105 of 105 sweep cases identical. 320×200 to 1921×1080, clock steps of 1 to 50 ms, up to 4000 frames.</text>
+</svg>

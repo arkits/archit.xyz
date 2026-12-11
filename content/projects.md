@@ -121,8 +121,11 @@ projects:
   - name: "flyby"
     year: "2022"
     tagline: "The FLYBY2 screensaver, rebuilt for the web."
-    description: "A TypeScript/WebGPU reimplementation of Soji Yamakawa's 90s Windows screensaver, aiming for behavior parity with the original C code, plus free-flight and drive sandbox modes."
-    tech: ["TypeScript", "WebGPU", "Bun"]
+    description: "A Rust port of Soji Yamakawa's 90s Windows screensaver that matches the original C code bit for bit, wrapped in a small engine with air shows, free flight and a GPU renderer. Runs in the browser and natively."
+    highlights:
+      - "The original C compiles into a reference harness; 105 of 105 frame comparisons are byte-identical."
+      - "Holds 120 fps at Retina full screen with depth of field, shadows and bloom on."
+    tech: ["Rust", "wgpu", "WebAssembly", "WebGPU"]
     links:
       - label: "live"
         url: "https://flyby.archit.xyz/"

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>Four attempts at porting FLYBY2, December 2025 to December 2026</title>
+  <rect width="960" height="380" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">Four tries at the same screensaver</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">Each one started over. Only the last one was checked against the original.</text>
+
+  <line x1="60" y1="120" x2="900" y2="120" stroke="#3a3d42" stroke-width="2"/>
+
+  <!-- 1 -->
+  <circle cx="105" cy="120" r="9" fill="#202124" stroke="#6b6f76" stroke-width="2"/>
+  <text x="105" y="100" fill="#a0a4ab" font-size="13" text-anchor="middle">Dec 2025</text>
+  <rect x="20" y="146" width="210" height="206" rx="8" fill="#2a2b2f"/>
+  <text x="36" y="174" fill="#e6e6e6" font-size="14" font-weight="700">React + Three.js</text>
+  <text x="36" y="200" fill="#a0a4ab" font-size="12">CRT shader, telemetry</text>
+  <text x="36" y="218" fill="#a0a4ab" font-size="12">panel, random camera</text>
+  <text x="36" y="236" fill="#a0a4ab" font-size="12">angles, smoke ribbons</text>
+  <text x="36" y="280" fill="#e5534b" font-size="12">✗ looked cool,</text>
+  <text x="36" y="298" fill="#e5534b" font-size="12">  wasn't FLYBY2</text>
+
+  <!-- 2 -->
+  <circle cx="345" cy="120" r="9" fill="#202124" stroke="#6b6f76" stroke-width="2"/>
+  <text x="345" y="100" fill="#a0a4ab" font-size="13" text-anchor="middle">Mar 2026</text>
+  <rect x="250" y="146" width="210" height="206" rx="8" fill="#2a2b2f"/>
+  <text x="266" y="174" fill="#e6e6e6" font-size="14" font-weight="700">TypeScript +</text>
+  <text x="266" y="192" fill="#e6e6e6" font-size="14" font-weight="700">WebGPU</text>
+  <text x="266" y="218" fill="#a0a4ab" font-size="12">ten spec docs, real</text>
+  <text x="266" y="236" fill="#a0a4ab" font-size="12">SRF/FLD parsers,</text>
+  <text x="266" y="254" fill="#a0a4ab" font-size="12">a sim on the side</text>
+  <text x="266" y="298" fill="#e5534b" font-size="12">✗ own report: "not</text>
+  <text x="266" y="316" fill="#e5534b" font-size="12">  at parity"</text>
+
+  <!-- 3 -->
+  <circle cx="575" cy="120" r="9" fill="#202124" stroke="#6b6f76" stroke-width="2"/>
+  <text x="575" y="100" fill="#a0a4ab" font-size="13" text-anchor="middle">Sep 2026</text>
+  <rect x="480" y="146" width="210" height="206" rx="8" fill="#2a2b2f"/>
+  <text x="496" y="174" fill="#e6e6e6" font-size="14" font-weight="700">TypeScript +</text>
+  <text x="496" y="192" fill="#e6e6e6" font-size="14" font-weight="700">WebGL2</text>
+  <text x="496" y="218" fill="#a0a4ab" font-size="12">the nicest UI,</text>
+  <text x="496" y="236" fill="#a0a4ab" font-size="12">original data files,</text>
+  <text x="496" y="254" fill="#a0a4ab" font-size="12">its own renderer</text>
+  <text x="496" y="298" fill="#e5534b" font-size="12">✗ close-ish, never</text>
+  <text x="496" y="316" fill="#e5534b" font-size="12">  shipped</text>
+
+  <!-- 4 -->
+  <circle cx="815" cy="120" r="9" fill="#e0803f"/>
+  <text x="815" y="100" fill="#e0803f" font-size="13" text-anchor="middle">Dec 6, 2026</text>
+  <rect x="710" y="146" width="230" height="206" rx="8" fill="#2d2520" stroke="#e0803f" stroke-opacity="0.7"/>
+  <text x="726" y="174" fill="#e6e6e6" font-size="14" font-weight="700">Rust → wasm + native</text>
+  <text x="726" y="200" fill="#a0a4ab" font-size="12">ports the software</text>
+  <text x="726" y="218" fill="#a0a4ab" font-size="12">renderer line by line,</text>
+  <text x="726" y="236" fill="#a0a4ab" font-size="12">diffs frames against</text>
+  <text x="726" y="254" fill="#a0a4ab" font-size="12">the compiled C</text>
+  <text x="726" y="298" fill="#57ab5a" font-size="12">✓ bit-for-bit after</text>
+  <text x="726" y="316" fill="#57ab5a" font-size="12">  44 minutes</text>
+</svg>
