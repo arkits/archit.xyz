@@ -193,8 +193,11 @@ projects:
   - name: "chaddi-tg"
     year: "2019"
     tagline: "Telegram bot for games, economy, and community."
-    description: "Handles chat onboarding and adds mini games, a lightweight economy, and a pile of silly commands to keep group chats lively."
-    tech: ["Python", "tdlib"]
+    description: "A bot that has lived in my friends' group chat since 2019: a fake currency, a dice game that mutes people, a spaCy-powered mom joke generator, and an AI that can search seven years of chat history."
+    highlights:
+      - "/mom tags a message with spaCy and builds a joke around its transitive verb."
+      - "10 million stored messages, readable by the /ai command through tool calls."
+    tech: ["Python", "python-telegram-bot", "PostgreSQL", "spaCy", "OpenRouter"]
     links:
       - label: "telegram"
         url: "https://t.me/chaddibot"

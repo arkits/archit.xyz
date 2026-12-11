@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>How /mom builds a joke: clean the message, tag it with spaCy, pick a transitive verb, put it in the past tense, fill the template</title>
+  <rect width="960" height="420" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">What /mom does with one message</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">Sam replies /mom to Priya's message. spaCy's small English model does the grammar.</text>
+
+  <!-- 1 input -->
+  <text x="30" y="104" fill="#6c717b" font-size="11">1  THE MESSAGE</text>
+  <rect x="30" y="114" width="420" height="40" rx="8" fill="#2a2b2f"/>
+  <text x="46" y="139" fill="#e6e6e6" font-size="14">I am deploying the new build tonight</text>
+
+  <!-- 2 tags -->
+  <text x="30" y="188" fill="#6c717b" font-size="11">2  en_core_web_sm TAGS EVERY TOKEN</text>
+  <g font-size="12">
+    <rect x="30"  y="198" width="40"  height="52" rx="6" fill="#2a2b2f"/><text x="50"  y="219" fill="#e6e6e6" text-anchor="middle">I</text><text x="50"  y="239" fill="#6c717b" text-anchor="middle">PRON</text>
+    <rect x="76"  y="198" width="48"  height="52" rx="6" fill="#2a2b2f"/><text x="100" y="219" fill="#e6e6e6" text-anchor="middle">am</text><text x="100" y="239" fill="#6c717b" text-anchor="middle">AUX</text>
+    <rect x="130" y="198" width="110" height="52" rx="6" fill="#2d2520" stroke="#e0803f" stroke-opacity="0.8"/><text x="185" y="219" fill="#e0803f" text-anchor="middle">deploying</text><text x="185" y="239" fill="#e0803f" text-anchor="middle">VERB · ROOT</text>
+    <rect x="246" y="198" width="48"  height="52" rx="6" fill="#2a2b2f"/><text x="270" y="219" fill="#e6e6e6" text-anchor="middle">the</text><text x="270" y="239" fill="#6c717b" text-anchor="middle">DET</text>
+    <rect x="300" y="198" width="52"  height="52" rx="6" fill="#2a2b2f"/><text x="326" y="219" fill="#e6e6e6" text-anchor="middle">new</text><text x="326" y="239" fill="#6c717b" text-anchor="middle">ADJ</text>
+    <rect x="358" y="198" width="92"  height="52" rx="6" fill="#2a2b2f" stroke="#a0a4ab" stroke-opacity="0.5"/><text x="404" y="219" fill="#e6e6e6" text-anchor="middle">build</text><text x="404" y="239" fill="#a0a4ab" text-anchor="middle">NOUN · dobj</text>
+    <rect x="456" y="198" width="76"  height="52" rx="6" fill="#2a2b2f"/><text x="494" y="219" fill="#e6e6e6" text-anchor="middle">tonight</text><text x="494" y="239" fill="#6c717b" text-anchor="middle">NOUN</text>
+  </g>
+  <path d="M404 250 C404 278, 185 278, 185 254" stroke="#a0a4ab" stroke-width="1.2" fill="none" stroke-dasharray="3 3"/>
+  <text x="250" y="290" fill="#a0a4ab" font-size="11">has a direct object → transitive</text>
+
+  <!-- 3 rules -->
+  <text x="580" y="104" fill="#6c717b" font-size="11">3  PICK A VERB THAT WORKS</text>
+  <rect x="580" y="114" width="350" height="176" rx="8" fill="#2a2b2f"/>
+  <text x="596" y="140" fill="#e6e6e6" font-size="12">skip boring lemmas:</text>
+  <text x="596" y="158" fill="#a0a4ab" font-size="12">be have do get go say tell…</text>
+  <text x="596" y="186" fill="#e6e6e6" font-size="12">prefer verbs with an object.</text>
+  <text x="596" y="204" fill="#a0a4ab" font-size="12">"went your mom" isn't a joke</text>
+  <text x="596" y="232" fill="#e6e6e6" font-size="12">no verb? try an adjective,</text>
+  <text x="596" y="250" fill="#a0a4ab" font-size="12">then a proper noun, then give</text>
+  <text x="596" y="268" fill="#a0a4ab" font-size="12">up with a canned reply</text>
+
+  <!-- 4 past tense -->
+  <text x="30" y="326" fill="#6c717b" font-size="11">4  PAST TENSE</text>
+  <rect x="30" y="336" width="250" height="52" rx="8" fill="#2a2b2f"/>
+  <text x="46" y="367" fill="#e6e6e6" font-size="14">deploy → deployed</text>
+
+  <!-- 5 output -->
+  <text x="310" y="326" fill="#6c717b" font-size="11">5  THE TEMPLATE, REPLIED TO PRIYA</text>
+  <rect x="310" y="336" width="620" height="52" rx="8" fill="#1f2a22" stroke="#57ab5a" stroke-opacity="0.7"/>
+  <text x="326" y="367" fill="#57ab5a" font-size="15">Sam deployed your mom last night</text>
+</svg>
