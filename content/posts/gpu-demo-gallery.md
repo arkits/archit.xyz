@@ -83,11 +83,11 @@ Some demos hid their files. Rage Dawning's `.ras` archive scrambles its name tab
 
 ## What the tests didn't catch
 
-The pixel gate checked that the browser builds matched the native build. It said nothing about whether the native build matched the 2003 original. I caught most fidelity bugs by opening the page and posting a screenshot, usually with more capital letters than needed.
+The pixel gate checked that the browser builds matched the native build. It said nothing about whether the native build matched the 2003 original. I caught most fidelity bugs by opening the page, comparing it with the original, and sending the agent a screenshot.
 
-"Hair and face are very broken!!" on the ATI Ruby demos. "Look the eyes and the pants!!" on Timbury. "Grand Bleu lighting doesn't look right. Looks too dark." Then, after a round of fixes on Timbury that weren't fixes: "FIX THE NOT FIXED!!!"
+The Ruby demos had broken hair and faces. Timbury's eyes and trousers rendered wrong. Grand Bleu was lit too dark. Timbury needed a second round, because the first round of fixes didn't fix much.
 
-That last one is a good story. The agent's next report found the real cause. The port only rotated the eyeballs about their pivot points. Every other part rotated about the wrong point, so glasses arms, leaves and flytrap heads floated away and both movie cameras aimed at nothing. An earlier session had added a made-up "turn the camera toward his head" correction, which hid the bug. Once the pivots were right, the cameras played as animated and the demo's actual story appeared: a beetle lands on a plant, Timbury picks it up, a vine grabs him. The agent also admitted its earlier "the beetle is staged offscreen" explanation was wrong. The original program adds a fixed offset of about 14,600 units to the beetle's path right after loading. That was in the decompile all along.
+That second round is a good story, because it found the real cause. The port only rotated the eyeballs about their pivot points. Every other part rotated about the wrong point, so glasses arms, leaves and flytrap heads floated away and both movie cameras aimed at nothing. An earlier session had added a made-up "turn the camera toward his head" correction, which hid the bug. Once the pivots were right, the cameras played as animated and the demo's actual story appeared: a beetle lands on a plant, Timbury picks it up, a vine grabs him. The agent also admitted its earlier "the beetle is staged offscreen" explanation was wrong. The original program adds a fixed offset of about 14,600 units to the beetle's path right after loading. That was in the decompile all along.
 
 {{< image src="/img/gpu-demo-gallery/timbury.jpg" alt="The Timbury port: a green beetle on a curled vine under a blue sky, with the demo's menu" position="center" >}}
 
