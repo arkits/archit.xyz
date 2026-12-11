@@ -3,6 +3,22 @@ title: "Stuff that I've worked on"
 layout: "projects"
 intro: "Things I've built across web, games, tooling, and data visualization. Most started because something annoyed me or looked fun to take apart."
 projects:
+  - name: "tandem"
+    year: "2026"
+    status: "wip"
+    tagline: "KDE Connect client for macOS, written in Rust."
+    description: "Read and answer your Android texts on a Mac, get phone notifications as native banners with inline reply, and share clipboard, files and media control. Works with the stock KDE Connect Android app, so there's nothing to install on the phone."
+    highlights:
+      - "RCS through a small Go helper that pairs with Google Messages the way messages.google.com does."
+      - "A fake phone in the CLI speaks the real protocol over loopback, for end-to-end tests and UI work without a device."
+    tech: ["Rust", "GPUI", "Go", "SQLite", "TLS"]
+    links:
+      - label: "site"
+        url: "https://arkits.github.io/tandem/"
+      - label: "github"
+        url: "https://github.com/arkits/tandem"
+      - label: "blog post"
+        url: "/posts/tandem"
   - name: "moonlight-rs"
     year: "2026"
     status: "wip"
