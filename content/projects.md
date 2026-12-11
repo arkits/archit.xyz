@@ -167,7 +167,10 @@ projects:
     icon: "/img/project-icons/historian.svg"
     year: "2020"
     tagline: "Search your browser history properly."
-    description: "Turns browser history into a local, searchable database with full-text search, entity extraction, and SQL queries."
+    description: "A personal archive that collects pages I visit, songs I play and videos I like into one timeline, with Postgres full-text search. Started in 2020, rewritten in 2022 and again in 2026."
+    highlights:
+      - "Chrome and Firefox extension batches page visits to the server with an API key."
+      - "A generated tsvector column with a GIN index; queries use websearch syntax."
     tech: ["TypeScript", "Bun", "React", "tRPC", "PostgreSQL"]
     links:
       - label: "live"

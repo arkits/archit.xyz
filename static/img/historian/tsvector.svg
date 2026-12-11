@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>What Postgres indexes for one page visit, and why searching postgres finds nothing while postgresql finds it</title>
+  <rect width="960" height="400" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">What the search index actually sees</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">to_tsvector('english', title || url) for one visit to the Postgres docs.</text>
+
+  <text x="30" y="102" fill="#6c717b" font-size="11">TITLE + URL</text>
+  <rect x="30" y="112" width="900" height="58" rx="8" fill="#2a2b2f"/>
+  <text x="46" y="136" fill="#e6e6e6" font-size="13">PostgreSQL: Documentation: 18: 12.9. Preferred Index Types for Text Search</text>
+  <text x="46" y="156" fill="#a0a4ab" font-size="13">https://www.postgresql.org/docs/current/textsearch-indexes.html</text>
+
+  <text x="30" y="200" fill="#6c717b" font-size="11">LEXEMES (stemmed, stop words dropped)</text>
+  <g font-size="13">
+    <rect x="30"  y="210" width="112" height="30" rx="6" fill="#2d2520" stroke="#e0803f" stroke-opacity="0.7"/><text x="86"  y="230" fill="#e0803f" text-anchor="middle">postgresql</text>
+    <rect x="150" y="210" width="88"  height="30" rx="6" fill="#2a2b2f"/><text x="194" y="230" fill="#e6e6e6" text-anchor="middle">document</text>
+    <rect x="246" y="210" width="60"  height="30" rx="6" fill="#2a2b2f"/><text x="276" y="230" fill="#e6e6e6" text-anchor="middle">prefer</text>
+    <rect x="314" y="210" width="56"  height="30" rx="6" fill="#2a2b2f"/><text x="342" y="230" fill="#e6e6e6" text-anchor="middle">index</text>
+    <rect x="378" y="210" width="50"  height="30" rx="6" fill="#2a2b2f"/><text x="403" y="230" fill="#e6e6e6" text-anchor="middle">type</text>
+    <rect x="436" y="210" width="50"  height="30" rx="6" fill="#2a2b2f"/><text x="461" y="230" fill="#e6e6e6" text-anchor="middle">text</text>
+    <rect x="494" y="210" width="64"  height="30" rx="6" fill="#2a2b2f"/><text x="526" y="230" fill="#e6e6e6" text-anchor="middle">search</text>
+    <rect x="566" y="210" width="164" height="30" rx="6" fill="#2a2b2f"/><text x="648" y="230" fill="#e6e6e6" text-anchor="middle">www.postgresql.org</text>
+    <rect x="738" y="210" width="40"  height="30" rx="6" fill="#2a2b2f"/><text x="758" y="230" fill="#e6e6e6" text-anchor="middle">18</text>
+    <rect x="786" y="210" width="56"  height="30" rx="6" fill="#2a2b2f"/><text x="814" y="230" fill="#e6e6e6" text-anchor="middle">12.9</text>
+    <text x="852" y="230" fill="#a0a4ab">+ path</text>
+  </g>
+
+  <text x="30" y="282" fill="#6c717b" font-size="11">QUERIES, websearch_to_tsquery('english', …)</text>
+  <rect x="30" y="292" width="440" height="40" rx="8" fill="#2a2b2f"/>
+  <text x="46" y="317" fill="#e6e6e6" font-size="13">postgres</text>
+  <text x="300" y="317" fill="#e5534b" font-size="13">→ 'postgr'  ✗ 0</text>
+  <rect x="490" y="292" width="440" height="40" rx="8" fill="#2a2b2f"/>
+  <text x="506" y="317" fill="#e6e6e6" font-size="13">postgresql</text>
+  <text x="760" y="317" fill="#57ab5a" font-size="13">✓ match</text>
+  <rect x="30" y="342" width="440" height="40" rx="8" fill="#2a2b2f"/>
+  <text x="46" y="367" fill="#e6e6e6" font-size="13">text search -drizzle</text>
+  <text x="300" y="367" fill="#57ab5a" font-size="13">✓ match</text>
+  <rect x="490" y="342" width="440" height="40" rx="8" fill="#2a2b2f"/>
+  <text x="506" y="367" fill="#e6e6e6" font-size="13">"view transition"</text>
+  <text x="760" y="367" fill="#a0a4ab" font-size="13">phrase, in order</text>
+</svg>

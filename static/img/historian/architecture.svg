@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>Historian's data flow: a browser extension and OAuth syncs for Spotify and YouTube write into one history table in Postgres, which the React app reads over tRPC</title>
+  <rect width="960" height="360" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">Everything goes in one table</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">Each source writes rows of (type, contentId, content as JSON, timelineTime).</text>
+
+  <!-- sources -->
+  <rect x="30" y="92" width="250" height="78" rx="8" fill="#2a2b2f"/>
+  <text x="46" y="118" fill="#e6e6e6" font-size="14" font-weight="700">Browser extension</text>
+  <text x="46" y="138" fill="#a0a4ab" font-size="12">Chrome and Firefox. Queues</text>
+  <text x="46" y="156" fill="#a0a4ab" font-size="12">visits, posts 50 every 30 s</text>
+
+  <rect x="30" y="182" width="250" height="60" rx="8" fill="#2a2b2f"/>
+  <text x="46" y="207" fill="#e6e6e6" font-size="14" font-weight="700">Spotify</text>
+  <text x="46" y="227" fill="#a0a4ab" font-size="12">OAuth, recently played</text>
+
+  <rect x="30" y="254" width="250" height="60" rx="8" fill="#2a2b2f"/>
+  <text x="46" y="279" fill="#e6e6e6" font-size="14" font-weight="700">YouTube</text>
+  <text x="46" y="299" fill="#a0a4ab" font-size="12">Google OAuth, liked videos</text>
+
+  <!-- server -->
+  <rect x="360" y="150" width="220" height="110" rx="8" fill="#2a2b2f"/>
+  <text x="376" y="178" fill="#e6e6e6" font-size="14" font-weight="700">Bun server</text>
+  <text x="376" y="200" fill="#a0a4ab" font-size="12">/api/extension/import</text>
+  <text x="376" y="218" fill="#a0a4ab" font-size="12">  (X-API-Key)</text>
+  <text x="376" y="240" fill="#a0a4ab" font-size="12">tRPC + better-auth</text>
+
+  <!-- db -->
+  <rect x="660" y="120" width="270" height="170" rx="8" fill="#2d2520" stroke="#e0803f" stroke-opacity="0.7"/>
+  <text x="676" y="148" fill="#e0803f" font-size="14" font-weight="700">Postgres: history</text>
+  <text x="676" y="172" fill="#a0a4ab" font-size="12">type        page | spotify_play</text>
+  <text x="676" y="190" fill="#a0a4ab" font-size="12">            | youtube_like</text>
+  <text x="676" y="208" fill="#a0a4ab" font-size="12">content     jsonb</text>
+  <text x="676" y="226" fill="#a0a4ab" font-size="12">searchVector tsvector,</text>
+  <text x="676" y="244" fill="#a0a4ab" font-size="12">  generated + GIN index</text>
+  <text x="676" y="268" fill="#a0a4ab" font-size="12">unique(contentId, user,</text>
+  <text x="676" y="284" fill="#a0a4ab" font-size="12">  type, timelineTime)</text>
+
+  <!-- arrows -->
+  <g stroke="#6b6f76" stroke-width="1.5" fill="none">
+    <path d="M280 131 C320 131, 320 190, 356 190"/>
+    <path d="M280 212 C320 212, 320 205, 356 205"/>
+    <path d="M280 284 C320 284, 320 222, 356 222"/>
+    <path d="M580 205 H656"/>
+  </g>
+  <g fill="#6b6f76"><path d="M356 185 l8 5 -8 5z"/><path d="M356 200 l8 5 -8 5z"/><path d="M356 217 l8 5 -8 5z"/><path d="M656 200 l8 5 -8 5z"/></g>
+
+  <text x="360" y="300" fill="#a0a4ab" font-size="12">React 19 app reads it back:</text>
+  <text x="360" y="318" fill="#a0a4ab" font-size="12">timeline, heatmap, search</text>
+</svg>
