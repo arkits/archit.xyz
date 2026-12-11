@@ -14,6 +14,8 @@ KDE Connect is the obvious answer. It has a good Android app and an open protoco
 
 By Sunday night [arkits/tandem](https://github.com/arkits/tandem) had 27 commits, about 17,000 lines of Rust and a little Go, CI, nightlies and a landing page. It does SMS and MMS, RCS through Google Messages, Android-style notification cards with native macOS banners and inline reply, a menu bar extra, clipboard sync, file sharing, media control, the phone as a touchpad, and browsing the phone's storage. It works against the stock KDE Connect Android app. Nothing to install on the phone.
 
+{{< image src="/img/tandem/messages.png" alt="Tandem's Messages view in the Liquid Glass style, with a device card showing battery and signal, a conversation list and an open thread, all from the fake phone" position="center" >}}
+
 I wrote none of the code. It took twelve Claude Code sessions, a few of them running at once on the same checkout, which turned out to be its own lesson.
 
 ## The ground rules
@@ -27,11 +29,17 @@ Claude read the KDE Connect sources, wrote a plan, and came back with nine quest
 
 The "no phone app" rule cost a lot later. I'd make it again. The whole point is that you install KDE Connect from the Play Store and Tandem just works.
 
+Here's how the pieces ended up fitting together. The RCS half on the bottom row came later.
+
+{{< image src="/img/tandem/architecture.svg" alt="Diagram: the KDE Connect app on the phone talks to tandem-core on the Mac over LAN TLS. Google Messages on the phone talks through Google's servers to tandem-gm, a Go helper that talks to tandem-core over JSON lines on stdio. tandem-core feeds the GPUI app." position="center" >}}
+
 ## The protocol has a twist
 
 KDE Connect v8 is simple on paper. Each packet is one line of JSON. Devices broadcast an identity packet over UDP on port 1716 and over Bonjour. Files travel on a separate TLS connection on a port between 1739 and 1764.
 
 The odd part is the handshake. The device that opens the TCP connection sends a plain-text identity packet, then becomes the TLS *server*. The device that accepted the TCP connection becomes the TLS client. The comment in `core.rs` is one line: "Inverted roles: the TCP client is the TLS server." Both sides use self-signed certificates. Before pairing any certificate is accepted, and after pairing only the pinned one is. rustls doesn't do any of that out of the box, so Tandem has custom verifiers for both directions.
+
+{{< image src="/img/tandem/handshake.svg" alt="Sequence diagram: the phone opens TCP to the Mac and sends a plain JSON identity packet. Then TLS starts with roles flipped, the Mac sends the ClientHello as TLS client and the phone is the TLS server. Then both exchange full identity and capabilities, then a pair request with a timestamp." position="center" >}}
 
 Pairing shows an 8-character code on both screens, computed from both public keys and a timestamp. Seeing the same code on my Mac and my phone was the moment I believed this would work.
 
@@ -46,6 +54,10 @@ The best decision in the first session was `tandem-cli fake-phone`. It's a full 
 
 I ended up using it for three things. It's the backbone of the end-to-end tests in `tandem-core`. It lets the GPUI app run with no phone at all. And it let Claude take screenshots of UI changes without touching my real messages. Later features, like clipboard, file transfer, calls, media and remote input, are mostly covered by these loopback tests and haven't had much real-phone time yet. The README says so.
 
+Every screenshot in this post comes from the fake phone, which is why everyone is named Maya Patel or Leo Martins. Here's the very first build that ran, before I asked for macOS-style icons instead of emoji:
+
+{{< image src="/img/tandem/first-build.png" alt="The first Tandem build: a sidebar with emoji icons for Messages and Notifications and a Pair button for a device called Fake Pixel" position="center" >}}
+
 ## GPUI, briefly
 
 GPUI is fast in release builds and painfully slow in debug builds. One block in `Cargo.toml` fixes most of that:
@@ -59,6 +71,14 @@ Dependencies compile optimized and your own crates stay debuggable. The conversa
 
 Two macOS facts I learned the annoying way. Notifications posted with `osascript` are credited to Script Editor, so clicking one opens Script Editor. Real banners with inline reply need `UNUserNotificationCenter`, which needs an actual `.app` bundle. So `scripts/bundle-macos.sh` builds an ad-hoc signed `Tandem.app`, and `cargo run` falls back to the Script Editor banners. Also, a bare `cargo run` binary has no bundle, so the Dock shows a generic exec icon. That got fixed this week by setting the Dock icon at runtime from the PNG.
 
+I also sent Claude a screenshot of my phone's notification shade and asked for cards that look like that. Conversations stack per sender with an avatar and app badge, and expand to show every message with Reply, Mark as read and Dismiss:
+
+{{< image src="/img/tandem/notifications.png" alt="Android-style notification cards in Tandem: a stacked conversation from Maya Patel expanded with Reply, Mark as read and Dismiss buttons, plus Photos and Calendar notifications" position="center" >}}
+
+Tandem keeps running with no windows open, so most of the time I only see the menu bar popover:
+
+{{< image src="/img/tandem/menu-bar.png" alt="Tandem's menu bar popover with device battery and signal, recent message threads, a calendar notification, and Open Tandem and Notifications buttons" position="center" >}}
+
 ## RCS, and why Shizuku doesn't help
 
 Then I asked the obvious question: what about RCS? A lot of my chats are RCS now, and none of them showed up.
@@ -67,13 +87,19 @@ KDE Connect's Android app reads the phone's SMS/MMS database. Google Messages ke
 
 The way in was [mautrix-gmessages](https://github.com/mautrix/gmessages). Its `libgm` library pairs with Google Messages the same way messages.google.com does, and sees everything: SMS, MMS, RCS, full history, sending. It's Go and AGPL. Tandem is Rust and GPL. So Claude wrote `tandem-gm`, a small Go program that wraps libgm and talks to Tandem in JSON lines over stdin and stdout. Tandem spawns it as a child process. It ships as a separate program with its own license. Once linked, conversations and sending for that phone go through Google Messages, while contacts, notifications and battery still come over KDE Connect.
 
-It relays through Google's servers and the phone has to be online. That's fine for me.
+It relays through Google's servers and the phone has to be online. That's fine for me. RCS threads get a small badge and sit in the same list as SMS:
+
+{{< image src="/img/tandem/rcs-thread.png" alt="A Tandem conversation marked with an RCS badge next to the contact name, alongside a group chat in the conversation list" position="center" >}}
 
 ## Five tries at a Google sign-in
 
 This was the part of the weekend that felt most like real engineering, because every fix hit a wall none of us knew about in advance.
 
-My phone's Google Messages no longer offers the QR scanner. Newer builds pair with computers through your Google account and an emoji you tap on the phone. libgm supports this if you give it Google cookies. Getting those cookies took five commits in one afternoon:
+My phone's Google Messages no longer offers the QR scanner. Newer builds pair with computers through your Google account and an emoji you tap on the phone. libgm supports this if you give it Google cookies. Getting those cookies took five commits in one afternoon.
+
+{{< image src="/img/tandem/signin.svg" alt="Five sign-in attempts. 1, WebKit window: passkeys don't work. 2, Chrome with a DevTools port: UI froze from a deadlock. 3, reading the user's Chrome cookies: blocked by the macOS sandbox and newer encryption. 4, Chrome with DevTools again: Google says the browser may not be secure. 5, plain Chrome, then reopen the profile headless to read cookies: linked in about 32 seconds." position="center" >}}
+
+In more detail:
 
 1. **A WebKit window inside Tandem.** Google's sign-in page loaded fine. My Google account uses a passkey, and WebKit windows in third-party apps can't use google.com passkeys. Dead.
 2. **Chrome with a temporary profile and a DevTools port.** Passkeys work in real Chrome. Tandem launched it with `--remote-debugging-port` and planned to read cookies over DevTools once sign-in landed on messages.google.com. While testing this, the UI froze on the first poll. More on that below.
@@ -82,6 +108,8 @@ My phone's Google Messages no longer offers the QR scanner. Newer builds pair wi
 5. **What worked.** Launch a plain Chrome window with a throwaway profile and no DevTools. Watch that profile's cookie database file until the Google Messages cookies show up. Quit Chrome. Relaunch the same profile *headless*, with DevTools, and ask it for the now-decrypted cookies. Add `--use-mock-keychain` so there's no keychain prompt. Delete the profile.
 
 The log from the first real attempt: sign-in done after about 32 seconds, cookies read, emoji tapped, RCS chats in the list. Every step before that had come with Claude saying it hadn't been able to test the Google side, and it was right to keep saying it.
+
+{{< image src="/img/tandem/rcs-emoji.png" alt="Tandem's RCS settings page asking the user to tap the matching fox emoji in Google Messages on the phone" position="center" >}}
 
 The trick in step 5 is the useful bit. Google checks the browser *while you sign in*. Nobody checks a headless browser reading back its own profile afterwards.
 
@@ -141,7 +169,27 @@ It also caught two races. Two incoming files with the same name could overwrite 
 
 ## The icon
 
-I spent an embarrassing share of the weekend on the icon. Claude drew the candidates as SVG and rendered them to PNG. Round one was five careful, Apple-flavored icons and I didn't like any of them. I asked for wilder and more abstract. I liked "mercury", a liquid metal blob, and asked for it blobbier. Then I rejected that round too and asked for ten new ones about glass, reflection, refraction, light and layers. Number one was a prism. A beam of light comes in from the upper left, bends at the glass, and fans out into a spectrum. That's the icon.
+I spent an embarrassing share of the weekend on the icon. Claude wrote each candidate as SVG from a Python script, rendered it to PNG with headless Chrome, and put them on a contact sheet with small sizes along the bottom, so I could see how each one holds up in the Dock and in Finder lists.
+
+Round one was five careful, Apple-flavored icons. I didn't like any of them.
+
+{{< image src="/img/tandem/icons-round1.jpg" alt="Round one: five app icons named continuity, bubbles, linked, object and monogram, each shown large and at smaller sizes" position="center" >}}
+
+I asked for wilder and more abstract.
+
+{{< image src="/img/tandem/icons-round2.jpg" alt="Round two: five abstract icons named orbit, mercury, interference, helix and lens" position="center" >}}
+
+I liked mercury and asked for it blobbier. I liked interference too, but at small sizes the rings turned to mush, which the bottom strip of the sheet makes obvious.
+
+{{< image src="/img/tandem/icons-mercury.jpg" alt="A blobbier mercury icon next to a bolder interference icon, with small sizes along the bottom" position="center" >}}
+
+I still wasn't sold, and asked for ten new ones about glass, reflection, refraction, light and layers.
+
+{{< image src="/img/tandem/icons-round3.jpg" alt="Round three: ten glass-themed icons named prism, stack, caustics, orb, overlap, dichroic, mirror, rods, fresnel and veil" position="center" >}}
+
+Number one was the prism. After a polish pass, a beam of light comes in from the upper left, bends at the glass, and fans out into a spectrum. That's the icon.
+
+{{< image src="/img/tandem/icon.png" alt="Tandem's final app icon: a rounded glass prism splitting a beam of white light into a spectrum" position="center" width="256" >}}
 
 ## What I'd tell myself on Saturday
 

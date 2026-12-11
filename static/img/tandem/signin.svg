@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="IBM Plex Mono, Menlo, monospace" font-size="13">
+  <rect width="760" height="440" rx="10" fill="#1a1b1e"/>
+  <text x="30" y="36" fill="#6c717b" font-size="11">ATTEMPT</text>
+  <text x="420" y="36" fill="#6c717b" font-size="11">WHAT STOPPED IT</text>
+  <g>
+    <rect x="20" y="50" width="720" height="66" rx="8" fill="#26282c"/>
+    <circle cx="46" cy="83" r="13" fill="none" stroke="#e5534b" stroke-width="1.5"/><text x="46" y="88" fill="#e5534b" text-anchor="middle">1</text>
+    <text x="72" y="79" fill="#e8e8e8">WebKit window inside Tandem</text>
+    <text x="420" y="79" fill="#e5534b">✗ passkeys don't work in an</text>
+    <text x="420" y="97" fill="#e5534b">  app's WebKit view</text>
+  </g>
+  <g>
+    <rect x="20" y="124" width="720" height="66" rx="8" fill="#26282c"/>
+    <circle cx="46" cy="157" r="13" fill="none" stroke="#e5534b" stroke-width="1.5"/><text x="46" y="162" fill="#e5534b" text-anchor="middle">2</text>
+    <text x="72" y="153" fill="#e8e8e8">Chrome, temp profile,</text>
+    <text x="72" y="171" fill="#e8e8e8">DevTools port</text>
+    <text x="420" y="153" fill="#e5534b">✗ UI froze on first poll</text>
+    <text x="420" y="171" fill="#e5534b">  (a deadlock in Tandem)</text>
+  </g>
+  <g>
+    <rect x="20" y="198" width="720" height="66" rx="8" fill="#26282c"/>
+    <circle cx="46" cy="231" r="13" fill="none" stroke="#e5534b" stroke-width="1.5"/><text x="46" y="236" fill="#e5534b" text-anchor="middle">3</text>
+    <text x="72" y="227" fill="#e8e8e8">Read my own Chrome's cookies</text>
+    <text x="72" y="245" fill="#e8e8e8">with the Safe Storage key</text>
+    <text x="420" y="227" fill="#e5534b">✗ sandbox: deny file-read-data</text>
+    <text x="420" y="245" fill="#e5534b">  + newer cookie encryption</text>
+  </g>
+  <g>
+    <rect x="20" y="272" width="720" height="66" rx="8" fill="#26282c"/>
+    <circle cx="46" cy="305" r="13" fill="none" stroke="#e5534b" stroke-width="1.5"/><text x="46" y="310" fill="#e5534b" text-anchor="middle">4</text>
+    <text x="72" y="301" fill="#e8e8e8">Back to Chrome with</text>
+    <text x="72" y="319" fill="#e8e8e8">a DevTools port</text>
+    <text x="420" y="301" fill="#e5534b">✗ "This browser or app</text>
+    <text x="420" y="319" fill="#e5534b">  may not be secure"</text>
+  </g>
+  <g>
+    <rect x="20" y="346" width="720" height="80" rx="8" fill="#1f2a22" stroke="#57ab5a" stroke-opacity="0.7"/>
+    <circle cx="46" cy="386" r="13" fill="none" stroke="#57ab5a" stroke-width="1.5"/><text x="46" y="391" fill="#57ab5a" text-anchor="middle">5</text>
+    <text x="72" y="372" fill="#e8e8e8">Plain Chrome, temp profile</text>
+    <text x="72" y="390" fill="#9ea3ad" font-size="12">→ watch the cookie file → quit</text>
+    <text x="72" y="408" fill="#9ea3ad" font-size="12">→ reopen headless + DevTools → read</text>
+    <text x="420" y="381" fill="#57ab5a">✓ linked, about 32 s</text>
+    <text x="420" y="399" fill="#57ab5a">  after starting sign-in</text>
+  </g>
+</svg>

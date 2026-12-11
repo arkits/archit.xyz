@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="IBM Plex Mono, Menlo, monospace" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9ea3ad"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffa86a"/></marker>
+  </defs>
+  <rect width="760" height="330" rx="10" fill="#1a1b1e"/>
+  <!-- phone -->
+  <rect x="20" y="60" width="210" height="250" rx="14" fill="none" stroke="#4a4e57" stroke-dasharray="4 4"/>
+  <text x="34" y="84" fill="#9ea3ad">Android phone</text>
+  <rect x="38" y="130" width="174" height="56" rx="8" fill="#26282c" stroke="#4a4e57"/>
+  <text x="125" y="155" fill="#e8e8e8" text-anchor="middle">KDE Connect app</text>
+  <text x="125" y="173" fill="#6c717b" text-anchor="middle" font-size="11">stock, from Play Store</text>
+  <rect x="38" y="230" width="174" height="56" rx="8" fill="#26282c" stroke="#4a4e57"/>
+  <text x="125" y="255" fill="#e8e8e8" text-anchor="middle">Google Messages</text>
+  <text x="125" y="273" fill="#6c717b" text-anchor="middle" font-size="11">holds the RCS chats</text>
+  <!-- google -->
+  <rect x="290" y="230" width="150" height="56" rx="28" fill="#26282c" stroke="#4a4e57"/>
+  <text x="365" y="255" fill="#e8e8e8" text-anchor="middle">Google's</text>
+  <text x="365" y="272" fill="#e8e8e8" text-anchor="middle">servers</text>
+  <!-- mac -->
+  <rect x="490" y="20" width="250" height="290" rx="14" fill="none" stroke="#ffa86a" stroke-opacity="0.5" stroke-dasharray="4 4"/>
+  <text x="504" y="44" fill="#ffa86a">Mac</text>
+  <rect x="510" y="56" width="210" height="50" rx="8" fill="#26282c" stroke="#4a4e57"/>
+  <text x="615" y="78" fill="#e8e8e8" text-anchor="middle">Tandem.app</text>
+  <text x="615" y="95" fill="#6c717b" text-anchor="middle" font-size="11">GPUI, menu bar, banners</text>
+  <rect x="510" y="130" width="210" height="56" rx="8" fill="#2d2621" stroke="#ffa86a"/>
+  <text x="615" y="155" fill="#ffa86a" text-anchor="middle">tandem-core</text>
+  <text x="615" y="173" fill="#9ea3ad" text-anchor="middle" font-size="11">Rust, protocol + SQLite</text>
+  <rect x="510" y="230" width="210" height="56" rx="8" fill="#26282c" stroke="#4a4e57"/>
+  <text x="615" y="255" fill="#e8e8e8" text-anchor="middle">tandem-gm</text>
+  <text x="615" y="273" fill="#6c717b" text-anchor="middle" font-size="11">Go, wraps libgm</text>
+  <!-- arrows -->
+  <line x1="214" y1="158" x2="506" y2="158" stroke="#ffa86a" stroke-width="2" marker-start="url(#o)" marker-end="url(#o)"/>
+  <text x="360" y="148" fill="#ffa86a" text-anchor="middle" font-size="12">LAN · TLS · KDE Connect v8</text>
+  <text x="360" y="176" fill="#6c717b" text-anchor="middle" font-size="11">SMS, MMS, contacts, notifications,</text>
+  <text x="360" y="191" fill="#6c717b" text-anchor="middle" font-size="11">files, clipboard, media, input</text>
+  <line x1="214" y1="258" x2="286" y2="258" stroke="#9ea3ad" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <line x1="444" y1="258" x2="506" y2="258" stroke="#9ea3ad" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="365" y="306" fill="#6c717b" text-anchor="middle" font-size="11">SMS + MMS + RCS, unofficial</text>
+  <line x1="615" y1="226" x2="615" y2="190" stroke="#9ea3ad" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="605" y="212" fill="#9ea3ad" font-size="11" text-anchor="end">JSON lines, stdio</text>
+  <line x1="615" y1="126" x2="615" y2="110" stroke="#9ea3ad" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+</svg>
