@@ -75,6 +75,8 @@ projects:
         url: "https://road-rash.archit.xyz/"
       - label: "github"
         url: "https://github.com/arkits/road-rash"
+      - label: "blog post"
+        url: "/posts/road-rash"
   - name: "carrom"
     year: "2026"
     tagline: "3D carrom in the browser."
