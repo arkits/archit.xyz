@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>Four different strings encoded again and again all start to share the prefix Vm0wd2QyUXlVWGxW within about eleven layers</title>
+  <rect width="960" height="450" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">Every string ends up at Vm0w</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">The orange part of each cell matches the same fixed prefix. First 14 characters of each layer shown.</text>
+  <text x="110" y="100" fill="#e6e6e6" font-size="13" font-weight="700">&quot;Hello world&quot;</text>
+  <text x="315" y="100" fill="#e6e6e6" font-size="13" font-weight="700">&quot;rm -rf /tmp/x&quot;</text>
+  <text x="520" y="100" fill="#e6e6e6" font-size="13" font-weight="700">&quot;a&quot;</text>
+  <text x="725" y="100" fill="#e6e6e6" font-size="13" font-weight="700">&quot;password&quot;</text>
+  <text x="70" y="136" fill="#6c717b" font-size="12" text-anchor="end">1</text>
+  <text x="110" y="136" font-size="13" xml:space="preserve"><tspan fill="#e0803f"></tspan><tspan fill="#6c717b">SGVsbG8gd29ybG</tspan></text>
+  <text x="315" y="136" font-size="13" xml:space="preserve"><tspan fill="#e0803f"></tspan><tspan fill="#6c717b">cm0gLXJmIC90bX</tspan></text>
+  <text x="520" y="136" font-size="13" xml:space="preserve"><tspan fill="#e0803f"></tspan><tspan fill="#6c717b">YQ==</tspan></text>
+  <text x="725" y="136" font-size="13" xml:space="preserve"><tspan fill="#e0803f"></tspan><tspan fill="#6c717b">cGFzc3dvcmQ=</tspan></text>
+  <text x="70" y="160" fill="#6c717b" font-size="12" text-anchor="end">2</text>
+  <text x="110" y="160" font-size="13" xml:space="preserve"><tspan fill="#e0803f"></tspan><tspan fill="#6c717b">U0dWc2JHOGdkMj</tspan></text>
+  <text x="315" y="160" font-size="13" xml:space="preserve"><tspan fill="#e0803f"></tspan><tspan fill="#6c717b">Y20wZ0xYSm1JQz</tspan></text>
+  <text x="520" y="160" font-size="13" xml:space="preserve"><tspan fill="#e0803f"></tspan><tspan fill="#6c717b">WVE9PQ==</tspan></text>
+  <text x="725" y="160" font-size="13" xml:space="preserve"><tspan fill="#e0803f"></tspan><tspan fill="#6c717b">Y0dGemMzZHZjbV</tspan></text>
+  <text x="70" y="184" fill="#6c717b" font-size="12" text-anchor="end">3</text>
+  <text x="110" y="184" font-size="13" xml:space="preserve"><tspan fill="#e0803f">V</tspan><tspan fill="#6c717b">TBkV2MySkhPR2</tspan></text>
+  <text x="315" y="184" font-size="13" xml:space="preserve"><tspan fill="#e0803f"></tspan><tspan fill="#6c717b">WTIwd1oweFlTbT</tspan></text>
+  <text x="520" y="184" font-size="13" xml:space="preserve"><tspan fill="#e0803f">V</tspan><tspan fill="#6c717b">1ZFOVBRPT0=</tspan></text>
+  <text x="725" y="184" font-size="13" xml:space="preserve"><tspan fill="#e0803f"></tspan><tspan fill="#6c717b">WTBkR2VtTXpaSF</tspan></text>
+  <text x="70" y="208" fill="#6c717b" font-size="12" text-anchor="end">4</text>
+  <text x="110" y="208" font-size="13" xml:space="preserve"><tspan fill="#e0803f">V</tspan><tspan fill="#6c717b">lRCa1YyTXlTa2</tspan></text>
+  <text x="315" y="208" font-size="13" xml:space="preserve"><tspan fill="#e0803f">V</tspan><tspan fill="#6c717b">1RJd2Qxb3dlRm</tspan></text>
+  <text x="520" y="208" font-size="13" xml:space="preserve"><tspan fill="#e0803f">V</tspan><tspan fill="#6c717b">jFaRk9WQlJQVD</tspan></text>
+  <text x="725" y="208" font-size="13" xml:space="preserve"><tspan fill="#e0803f">V</tspan><tspan fill="#6c717b">1RCa1IyVnRUWH</tspan></text>
+  <text x="70" y="232" fill="#6c717b" font-size="12" text-anchor="end">5</text>
+  <text x="110" y="232" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm</tspan><tspan fill="#6c717b">xSQ2ExWXlUWG</tspan></text>
+  <text x="315" y="232" font-size="13" xml:space="preserve"><tspan fill="#e0803f">V</tspan><tspan fill="#6c717b">jFSSmQyUXhiM2</tspan></text>
+  <text x="520" y="232" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm</tspan><tspan fill="#6c717b">pGYVJrOVdRbE</tspan></text>
+  <text x="725" y="232" font-size="13" xml:space="preserve"><tspan fill="#e0803f">V</tspan><tspan fill="#6c717b">jFSQ2ExSXlWbl</tspan></text>
+  <text x="70" y="256" fill="#6c717b" font-size="12" text-anchor="end">6</text>
+  <text x="110" y="256" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm</tspan><tspan fill="#6c717b">14U1EyRXhXWG</tspan></text>
+  <text x="315" y="256" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm</tspan><tspan fill="#6c717b">pGU1NtUXlVWG</tspan></text>
+  <text x="520" y="256" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm</tspan><tspan fill="#6c717b">1wR1lWSnJPVm</tspan></text>
+  <text x="725" y="256" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm</tspan><tspan fill="#6c717b">pGU1EyRXhTWG</tspan></text>
+  <text x="70" y="280" fill="#6c717b" font-size="12" text-anchor="end">7</text>
+  <text x="110" y="280" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm0</tspan><tspan fill="#6c717b">xNFUxRXlSWG</tspan></text>
+  <text x="315" y="280" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm</tspan><tspan fill="#6c717b">1wR1UxTnRVWG</tspan></text>
+  <text x="520" y="280" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm0</tspan><tspan fill="#6c717b">xd1IxbFdTbk</tspan></text>
+  <text x="725" y="280" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm</tspan><tspan fill="#6c717b">1wR1UxRXlSWG</tspan></text>
+  <text x="70" y="304" fill="#6c717b" font-size="12" text-anchor="end">8</text>
+  <text x="110" y="304" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm0w</tspan><tspan fill="#6c717b">eE5GVXhSWG</tspan></text>
+  <text x="315" y="304" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm0</tspan><tspan fill="#6c717b">xd1IxVXhUbl</tspan></text>
+  <text x="520" y="304" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm0w</tspan><tspan fill="#6c717b">eGQxSXhiRm</tspan></text>
+  <text x="725" y="304" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm0</tspan><tspan fill="#6c717b">xd1IxVXhSWG</tspan></text>
+  <text x="70" y="328" fill="#6c717b" font-size="12" text-anchor="end">9</text>
+  <text x="110" y="328" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm0wd2</tspan><tspan fill="#6c717b">VFNUdWWG</tspan></text>
+  <text x="315" y="328" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm0w</tspan><tspan fill="#6c717b">eGQxSXhWWG</tspan></text>
+  <text x="520" y="328" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm0wd2</tspan><tspan fill="#6c717b">VHUXhTWG</tspan></text>
+  <text x="725" y="328" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm0w</tspan><tspan fill="#6c717b">eGQxSXhWWG</tspan></text>
+  <text x="70" y="352" fill="#6c717b" font-size="12" text-anchor="end">10</text>
+  <text x="110" y="352" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm0wd2Qy</tspan><tspan fill="#6c717b">VkZOVW</tspan></text>
+  <text x="315" y="352" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm0wd2</tspan><tspan fill="#6c717b">VHUXhTWG</tspan></text>
+  <text x="520" y="352" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm0wd2Qy</tspan><tspan fill="#6c717b">VkhVWG</tspan></text>
+  <text x="725" y="352" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm0wd2</tspan><tspan fill="#6c717b">VHUXhTWG</tspan></text>
+  <text x="70" y="376" fill="#6c717b" font-size="12" text-anchor="end">11</text>
+  <text x="110" y="376" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm0wd2QyUXl</tspan><tspan fill="#6c717b">Wa1</tspan></text>
+  <text x="315" y="376" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm0wd2Qy</tspan><tspan fill="#6c717b">VkhVWG</tspan></text>
+  <text x="520" y="376" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm0wd2QyUXl</tspan><tspan fill="#6c717b">Wa2</tspan></text>
+  <text x="725" y="376" font-size="13" xml:space="preserve"><tspan fill="#e0803f">Vm0wd2Qy</tspan><tspan fill="#6c717b">VkhVWG</tspan></text>
+  <text x="78" y="100" fill="#6c717b" font-size="11" text-anchor="end">layer</text>
+  <text x="30" y="412" fill="#a0a4ab" font-size="12">The fixed point: Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMVl3WkRSV01WbDNXa1JT...</text>
+  <text x="30" y="432" fill="#6c717b" font-size="12">Base64 of that string starts with that string. It never stops matching, it only gets longer.</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>Of 235,976 dictionary words encoded three times, the old decoder returned 235,974 wrong. peel returned 490 wrong, and 181 with a printable-ASCII rule.</title>
+  <rect width="960" height="300" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">Every word in the dictionary, three layers deep</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">235,976 words from /usr/share/dict/words, each encoded three times, then decoded.</text>
+  <text x="30" y="88" fill="#a0a4ab" font-size="13">Bars count the words that came back wrong.</text>
+  <text x="30" y="139" fill="#e6e6e6" font-size="13">old decoder, loose regex</text>
+  <rect x="300" y="122" width="600" height="26" rx="3" fill="#2a2b2f"/>
+  <rect x="300" y="122" width="600.0" height="26" rx="3" fill="#e5534b" fill-opacity="0.85"/>
+  <text x="890.0" y="140" fill="#202124" font-size="13" font-weight="700" text-anchor="end">235,974  (99.999%)</text>
+  <text x="30" y="191" fill="#e6e6e6" font-size="13">peel(), as written below</text>
+  <rect x="300" y="174" width="600" height="26" rx="3" fill="#2a2b2f"/>
+  <rect x="300" y="174" width="3.0" height="26" rx="3" fill="#e0803f" fill-opacity="0.85"/>
+  <text x="313.0" y="192" fill="#e6e6e6" font-size="13" font-weight="700" text-anchor="start">490  (0.21%)</text>
+  <text x="30" y="243" fill="#e6e6e6" font-size="13">peel(), printable ASCII only</text>
+  <rect x="300" y="226" width="600" height="26" rx="3" fill="#2a2b2f"/>
+  <rect x="300" y="226" width="3.0" height="26" rx="3" fill="#57ab5a" fill-opacity="0.85"/>
+  <text x="313.0" y="244" fill="#e6e6e6" font-size="13" font-weight="700" text-anchor="start">181  (0.08%)</text>
+  <text x="30" y="282" fill="#6c717b" font-size="12">The two words the old decoder got right were Jean-Christophe and Jean-Pierre. The hyphen saved them.</text>
+</svg>
