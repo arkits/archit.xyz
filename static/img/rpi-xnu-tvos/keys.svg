@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>How a key press reaches tvOS: bytes from the serial port or a USB keyboard go into the kernel console input, /dev/tvpi-keys hands them to libtvpi inside backboardd, which posts IOHID keyboard and consumer events to tvOS&#x27;s event system</title>
+  <rect width="960" height="300" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">A remote made of a serial port</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13" text-anchor="start">The same path takes the Mac&#x27;s keyboard over serial, QEMU&#x27;s usb-kbd, and later an air-mouse remote on the Pi.</text>
+  <rect x="30" y="110" width="150" height="110" rx="8" fill="#2a2b2f"/>
+  <text x="42" y="136" fill="#e6e6e6" font-size="13" text-anchor="start" font-weight="700">serial byte</text>
+  <text x="42" y="162" fill="#a0a4ab" font-size="12" text-anchor="start">tv-key.sh right</text>
+  <text x="42" y="180" fill="#a0a4ab" font-size="12" text-anchor="start">or a USB HID report</text>
+  <rect x="240" y="110" width="170" height="110" rx="8" fill="#2d2520" stroke="#e0803f" stroke-opacity="0.7"/>
+  <text x="252" y="136" fill="#e0803f" font-size="13" text-anchor="start" font-weight="700">/dev/tvpi-keys</text>
+  <text x="252" y="162" fill="#a0a4ab" font-size="12" text-anchor="start">kernel ring, 512 B,</text>
+  <text x="252" y="180" fill="#a0a4ab" font-size="12" text-anchor="start">one reader at a time</text>
+  <rect x="470" y="110" width="210" height="110" rx="8" fill="#2d2520" stroke="#e0803f" stroke-opacity="0.7"/>
+  <text x="482" y="136" fill="#e0803f" font-size="13" text-anchor="start" font-weight="700">libtvpi in backboardd</text>
+  <text x="482" y="162" fill="#a0a4ab" font-size="12" text-anchor="start">ESC [ C -&gt; usage 0x4f</text>
+  <text x="482" y="180" fill="#a0a4ab" font-size="12" text-anchor="start">virtual HID service</text>
+  <rect x="740" y="110" width="150" height="110" rx="8" fill="#2a2b2f" stroke="#539bf5" stroke-opacity="0.7"/>
+  <text x="752" y="136" fill="#539bf5" font-size="13" text-anchor="start" font-weight="700">tvOS</text>
+  <text x="752" y="162" fill="#a0a4ab" font-size="12" text-anchor="start">focus moves,</text>
+  <text x="752" y="180" fill="#a0a4ab" font-size="12" text-anchor="start">PineBoard wakes</text>
+  <path d="M180 165 L230.0 165.0" stroke="#6b6f76" stroke-width="1.5" fill="none"/>
+  <path d="M238 165 L230.0 170.0 L230.0 160.0z" fill="#6b6f76"/>
+  <path d="M410 165 L460.0 165.0" stroke="#6b6f76" stroke-width="1.5" fill="none"/>
+  <path d="M468 165 L460.0 170.0 L460.0 160.0z" fill="#6b6f76"/>
+  <path d="M680 165 L730.0 165.0" stroke="#6b6f76" stroke-width="1.5" fill="none"/>
+  <path d="M738 165 L730.0 170.0 L730.0 160.0z" fill="#6b6f76"/>
+  <text x="30" y="262" fill="#a0a4ab" font-size="12" text-anchor="start">Arrows move the focus, Return selects, Esc is Menu, h is Home, space is play/pause.</text>
+</svg>

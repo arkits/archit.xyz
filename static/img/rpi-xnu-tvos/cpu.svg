@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>Idle Home screen under TCG: about 397 percent of four cores before. The culprits, measured with the kernel&#x27;s top: imagent 120-210 percent, parsecd 80-90, homed 30-45, SiriHeadlessService 73 with launchd 120 and logd 34 answering it, audiomxd 46 with launchd 90 answering its Bluetooth lookups. About 45 percent after</title>
+  <rect width="960" height="400" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">An idle TV using all four cores</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13" text-anchor="start">The kernel&#x27;s top on the idle Home screen, under TCG. 100% is one core. Ranges are across samples.</text>
+  <path d="M300.0 92 L300.0 300" stroke="#3a3c41" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+  <text x="300.0" y="316" fill="#6c717b" font-size="11" text-anchor="middle">0%</text>
+  <path d="M480.95238095238096 92 L480.95238095238096 300" stroke="#3a3c41" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+  <text x="480.95238095238096" y="316" fill="#6c717b" font-size="11" text-anchor="middle">100%</text>
+  <path d="M661.9047619047619 92 L661.9047619047619 300" stroke="#3a3c41" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+  <text x="661.9047619047619" y="316" fill="#6c717b" font-size="11" text-anchor="middle">200%</text>
+  <text x="30" y="117" fill="#e6e6e6" font-size="12" text-anchor="start" font-weight="700">imagent (iMessage)</text>
+  <rect x="300" y="104" width="217.1428571428571" height="18" rx="3" fill="#539bf5"/>
+  <rect x="519.1428571428571" y="104" width="160.8571428571429" height="18" rx="3" fill="#539bf5" fill-opacity="0.45"/>
+  <text x="688.0" y="117" fill="#e6e6e6" font-size="12" text-anchor="start">120-210%</text>
+  <text x="30" y="157" fill="#e6e6e6" font-size="12" text-anchor="start" font-weight="700">parsecd (Siri suggestions)</text>
+  <rect x="300" y="144" width="144.76190476190476" height="18" rx="3" fill="#539bf5"/>
+  <rect x="446.76190476190476" y="144" width="16.09523809523813" height="18" rx="3" fill="#539bf5" fill-opacity="0.45"/>
+  <text x="470.8571428571429" y="157" fill="#e6e6e6" font-size="12" text-anchor="start">80-90%</text>
+  <text x="30" y="197" fill="#e6e6e6" font-size="12" text-anchor="start" font-weight="700">homed (HomeKit)</text>
+  <rect x="300" y="184" width="54.28571428571428" height="18" rx="3" fill="#539bf5"/>
+  <rect x="356.2857142857143" y="184" width="25.142857142857167" height="18" rx="3" fill="#539bf5" fill-opacity="0.45"/>
+  <text x="389.42857142857144" y="197" fill="#e6e6e6" font-size="12" text-anchor="start">30-45%</text>
+  <text x="30" y="237" fill="#e6e6e6" font-size="12" text-anchor="start" font-weight="700">SiriHeadlessService</text>
+  <rect x="300" y="224" width="132.09523809523807" height="18" rx="3" fill="#539bf5"/>
+  <text x="440.0952380952381" y="237" fill="#e6e6e6" font-size="12" text-anchor="start">73%</text>
+  <text x="492.0952380952381" y="237" fill="#a0a4ab" font-size="11" text-anchor="start">+ launchd 120%, logd 34% answering it</text>
+  <text x="30" y="277" fill="#e6e6e6" font-size="12" text-anchor="start" font-weight="700">audiomxd, BT plugin</text>
+  <rect x="300" y="264" width="83.23809523809524" height="18" rx="3" fill="#539bf5"/>
+  <text x="391.23809523809524" y="277" fill="#e6e6e6" font-size="12" text-anchor="start">46%</text>
+  <text x="443.23809523809524" y="277" fill="#a0a4ab" font-size="11" text-anchor="start">+ launchd 90%: 220 lookups a second</text>
+  <text x="30" y="352" fill="#e6e6e6" font-size="12" text-anchor="start">Total before: about 397%. After the LEAN job list and moving the Bluetooth audio plugin aside: about 45%.</text>
+  <text x="30" y="374" fill="#a0a4ab" font-size="12" text-anchor="start">Boot to the Home screen also dropped from ~240 s to ~190 s once the kernel stopped waiting 30 s for a clock chip.</text>
+</svg>

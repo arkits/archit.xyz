@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>How a frame reaches the screen without a GPU: CoreAnimation&#x27;s software renderer draws into an IOSurface, libtvpi replaces copy_iosurface with a CPU copy and fakes the scaler service, MiniIOMobileFramebuffer scales 1920x1080 to the firmware framebuffer</title>
+  <rect width="960" height="420" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">A frame without a GPU</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13" text-anchor="start">Orange boxes are where the port had to step in.</text>
+  <rect x="30" y="110" width="200" height="120" rx="8" fill="#2a2b2f"/>
+  <text x="44" y="138" fill="#e6e6e6" font-size="13" text-anchor="start" font-weight="700">CoreAnimation</text>
+  <text x="44" y="163" fill="#a0a4ab" font-size="12" text-anchor="start">software renderer</text>
+  <text x="44" y="180" fill="#a0a4ab" font-size="12" text-anchor="start">(Metal and GLES fail)</text>
+  <rect x="260" y="110" width="200" height="120" rx="8" fill="#2a2b2f" stroke="#e5534b" stroke-opacity="0.7"/>
+  <text x="274" y="138" fill="#e5534b" font-size="13" text-anchor="start" font-weight="700">copy_surface</text>
+  <text x="274" y="163" fill="#a0a4ab" font-size="12" text-anchor="start">wants the M2 scaler,</text>
+  <text x="274" y="180" fill="#a0a4ab" font-size="12" text-anchor="start">finds none, drops frame</text>
+  <rect x="490" y="110" width="200" height="120" rx="8" fill="#2d2520" stroke="#e0803f" stroke-opacity="0.7"/>
+  <text x="504" y="138" fill="#e0803f" font-size="13" text-anchor="start" font-weight="700">libtvpi patch</text>
+  <text x="504" y="163" fill="#a0a4ab" font-size="12" text-anchor="start">vtable slot 0xb8:</text>
+  <text x="504" y="180" fill="#a0a4ab" font-size="12" text-anchor="start">CPU row copy</text>
+  <rect x="720" y="110" width="200" height="120" rx="8" fill="#2d2520" stroke="#e0803f" stroke-opacity="0.7"/>
+  <text x="734" y="138" fill="#e0803f" font-size="13" text-anchor="start" font-weight="700">MiniIOMobile-</text>
+  <text x="734" y="155" fill="#e0803f" font-size="13" text-anchor="start" font-weight="700">Framebuffer</text>
+  <text x="734" y="180" fill="#a0a4ab" font-size="12" text-anchor="start">1920x1080 to</text>
+  <text x="734" y="197" fill="#a0a4ab" font-size="12" text-anchor="start">1280x720, swap</text>
+  <path d="M230 170 L250.0 170.0" stroke="#6b6f76" stroke-width="1.5" fill="none"/>
+  <path d="M258 170 L250.0 175.0 L250.0 165.0z" fill="#6b6f76"/>
+  <path d="M460 170 L480.0 170.0" stroke="#6b6f76" stroke-width="1.5" fill="none"/>
+  <path d="M488 170 L480.0 175.0 L480.0 165.0z" fill="#6b6f76"/>
+  <path d="M690 170 L710.0 170.0" stroke="#6b6f76" stroke-width="1.5" fill="none"/>
+  <path d="M718 170 L710.0 175.0 L710.0 165.0z" fill="#6b6f76"/>
+  <rect x="720" y="290" width="200" height="64" rx="8" fill="#323338"/>
+  <text x="734" y="316" fill="#e6e6e6" font-size="13" text-anchor="start" font-weight="700">VideoCore</text>
+  <text x="734" y="336" fill="#a0a4ab" font-size="12" text-anchor="start">framebuffer, HDMI 0</text>
+  <path d="M820.0 230 L820.0 280.0" stroke="#6b6f76" stroke-width="1.5" fill="none"/>
+  <path d="M820.0 288 L815.0 280.0 L825.0 280.0z" fill="#6b6f76"/>
+  <text x="30" y="290" fill="#a0a4ab" font-size="12" text-anchor="start">Before the patch: SwapBegin, SwapCancel, every frame.</text>
+  <text x="30" y="310" fill="#a0a4ab" font-size="12" text-anchor="start">The screen stayed black while the window server</text>
+  <text x="30" y="330" fill="#a0a4ab" font-size="12" text-anchor="start">believed it was working.</text>
+  <text x="30" y="370" fill="#a0a4ab" font-size="12" text-anchor="start">libtvpi also fills CA::ScalerUtil&#x27;s dispatch_once token and</text>
+  <text x="30" y="390" fill="#a0a4ab" font-size="12" text-anchor="start">service port first, so CoreAnimation thinks a scaler exists.</text>
+</svg>

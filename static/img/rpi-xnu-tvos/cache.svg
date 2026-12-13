@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>Why a secondary core read stale data: CPU 0 with caches on wrote the start-up data into its D-cache; the line was never cleaned to RAM; CPU 1, with its MMU and caches off, read RAM directly and got the old value. QEMU has no caches, so it always worked there</title>
+  <rect width="960" height="400" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">cpu 1 failed to boot</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13" text-anchor="start">Apple&#x27;s chips keep MMU-off reads coherent, so XNU skips the clean. The Cortex-A72 does not.</text>
+  <rect x="30" y="100" width="260" height="90" rx="8" fill="#2a2b2f"/>
+  <text x="46" y="128" fill="#e6e6e6" font-size="14" text-anchor="start" font-weight="700">CPU 0</text>
+  <text x="46" y="150" fill="#a0a4ab" font-size="12" text-anchor="start">MMU + caches on</text>
+  <text x="46" y="170" fill="#a0a4ab" font-size="12" text-anchor="start">writes cpu_data, reset data</text>
+  <rect x="30" y="230" width="260" height="70" rx="8" fill="#2d2520" stroke="#e0803f" stroke-opacity="0.7"/>
+  <text x="46" y="258" fill="#e0803f" font-size="13" text-anchor="start" font-weight="700">CPU 0&#x27;s D-cache</text>
+  <text x="46" y="280" fill="#a0a4ab" font-size="12" text-anchor="start">new value, dirty</text>
+  <path d="M160 190 L160.0 220.0" stroke="#6b6f76" stroke-width="1.5" fill="none"/>
+  <path d="M160 228 L155.0 220.0 L165.0 220.0z" fill="#6b6f76"/>
+  <rect x="350" y="310" width="260" height="70" rx="8" fill="#2a2b2f"/>
+  <text x="366" y="338" fill="#e6e6e6" font-size="14" text-anchor="start" font-weight="700">RAM</text>
+  <text x="366" y="360" fill="#a0a4ab" font-size="12" text-anchor="start">old value</text>
+  <path d="M290 265 H480 V306" stroke="#6b6f76" stroke-width="1.5" fill="none"/>
+  <text x="300" y="236" fill="#e5534b" font-size="12" text-anchor="start" font-weight="700">DC CVAC never ran</text>
+  <text x="300" y="254" fill="#a0a4ab" font-size="11" text-anchor="start">(flush_dcache() was empty)</text>
+  <rect x="670" y="100" width="260" height="90" rx="8" fill="#2a2b2f"/>
+  <text x="686" y="128" fill="#e6e6e6" font-size="14" text-anchor="start" font-weight="700">CPU 1</text>
+  <text x="686" y="150" fill="#a0a4ab" font-size="12" text-anchor="start">MMU + caches off</text>
+  <text x="686" y="170" fill="#a0a4ab" font-size="12" text-anchor="start">reads RAM directly</text>
+  <path d="M800 190 V345 H616" stroke="#6b6f76" stroke-width="1.5" fill="none"/>
+  <path d="M610 345 L618 340 L618 350z" fill="#6b6f76"/>
+  <text x="810" y="280" fill="#e6e6e6" font-size="12" text-anchor="start">reads the old value,</text>
+  <text x="810" y="298" fill="#e6e6e6" font-size="12" text-anchor="start">never comes up</text>
+</svg>

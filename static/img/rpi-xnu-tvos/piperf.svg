@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>Two causes of the slow UI on the real Pi: emulated crypto traps peaked at about 409,000 a second in QEMU and fell to about 85,000 after batching, a few thousand on the Pi; and the ARM clock fell from 1500 to 600 MHz a minute after power-on until the kernel asked for 1500</title>
+  <rect width="960" height="330" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">Why the Pi felt slow</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13" text-anchor="start">Left: crypto traps a second at peak (QEMU). Right: the ARM clock on the Pi over time.</text>
+  <text x="30" y="102" fill="#e6e6e6" font-size="12" text-anchor="start" font-weight="700">one trap per instruction</text>
+  <rect x="30" y="110" width="400" height="26" rx="4" fill="#25262a"/>
+  <rect x="30" y="110" width="400.0" height="26" rx="4" fill="#539bf5"/>
+  <text x="370.0" y="128" fill="#202124" font-size="12" text-anchor="start" font-weight="700">409k/s</text>
+  <text x="30" y="172" fill="#e6e6e6" font-size="12" text-anchor="start" font-weight="700">batched, up to 256 per trap</text>
+  <rect x="30" y="180" width="400" height="26" rx="4" fill="#25262a"/>
+  <rect x="30" y="180" width="83.12958435207824" height="26" rx="4" fill="#539bf5"/>
+  <text x="121.12958435207824" y="198" fill="#e6e6e6" font-size="12" text-anchor="start">85k/s</text>
+  <text x="30" y="270" fill="#a0a4ab" font-size="12" text-anchor="start">On the Pi after boot: 2,000-7,000 a second,</text>
+  <text x="30" y="288" fill="#a0a4ab" font-size="12" text-anchor="start">then a few hundred.</text>
+  <path d="M500 120 L930 120" stroke="#3a3c41" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+  <text x="494" y="124" fill="#6c717b" font-size="11" text-anchor="end">1500</text>
+  <path d="M500 220 L930 220" stroke="#3a3c41" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+  <text x="494" y="224" fill="#6c717b" font-size="11" text-anchor="end">600</text>
+  <path d="M500.0 120 H715.0 V220 H930.0" stroke="#e0803f" stroke-width="2" fill="none"/>
+  <text x="750.8333333333334" y="210" fill="#e0803f" font-size="11" text-anchor="start">before: 600 MHz from ~60 s</text>
+  <path d="M500.0 123 H930.0" stroke="#539bf5" stroke-width="2" fill="none"/>
+  <text x="750.8333333333334" y="110" fill="#539bf5" font-size="11" text-anchor="start">after: SET_CLOCK_RATE 1500</text>
+  <text x="500.0" y="246" fill="#6c717b" font-size="11" text-anchor="middle">0 s</text>
+  <text x="715.0" y="246" fill="#6c717b" font-size="11" text-anchor="middle">60 s</text>
+  <text x="930.0" y="246" fill="#6c717b" font-size="11" text-anchor="middle">120 s</text>
+  <text x="500" y="288" fill="#a0a4ab" font-size="12" text-anchor="start">Throttle flags 0, 45 C: not power, not heat.</text>
+</svg>

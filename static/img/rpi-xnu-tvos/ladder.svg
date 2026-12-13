@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 590" width="960" height="590" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>Ten real-hardware failures in order, each with its cause and fix: the mailbox cache bug, the alpha byte, the wrong HDMI port, 4 GB page tables, the GIC Non-secure view, cores parked at EL2, missing cache cleans, no USB storage driver, no crypto instructions, and the 600 MHz clock</title>
+  <rect width="960" height="590" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">Everything QEMU didn&#x27;t show</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13" text-anchor="start">In order, Dec 11 18:27 to Dec 12 18:42. QEMU passed every one of these builds.</text>
+  <text x="30" y="100" fill="#6c717b" font-size="11" text-anchor="start">WHAT I SAW</text>
+  <text x="330" y="100" fill="#6c717b" font-size="11" text-anchor="start">WHY</text>
+  <text x="700" y="100" fill="#6c717b" font-size="11" text-anchor="start">FIX</text>
+  <rect x="30" y="112" width="900" height="38" rx="6" fill="#2a2b2f"/>
+  <rect x="30" y="112" width="4" height="38" rx="2" fill="#e0803f"/>
+  <text x="46" y="136" fill="#e6e6e6" font-size="12" text-anchor="start" font-weight="700">rainbow screen forever</text>
+  <text x="330" y="136" fill="#a0a4ab" font-size="12" text-anchor="start">loader&#x27;s mailbox request sat in the D-cache</text>
+  <text x="700" y="136" fill="#e6e6e6" font-size="12" text-anchor="start">clean before, invalidate after</text>
+  <rect x="30" y="158" width="900" height="38" rx="6" fill="#2a2b2f"/>
+  <rect x="30" y="158" width="4" height="38" rx="2" fill="#e0803f"/>
+  <text x="46" y="182" fill="#e6e6e6" font-size="12" text-anchor="start" font-weight="700">rainbow, LED says fine</text>
+  <text x="330" y="182" fill="#a0a4ab" font-size="12" text-anchor="start">alpha byte 0 = transparent on real HW</text>
+  <text x="700" y="182" fill="#e6e6e6" font-size="12" text-anchor="start">framebuffer_ignore_alpha=1</text>
+  <rect x="30" y="204" width="900" height="38" rx="6" fill="#2a2b2f"/>
+  <rect x="30" y="204" width="4" height="38" rx="2" fill="#e0803f"/>
+  <text x="46" y="228" fill="#e6e6e6" font-size="12" text-anchor="start" font-weight="700">still rainbow</text>
+  <text x="330" y="228" fill="#a0a4ab" font-size="12" text-anchor="start">cable in HDMI 1; our screen was on HDMI 0</text>
+  <text x="700" y="228" fill="#e6e6e6" font-size="12" text-anchor="start">move the cable</text>
+  <rect x="30" y="250" width="900" height="38" rx="6" fill="#2a2b2f"/>
+  <rect x="30" y="250" width="4" height="38" rx="2" fill="#e0803f"/>
+  <text x="46" y="274" fill="#e6e6e6" font-size="12" text-anchor="start" font-weight="700">dies after &#x27;Entering XNU&#x27;</text>
+  <text x="330" y="274" fill="#a0a4ab" font-size="12" text-anchor="start">bootstrap page tables sized for 2 GB</text>
+  <text x="700" y="274" fill="#e6e6e6" font-size="12" text-anchor="start">room for 4 GB</text>
+  <rect x="30" y="296" width="900" height="38" rx="6" fill="#2a2b2f"/>
+  <rect x="30" y="296" width="4" height="38" rx="2" fill="#e0803f"/>
+  <text x="46" y="320" fill="#e6e6e6" font-size="12" text-anchor="start" font-weight="700">invalid banked GIC state</text>
+  <text x="330" y="320" fill="#a0a4ab" font-size="12" text-anchor="start">firmware hands over the Non-secure GIC view</text>
+  <text x="700" y="320" fill="#e6e6e6" font-size="12" text-anchor="start">accept that view</text>
+  <rect x="30" y="342" width="900" height="38" rx="6" fill="#2a2b2f"/>
+  <rect x="30" y="342" width="4" height="38" rx="2" fill="#e0803f"/>
+  <text x="46" y="366" fill="#e6e6e6" font-size="12" text-anchor="start" font-weight="700">cpu 1 failed to boot</text>
+  <text x="330" y="366" fill="#a0a4ab" font-size="12" text-anchor="start">cores 1-3 parked by firmware at EL2</text>
+  <text x="700" y="366" fill="#e6e6e6" font-size="12" text-anchor="start">loader pulls them in</text>
+  <rect x="30" y="388" width="900" height="38" rx="6" fill="#2a2b2f"/>
+  <rect x="30" y="388" width="4" height="38" rx="2" fill="#e0803f"/>
+  <text x="46" y="412" fill="#e6e6e6" font-size="12" text-anchor="start" font-weight="700">cpu 1 failed to boot, again</text>
+  <text x="330" y="412" fill="#a0a4ab" font-size="12" text-anchor="start">MMU-off cores read stale RAM; flush was a no-op</text>
+  <text x="700" y="412" fill="#e6e6e6" font-size="12" text-anchor="start">real cache cleans</text>
+  <rect x="30" y="434" width="900" height="38" rx="6" fill="#2a2b2f"/>
+  <rect x="30" y="434" width="4" height="38" rx="2" fill="#e0803f"/>
+  <text x="46" y="458" fill="#e6e6e6" font-size="12" text-anchor="start" font-weight="700">darwin#, but no tvOS</text>
+  <text x="330" y="458" fill="#a0a4ab" font-size="12" text-anchor="start">no USB mass storage, no SD card</text>
+  <text x="700" y="458" fill="#e6e6e6" font-size="12" text-anchor="start">Codex&#x27;s USB 3 driver</text>
+  <rect x="30" y="480" width="900" height="38" rx="6" fill="#2a2b2f"/>
+  <rect x="30" y="480" width="4" height="38" rx="2" fill="#e0803f"/>
+  <text x="46" y="504" fill="#e6e6e6" font-size="12" text-anchor="start" font-weight="700">launchd: signal 4</text>
+  <text x="330" y="504" fill="#a0a4ab" font-size="12" text-anchor="start">A72 has no AES/SHA; launchd runs AESE</text>
+  <text x="700" y="504" fill="#e6e6e6" font-size="12" text-anchor="start">emulate 16 instructions</text>
+  <rect x="30" y="526" width="900" height="38" rx="6" fill="#2a2b2f"/>
+  <rect x="30" y="526" width="4" height="38" rx="2" fill="#539bf5"/>
+  <text x="46" y="550" fill="#e6e6e6" font-size="12" text-anchor="start" font-weight="700">Home screen, 20-45 fps</text>
+  <text x="330" y="550" fill="#a0a4ab" font-size="12" text-anchor="start">firmware drops the ARM to 600 MHz</text>
+  <text x="700" y="550" fill="#e6e6e6" font-size="12" text-anchor="start">ask for 1500 MHz</text>
+</svg>

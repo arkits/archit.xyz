@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 270" width="960" height="270" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>The green LED read frame by frame from a phone video: five slow blinks at 11-16 s, groups of one to three while the screen request went out, four when the firmware granted a screen, five to seven for clear, flush and done, then steady on. The loader worked; the TV showed nothing</title>
+  <rect width="960" height="270" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">Debugging by LED</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13" text-anchor="start">Read off one phone video (IMG_2984). Each group of blinks is a step in the loader&#x27;s screen setup.</text>
+  <path d="M40 160 L920 160" stroke="#3a3c41" stroke-width="1" fill="none"/>
+  <rect x="66.66666666666667" y="136" width="133.33333333333331" height="24" rx="3" fill="#539bf5"/>
+  <text x="66.66666666666667" y="124" fill="#e6e6e6" font-size="11" text-anchor="start">5 slow: loader started</text>
+  <rect x="226.66666666666669" y="136" width="159.99999999999994" height="24" rx="3" fill="#539bf5"/>
+  <text x="226.66666666666669" y="188" fill="#e6e6e6" font-size="11" text-anchor="start">1, 2, 3: request sent</text>
+  <rect x="421.33333333333337" y="136" width="10.666666666666629" height="24" rx="3" fill="#e0803f"/>
+  <rect x="440.0" y="136" width="53.333333333333314" height="24" rx="3" fill="#539bf5"/>
+  <text x="440.0" y="188" fill="#e6e6e6" font-size="11" text-anchor="start">4: screen granted</text>
+  <rect x="546.6666666666667" y="136" width="320.0" height="24" rx="3" fill="#539bf5"/>
+  <text x="546.6666666666667" y="124" fill="#e6e6e6" font-size="11" text-anchor="start">5, 6, 7: cleared, flushed, done</text>
+  <rect x="893.3333333333334" y="136" width="26.66666666666663" height="24" rx="3" fill="#57ab5a"/>
+  <text x="893.3333333333334" y="188" fill="#e6e6e6" font-size="11" text-anchor="start">on</text>
+  <text x="426.6666666666667" y="124" fill="#a0a4ab" font-size="11" text-anchor="middle">0.4 s reply</text>
+  <text x="40.0" y="230" fill="#6c717b" font-size="11" text-anchor="middle">10 s</text>
+  <text x="173.33333333333334" y="230" fill="#6c717b" font-size="11" text-anchor="middle">15 s</text>
+  <text x="306.6666666666667" y="230" fill="#6c717b" font-size="11" text-anchor="middle">20 s</text>
+  <text x="440.0" y="230" fill="#6c717b" font-size="11" text-anchor="middle">25 s</text>
+  <text x="573.3333333333334" y="230" fill="#6c717b" font-size="11" text-anchor="middle">30 s</text>
+  <text x="706.6666666666666" y="230" fill="#6c717b" font-size="11" text-anchor="middle">35 s</text>
+  <text x="840.0" y="230" fill="#6c717b" font-size="11" text-anchor="middle">40 s</text>
+  <text x="30" y="256" fill="#a0a4ab" font-size="12" text-anchor="start">Verdict: the loader got its screen. The picture went to HDMI 0; the cable was in HDMI 1.</text>
+</svg>

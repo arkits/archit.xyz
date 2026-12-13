@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 678" width="960" height="678" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>Timeline, Pacific time, Dec 11 00:55 to Dec 12 18:48: QEMU milestones on Dec 11, the real Pi debugging that night, Codex&#x27;s review and USB driver, and the Home screen on hardware on Dec 12 at 17:23</title>
+  <rect width="960" height="678" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">42 hours</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13" text-anchor="start">Pacific time. Blue: QEMU on the Mac. Orange: the real Pi 4. Purple: Codex.</text>
+  <path d="M176 106 L176 634" stroke="#3a3c41" stroke-width="2" fill="none"/>
+  <text x="30" y="122" fill="#a0a4ab" font-size="12" text-anchor="start" font-weight="700">Dec 11</text>
+  <text x="150" y="122" fill="#6c717b" font-size="12" text-anchor="end">00:55</text>
+  <circle cx="176" cy="118" r="5" fill="#539bf5" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="122" fill="#e6e6e6" font-size="12" text-anchor="start">first prompt: port XNU tvOS to a Raspberry Pi 4</text>
+  <text x="150" y="146" fill="#6c717b" font-size="12" text-anchor="end">01:27</text>
+  <circle cx="176" cy="142" r="5" fill="#539bf5" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="146" fill="#e6e6e6" font-size="12" text-anchor="start">XNU&#x27;s text console on the QEMU framebuffer</text>
+  <text x="150" y="170" fill="#6c717b" font-size="12" text-anchor="end">03:53</text>
+  <circle cx="176" cy="166" r="5" fill="#539bf5" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="170" fill="#e6e6e6" font-size="12" text-anchor="start">tvOS draws its Apple logo</text>
+  <text x="150" y="194" fill="#6c717b" font-size="12" text-anchor="end">05:56</text>
+  <circle cx="176" cy="190" r="5" fill="#539bf5" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="194" fill="#e6e6e6" font-size="12" text-anchor="start">the tvOS Home screen, about 4 minutes after power-on</text>
+  <text x="150" y="218" fill="#6c717b" font-size="12" text-anchor="end">08:49</text>
+  <circle cx="176" cy="214" r="5" fill="#539bf5" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="218" fill="#e6e6e6" font-size="12" text-anchor="start">keys from the serial port move the focus</text>
+  <text x="150" y="242" fill="#6c717b" font-size="12" text-anchor="end">11:27</text>
+  <circle cx="176" cy="238" r="5" fill="#539bf5" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="242" fill="#e6e6e6" font-size="12" text-anchor="start">idle Home screen from 400% to 45% CPU</text>
+  <text x="150" y="266" fill="#6c717b" font-size="12" text-anchor="end">12:15</text>
+  <circle cx="176" cy="262" r="5" fill="#539bf5" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="266" fill="#e6e6e6" font-size="12" text-anchor="start">HVF on the Mac&#x27;s cores: 57-60 fps</text>
+  <text x="150" y="290" fill="#6c717b" font-size="12" text-anchor="end">15:55</text>
+  <circle cx="176" cy="286" r="5" fill="#539bf5" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="290" fill="#e6e6e6" font-size="12" text-anchor="start">all 11 Home screen apps</text>
+  <text x="150" y="314" fill="#6c717b" font-size="12" text-anchor="end">17:34</text>
+  <circle cx="176" cy="310" r="5" fill="#539bf5" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="314" fill="#e6e6e6" font-size="12" text-anchor="start">HelloTV, an app of our own</text>
+  <text x="150" y="338" fill="#6c717b" font-size="12" text-anchor="end">18:27</text>
+  <circle cx="176" cy="334" r="5" fill="#e0803f" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="338" fill="#e6e6e6" font-size="12" text-anchor="start">first boot on the real Pi: a rainbow, forever</text>
+  <text x="150" y="362" fill="#6c717b" font-size="12" text-anchor="end">21:21</text>
+  <circle cx="176" cy="358" r="5" fill="#e0803f" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="362" fill="#e6e6e6" font-size="12" text-anchor="start">&quot;Progress!!!&quot;: the loader&#x27;s text on the TV</text>
+  <text x="150" y="386" fill="#6c717b" font-size="12" text-anchor="end">21:34</text>
+  <circle cx="176" cy="382" r="5" fill="#e0803f" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="386" fill="#e6e6e6" font-size="12" text-anchor="start">4 GB page tables, then the GIC&#x27;s Non-secure view</text>
+  <text x="150" y="410" fill="#6c717b" font-size="12" text-anchor="end">23:29</text>
+  <circle cx="176" cy="406" r="5" fill="#e0803f" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="410" fill="#e6e6e6" font-size="12" text-anchor="start">&quot;STILL NOT WORKING WTF&quot;</text>
+  <text x="150" y="434" fill="#6c717b" font-size="12" text-anchor="end">23:47</text>
+  <circle cx="176" cy="430" r="5" fill="#b083f0" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="434" fill="#e6e6e6" font-size="12" text-anchor="start">Codex reads the Claude logs and the boot video</text>
+  <text x="30" y="458" fill="#a0a4ab" font-size="12" text-anchor="start" font-weight="700">Dec 12</text>
+  <text x="150" y="458" fill="#6c717b" font-size="12" text-anchor="end">00:07</text>
+  <circle cx="176" cy="454" r="5" fill="#e0803f" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="458" fill="#e6e6e6" font-size="12" text-anchor="start">cachecheck: a QEMU plugin that models caches</text>
+  <text x="150" y="482" fill="#6c717b" font-size="12" text-anchor="end">00:19</text>
+  <circle cx="176" cy="478" r="5" fill="#e0803f" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="482" fill="#e6e6e6" font-size="12" text-anchor="start">the Pi boots XNU on four cores to darwin#</text>
+  <text x="150" y="506" fill="#6c717b" font-size="12" text-anchor="end">00:53</text>
+  <circle cx="176" cy="502" r="5" fill="#b083f0" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="506" fill="#e6e6e6" font-size="12" text-anchor="start">Codex: a USB 3 mass-storage driver for the root disk</text>
+  <path d="M170 517 L930 517" stroke="#3a3c41" stroke-width="1" fill="none" stroke-dasharray="2 4"/>
+  <text x="196" y="529" fill="#6c717b" font-size="11" text-anchor="start">asleep from about 01:30 to 16:30</text>
+  <text x="150" y="548" fill="#6c717b" font-size="12" text-anchor="end">16:57</text>
+  <circle cx="176" cy="544" r="5" fill="#e0803f" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="548" fill="#e6e6e6" font-size="12" text-anchor="start">tvOS from the USB stick: launchd dies of SIGILL</text>
+  <text x="150" y="572" fill="#6c717b" font-size="12" text-anchor="end">17:23</text>
+  <circle cx="176" cy="568" r="5" fill="#e0803f" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="572" fill="#e6e6e6" font-size="12" text-anchor="start">&quot;Success!!!&quot; the Home screen on the real Pi</text>
+  <text x="150" y="596" fill="#6c717b" font-size="12" text-anchor="end">18:21</text>
+  <circle cx="176" cy="592" r="5" fill="#e0803f" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="596" fill="#e6e6e6" font-size="12" text-anchor="start">an air-mouse remote over USB</text>
+  <text x="150" y="620" fill="#6c717b" font-size="12" text-anchor="end">18:42</text>
+  <circle cx="176" cy="616" r="5" fill="#e0803f" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="620" fill="#e6e6e6" font-size="12" text-anchor="start">ARM clock pinned at 1500 MHz</text>
+  <text x="150" y="644" fill="#6c717b" font-size="12" text-anchor="end">18:48</text>
+  <circle cx="176" cy="640" r="5" fill="#e0803f" stroke="#202124" stroke-width="2"/>
+  <text x="196" y="644" fill="#e6e6e6" font-size="12" text-anchor="start">&quot;yes start the GPU work. aim for 4k 60fps&quot;</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>The vsync bug: CoreAnimation reads the third value as the refresh period and computes the next refresh as t1 plus it; HakiOS&#x27;s framebuffer sent a refresh count, so the next refresh always looked like now and client updates were never drawn</title>
+  <rect width="960" height="360" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">One number in a vsync callback</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13" text-anchor="start">vsync_callback(fb, t0, t1, x): next refresh = t1 + x. Render only if that is at or after the next update.</text>
+  <text x="30" y="116" fill="#e6e6e6" font-size="13" text-anchor="start" font-weight="700">Apple hardware: x = period (16.7 ms)</text>
+  <path d="M80 150 L520 150" stroke="#3a3c41" stroke-width="1" fill="none"/>
+  <path d="M80 144 L80 156" stroke="#6c717b" stroke-width="1.5" fill="none"/>
+  <path d="M190 144 L190 156" stroke="#6c717b" stroke-width="1.5" fill="none"/>
+  <path d="M300 144 L300 156" stroke="#6c717b" stroke-width="1.5" fill="none"/>
+  <path d="M410 144 L410 156" stroke="#6c717b" stroke-width="1.5" fill="none"/>
+  <path d="M520 144 L520 156" stroke="#6c717b" stroke-width="1.5" fill="none"/>
+  <circle cx="190" cy="150" r="6" fill="#539bf5" stroke="#202124" stroke-width="2"/>
+  <text x="190" y="176" fill="#a0a4ab" font-size="11" text-anchor="middle">t1</text>
+  <rect x="324" y="140" width="12" height="20" rx="3" fill="#57ab5a"/>
+  <text x="330" y="176" fill="#a0a4ab" font-size="11" text-anchor="middle">update due</text>
+  <circle cx="440" cy="150" r="6" fill="#e0803f" stroke="#202124" stroke-width="2"/>
+  <text x="440" y="136" fill="#e6e6e6" font-size="11" text-anchor="middle">next = t1 + 16.7 ms</text>
+  <text x="600" y="156" fill="#a0a4ab" font-size="12" text-anchor="start">next &gt;= update due: render</text>
+  <text x="30" y="236" fill="#e6e6e6" font-size="13" text-anchor="start" font-weight="700">HakiOS stand-in: x = refresh count</text>
+  <path d="M80 270 L520 270" stroke="#3a3c41" stroke-width="1" fill="none"/>
+  <path d="M80 264 L80 276" stroke="#6c717b" stroke-width="1.5" fill="none"/>
+  <path d="M190 264 L190 276" stroke="#6c717b" stroke-width="1.5" fill="none"/>
+  <path d="M300 264 L300 276" stroke="#6c717b" stroke-width="1.5" fill="none"/>
+  <path d="M410 264 L410 276" stroke="#6c717b" stroke-width="1.5" fill="none"/>
+  <path d="M520 264 L520 276" stroke="#6c717b" stroke-width="1.5" fill="none"/>
+  <circle cx="190" cy="270" r="6" fill="#539bf5" stroke="#202124" stroke-width="2"/>
+  <text x="190" y="296" fill="#a0a4ab" font-size="11" text-anchor="middle">t1</text>
+  <rect x="324" y="260" width="12" height="20" rx="3" fill="#57ab5a"/>
+  <text x="330" y="296" fill="#a0a4ab" font-size="11" text-anchor="middle">update due</text>
+  <circle cx="220" cy="270" r="6" fill="#e5534b" stroke="#202124" stroke-width="2"/>
+  <text x="220" y="256" fill="#e6e6e6" font-size="11" text-anchor="middle">next = t1 + a few ticks</text>
+  <text x="600" y="266" fill="#a0a4ab" font-size="12" text-anchor="start">next &lt; update due: wait for a later</text>
+  <text x="600" y="286" fill="#a0a4ab" font-size="12" text-anchor="start">refresh. It never comes; only</text>
+  <text x="600" y="306" fill="#a0a4ab" font-size="12" text-anchor="start">display-state changes got drawn.</text>
+</svg>
