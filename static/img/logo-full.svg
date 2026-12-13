@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="291" viewBox="0 0 791.56 291" fill="#fff">
+  <title>ARCHIT</title>
+  <path id="A" d="M16 12H82V60H16Z
+                  M16 68H64V108H90V12H138V206H90V156H64V206H16Z"/>
+  <path id="R" d="M152 12H232L285 96L263 131H213L284 200L263.62 231L200 169V206H152V68H200V96H235.71L213 60H152Z"/>
+  <!-- C, H and I share the 48-unit stroke and 8-unit cuts; every slant runs parallel to the X diagonal. -->
+  <path id="C" d="M299 12H405L436.56 60H299Z
+                  M299 68H347V158H436.56L405 206H299Z"/>
+  <path id="H" d="M451 12H499V108H525V12H573V206H525V156H499V206H451Z"/>
+  <path id="I" d="M587 12H666.56L635 60H587Z
+                  M587 68H635V206H587Z"/>
+  <path id="T" d="M683.56 12H775.56V60H651.996Z
+                  M688.56 68H736.56V206H688.56Z"/>
+</svg>

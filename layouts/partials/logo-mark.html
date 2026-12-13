@@ -1,0 +1,186 @@
+{{/*
+  Animated site logo. The markup below is the final ARXT mark (identical to
+  /img/logo.svg), so no-JS and reduced-motion visitors simply see the logo.
+  The script swaps it for the full ARCHIT wordmark (/img/logo-full.svg) before
+  first paint, then collapses C-H-I into the X (chi) and slides T home.
+*/}}
+<svg id="logo-v" viewBox="0 0 597 291" fill="#fff" role="img" aria-label="archit.xyz">
+  <g id="logo-v-mark">
+    <path d="M16 12H82V60H16ZM16 68H64V108H90V12H138V206H90V156H64V206H16Z"/>
+    <path d="M152 12H232L285 96L263 131H213L284 200L263.62 231L200 169V206H152V68H200V96H235.71L213 60H152Z"/>
+    <path d="M249 12H307L476 269H418ZM418 12H476L396.287 133.22L367.287 89.119ZM249 269H307L357.713 191.881L328.713 147.78Z"/>
+    <path d="M493 12H585V60H461.436ZM498 68H546V206H498Z"/>
+  </g>
+</svg>
+<script>
+(function () {
+  var svg = document.getElementById("logo-v");
+  if (!svg || !window.requestAnimationFrame) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  // Intro plays once per browser session (per tab). Add ?logo to the URL to replay.
+  // Hover works on every page regardless.
+  var KEY = "logo-v-played", playIntro = true;
+  try {
+    playIntro = !sessionStorage.getItem(KEY) || /[?&]logo\b/.test(location.search);
+    sessionStorage.setItem(KEY, "1");
+  } catch (e) { /* storage blocked: just play it */ }
+
+  var NS = "http://www.w3.org/2000/svg";
+  var finalMarkup = svg.innerHTML;
+
+  // ---- Geometry (viewBox units). Full ARCHIT layout matches /img/logo-full.svg.
+  var A = [[[16,12],[82,12],[82,60],[16,60]],
+           [[16,68],[64,68],[64,108],[90,108],[90,12],[138,12],[138,206],[90,206],[90,156],[64,156],[64,206],[16,206]]];
+  var R = [[[152,12],[232,12],[285,96],[263,131],[213,131],[284,200],[263.62,231],[200,169],[200,206],[152,206],[152,68],[200,68],[200,96],[235.71,96],[213,60],[152,60]]];
+  var C = [[[299,12],[405,12],[436.56,60],[299,60]],
+           [[299,68],[347,68],[347,158],[436.56,158],[405,206],[299,206]]];
+  var H = [[[451,12],[499,12],[499,108],[525,108],[525,12],[573,12],[573,206],[525,206],[525,156],[499,156],[499,206],[451,206]]];
+  var I = [[[587,12],[666.56,12],[635,60],[587,60]],
+           [[587,68],[635,68],[635,206],[587,206]]];
+  var T_DX = 190.56; // T sits this far right in the full layout
+  var T = [[[493,12],[585,12],[585,60],[461.436,60]],
+           [[498,68],[546,68],[546,206],[498,206]]];
+  var X_LL   = [[249,269],[307,269],[357.713,191.881],[328.713,147.78]];
+  var X_DIAG = [[249,12],[307,12],[476,269],[418,269]];
+  var X_UR   = [[418,12],[476,12],[396.287,133.22],[367.287,89.119]];
+
+  var FULL_W = 791.56, FINAL_W = 597, MID_Y = 145.5;
+
+  // ---- Polygon helpers for the morph.
+  function area(p) { var s = 0; for (var i = 0; i < p.length; i++) { var a = p[i], b = p[(i + 1) % p.length]; s += a[0] * b[1] - b[0] * a[1]; } return s; }
+  function centroid(p) { var x = 0, y = 0; p.forEach(function (q) { x += q[0]; y += q[1]; }); return [x / p.length, y / p.length]; }
+  // Keep every original corner; split the longest edge until we have n points.
+  function densify(p, n) {
+    p = p.map(function (q) { return q.slice(); });
+    while (p.length < n) {
+      var best = 0, len = -1;
+      for (var i = 0; i < p.length; i++) {
+        var a = p[i], b = p[(i + 1) % p.length], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (d > len) { len = d; best = i; }
+      }
+      var a2 = p[best], b2 = p[(best + 1) % p.length];
+      p.splice(best + 1, 0, [(a2[0] + b2[0]) / 2, (a2[1] + b2[1]) / 2]);
+    }
+    return p;
+  }
+  // Build matched point lists for from -> to, rotating the start index so the
+  // shapes line up (compared around their own centroids) and nothing twists.
+  function pair(from, to) {
+    var n = Math.max(from.length, to.length, 20);
+    if ((area(from) > 0) !== (area(to) > 0)) to = to.slice().reverse();
+    var f = densify(from, n), t = densify(to, n), cf = centroid(f), ct = centroid(t);
+    var bestK = 0, bestD = Infinity;
+    for (var k = 0; k < n; k++) {
+      var d = 0;
+      for (var i = 0; i < n; i++) {
+        var a = f[i], b = t[(i + k) % n];
+        d += Math.pow(a[0] - cf[0] - b[0] + ct[0], 2) + Math.pow(a[1] - cf[1] - b[1] + ct[1], 2);
+      }
+      if (d < bestD) { bestD = d; bestK = k; }
+    }
+    return { f: f, t: f.map(function (_, i) { return t[(i + bestK) % n]; }) };
+  }
+  function d(points) { return "M" + points.map(function (q) { return q[0].toFixed(2) + " " + q[1].toFixed(2); }).join("L") + "Z"; }
+  function shift(polys, dx) { return polys.map(function (p) { return p.map(function (q) { return [q[0] + dx, q[1]]; }); }); }
+
+  // ---- Easing.
+  function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function expoOut(x) { return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); }
+  function inOutQuint(x) { return x < .5 ? 16 * x * x * x * x * x : 1 - Math.pow(-2 * x + 2, 5) / 2; }
+  function backOut(x) { var c1 = 1.15, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+  function local(t, start, dur) { return clamp((t - start) / dur); }
+
+  // ---- Timeline (ms).
+  var INTRO_STAGGER = 75, INTRO_DUR = 650;
+  var MORPH_AT = 1500, MORPH_DUR = 950, MORPH_STAGGER = 70;
+  var SETTLE_DUR = 1050;
+  var MORPH_END = MORPH_AT + 2 * MORPH_STAGGER + MORPH_DUR;
+  var END = Math.max(MORPH_END, MORPH_AT + SETTLE_DUR); // nothing idle at the end, so hover rewinds instantly
+
+  // ---- Build animated pieces.
+  var g = document.createElementNS(NS, "g");
+  var pieces = [];
+  function add(polys, letterIndex, opts) {
+    polys.forEach(function (poly, j) {
+      var el = document.createElementNS(NS, "path");
+      g.appendChild(el);
+      var piece = { el: el, letter: letterIndex, sub: j, chi: !!opts.target, dx: opts.dx || 0 };
+      if (opts.target) { var m = pair(poly, opts.target); piece.f = m.f; piece.t = m.t; }
+      else { piece.f = poly; el.setAttribute("d", d(poly)); }
+      pieces.push(piece);
+    });
+  }
+  add(A, 0, {});
+  add(R, 1, {});
+  add(shift(T, T_DX), 5, { dx: -T_DX }); // drawn first so CHI passes over it
+  add(C, 2, { target: X_LL });
+  add(H, 3, { target: X_DIAG });
+  add(I, 4, { target: X_UR });
+
+  function frame(t) {
+
+    // Whole mark: ARCHIT is scaled to fit the logo box, then grows into ARXT.
+    var k = backOut(local(t, MORPH_AT, SETTLE_DUR));
+    var w = FULL_W + (FINAL_W - FULL_W) * k;
+    var s = FINAL_W / w;
+    g.setAttribute("transform",
+      "translate(" + FINAL_W / 2 + " " + MID_Y + ") scale(" + s + ") translate(" + (-w / 2) + " " + (-MID_Y) + ")");
+
+    pieces.forEach(function (p) {
+      // Intro: each letter rises into place, its pieces a beat apart.
+      var e = expoOut(local(t, p.letter * INTRO_STAGGER + p.sub * 60, INTRO_DUR));
+      var lift = (1 - e) * 36;
+      p.el.style.opacity = e;
+
+      if (p.chi) {
+        var m = inOutQuint(local(t, MORPH_AT + (4 - p.letter) * MORPH_STAGGER, MORPH_DUR)); // I, then H, then C
+        p.el.setAttribute("d", d(p.f.map(function (a, i) {
+          var b = p.t[i];
+          return [a[0] + (b[0] - a[0]) * m, a[1] + (b[1] - a[1]) * m + lift];
+        })));
+      } else {
+        var slide = p.dx ? p.dx * backOut(local(t, MORPH_AT + 180, SETTLE_DUR - 180)) : 0;
+        p.el.setAttribute("transform", "translate(" + slide + " " + lift + ")");
+      }
+    });
+  }
+
+  // ---- Playback. One clock `t` on the timeline above: it runs forward towards
+  // END (ARXT) or rewinds to MORPH_AT (ARCHIT) while hovered.
+  // Reversing mid-flight just changes direction, so nothing ever jumps.
+  var t = playIntro ? 0 : END, hovered = false, running = false, last = 0;
+  var REWIND_SPEED = 1.35; // hover-in feels snappier than the settle
+
+  function mount() { svg.innerHTML = ""; svg.appendChild(g); }
+  function tick(now) {
+    var dt = Math.min(now - last, 50); last = now;
+    var target = hovered ? MORPH_AT : END;
+    if (t < target) t = Math.min(target, t + dt);
+    else if (t > target) t = Math.max(target, t - dt * REWIND_SPEED);
+    frame(t);
+    if (t === END) { svg.innerHTML = finalMarkup; running = false; } // exact original paths
+    else if (t === target) running = false; // holding ARCHIT under the cursor
+    else requestAnimationFrame(tick);
+  }
+  function run() {
+    if (running) return;
+    if (t === END) mount();
+    running = true; last = performance.now();
+    requestAnimationFrame(tick);
+  }
+  function setHover(on) { if (hovered !== on) { hovered = on; run(); } }
+
+  var hit = svg.closest("a") || svg;
+  hit.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") setHover(true); });
+  hit.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") setHover(false); });
+  hit.addEventListener("focus", function () { if (hit.matches(":focus-visible")) setHover(true); });
+  hit.addEventListener("blur", function () { setHover(false); });
+
+  if (playIntro) {
+    mount();
+    frame(0); // paint the first frame synchronously so ARXT never flashes
+    run();
+  }
+})();
+</script>
