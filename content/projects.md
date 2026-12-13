@@ -109,6 +109,8 @@ projects:
         url: "https://ludo.archit.xyz"
       - label: "github"
         url: "https://github.com/arkits/ludo"
+      - label: "blog post"
+        url: "/posts/ludo"
   - name: "next-bart"
     icon: "/img/project-icons/next-bart.png"
     year: "2023"
