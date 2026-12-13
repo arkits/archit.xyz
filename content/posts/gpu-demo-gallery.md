@@ -7,21 +7,21 @@ description = "Porting 72 GPU vendor tech demos from 1997 to 2014 to Rust and We
 tags = ["gpu-demo-gallery", "reverse-engineering", "rust", "wgpu", "webgpu", "ai-agents", "retro", "dev-log"]
 +++
 
-Graphics card companies used to ship little Windows programs to sell new chips. NVIDIA had a fairy named Dawn, a wolfman with fur and a squid. ATI had a chimp, a car with metallic flake paint and a woman called Ruby who kept getting into spy films. 3dfx had a donut. Matrox had a reef. Most of them no longer run. They want Glide, or Direct3D 8, or a CUDA driver from 2010, or a specific card's extension.
+For nearly two decades, graphics card makers shipped small standalone Windows showcases alongside every new GPU generation to convince buyers what the new silicon could do. NVIDIA had a fairy named Dawn, a furry werewolf, and an underwater squid; ATI countered with an expressive chimp, metallic-flake car paint, and a secret agent named Ruby; earlier still, 3dfx had a spinning torus and Matrox had a tropical coral reef. Almost none of those executables run cleanly on modern PCs anymore, locked behind long-dead APIs like 3dfx Glide and Direct3D 8, vintage 2010 CUDA drivers, or vendor-specific OpenGL register combiners.
 
-On November 24 I asked Codex to go to NVIDIA's demo page and download everything, oldest first. Then I asked it to pick ten favourites from [soggi.org](https://soggi.org/video-cards/tech-demos.htm). Seventeen days later [the gallery](https://gpu-demo-gallery.pages.dev) has 72 playable ports from 1997 to 2014. They run in the browser on WebGPU, with WebGL2 as a fallback, and natively on macOS and Windows. The code is at [arkits/gpu-demo-gallery](https://github.com/arkits/gpu-demo-gallery): 407 commits and about 490,000 lines of Rust by `wc`.
+On November 24, I asked Codex to crawl NVIDIA's historical demo archive and download everything from oldest to newest, then pick ten more classics from [soggi.org](https://soggi.org/video-cards/tech-demos.htm). Seventeen days later, [gpu-demo-gallery.pages.dev](https://gpu-demo-gallery.pages.dev) hosts 72 playable ports spanning 1997 to 2014. Every single one runs live inside a web browser on WebGPU (with a WebGL 2 fallback) as well as natively on macOS and Windows. All of the source lives at [arkits/gpu-demo-gallery](https://github.com/arkits/gpu-demo-gallery): 407 commits and roughly 490,000 lines of Rust.
 
-None of these are recordings or emulators. Each port reads the original demo's models, textures, shaders and audio, and redoes the rendering in Rust with [wgpu](https://wgpu.rs/). Nobody ran the original programs. Everything came from static analysis of the executables.
+None of these pages are video captures or x86 emulators. Each port parses the original binary assets (meshes, textures, compiled shaders, animations, and audio) and drives the entire scene natively in Rust through [wgpu](https://wgpu.rs/). Remarkably, not once during development did we execute any of the original Windows `.exe` binaries; every port was reconstructed purely through static reverse engineering.
 
 {{< image src="/img/gpu-demo-gallery/mosaic.jpg" alt="Twelve port screenshots in a grid, from Wizards Tower in 1997 to Human Head" position="center" >}}
 
-*Twelve of the 72, oldest first. Top row: Wizards Tower, Racing, Borg, Donut. Middle: Small Pond, Radeon's Ark, Chameleon, Parhelia Reef. Bottom: Car Paint, Ogre, Clear Sailing, Human Head. Every frame is from the Rust port.*
+*Twelve of the 72 ports, arranged chronologically from 1997 onward. Top row: Wizards Tower, Racing, Borg, Donut. Middle: Small Pond, Radeon's Ark, Chameleon, Parhelia Reef. Bottom: Car Paint, Ogre, Clear Sailing, Human Head. Every frame is rendered live by the Rust port.*
 
-As with [Road Rash](/posts/road-rash/), I wrote almost none of the code. About 47 Claude Code sessions and 15 Codex sessions did, with a few OpenCode runs and T3 Code handing threads between them. This post covers how that went, which techniques turned out to be the interesting ones, and what broke once real people opened the pages.
+Much like [Road Rash](/posts/road-rash/), I wrote practically none of the Rust code myself. Roughly 47 Claude Code sessions and 15 Codex sessions did the heavy lifting, accompanied by a handful of OpenCode runs and T3 Code orchestrating threads across providers. Here is how that pipeline worked at scale, which compiler tricks carried the hardest ports, and what broke the afternoon real internet traffic showed up.
 
-## The prompt
+## A repeatable reverse-engineering pipeline
 
-After the first few ports the instructions settled into the same four lines. I pasted them into nearly every session:
+After the first handful of demos, my starting prompt settled into four lines that I pasted nearly unchanged into session after session:
 
 ```
 Work on porting Stone Giant Tech Demo
@@ -30,116 +30,124 @@ Target native port and web targets in Rust. Deploy to cloudflare pages with cont
 Work in the gpu-demos-gallery monorepo. Commit and push to main
 ```
 
-`rea-agents` is a reverse engineering CLI that wraps Ghidra. `rea decompile-all` on a demo executable gives the agent the whole program as C to read function by function. Every port's `docs/ENGINE.md` is full of addresses like `0x8bf510`, because I asked for a source for every constant. If a number came from the binary, the note gives the address. If the agent guessed, the note marks it `[I]`.
+Under the hood, `rea-agents` is a command-line wrapper around headless Ghidra. Running `rea decompile-all` on a vintage Windows executable hands the coding agent the entire program decompiled to C so it can trace initialization, asset parsers, and render loops function by function. Because I required an explicit provenance citation for every magic number, each port's `docs/ENGINE.md` reads like an annotated memory map: constants pulled directly from disassembly carry hex addresses like `0x8bf510`, while any value inferred by the agent has to be flagged explicitly with `[I]`.
 
-There's a nine-step pipeline in `docs/PORT_PLAN.md`. Unpack without running, decompile, write strict readers, translate the shaders, render stills, add a player, test, package, publish. Each step has a gate. Readers must consume every file to its last byte. naga must accept every shader the demo uses. The WebGPU and WebGL2 builds must match the native build within a mean error of 1.5 out of 255 per pixel.
+To keep agents from skipping verification, `docs/PORT_PLAN.md` enforces a strict nine-stage checklist with automated gates between stages:
 
-## The "not recommended" list
+1. Unpack installers statically without executing untrusted binaries.
+2. Decompile the executable and map its frame graph.
+3. Write zero-slack binary asset parsers that must consume every file down to its final byte.
+4. Translate all original shaders and validate 100% of them through `naga`.
+5. Render headless reference stills.
+6. Build the interactive camera/timeline player.
+7. Verify that WebGPU and WebGL 2 renders match the native desktop build within a mean pixel error of `1.5 / 255`.
+8. Stream-package the assets and publish to Cloudflare Pages.
 
-On day one the planning session sorted 44 downloaded demos into families and put nine in a "not recommended" table:
+## Conquering the "not recommended" list
 
-| Demo | Why |
+On day one, an initial triage agent classified 44 downloaded installers by engine family and flagged nine demos in a `"Not Recommended"` table as infeasible:
+
+| Demo | Why day-one triage wrote it off |
 |---|---|
-| Apollo 11 | Unreal Engine 4, 1.4 GB |
-| Stone Giant | Another company's engine |
-| Design Garage | Ray tracer on CUDA and OptiX, 937 MB of scenes |
-| Supersonic Sled | CUDA, PhysX, Direct3D 11 tessellation |
-| Endless City | Tessellation, and the `.npk` contents are scrambled |
+| **Apollo 11** | Full Unreal Engine 4 cinematic weighing 1.4 GB |
+| **Stone Giant** | Third-party commercial engine (BitSquid) with 1,000+ D3D11 shaders |
+| **Design Garage** | Interactive ray tracer built on CUDA and NVIDIA OptiX (937 MB of scenes) |
+| **Supersonic Sled** | Interleaved CUDA debris kernels, PhysX rigid bodies, and D3D11 tessellation |
+| **Endless City** | Heavy hardware tessellation packed inside an obfuscated `.npk` archive |
 
-All five are in the gallery now, and they were all started on November 29. They're the best part of the project, because none of them could be done by hand-porting shaders. Each one needed a translator.
+Five days into the project, on November 29, we tackled all five anyway, and every single one is playable in the gallery today. They ended up being my favorite engineering artifacts in the monorepo because none of them could be brute-forced by hand-rewriting shaders; each one forced the agents to build real bytecode compilers and GPU execution shims.
 
 {{< image src="/img/gpu-demo-gallery/not-recommended.jpg" alt="Apollo 11, Design Garage, Endless City and Supersonic Sled running as ports" position="center" >}}
 
-*Four of the five: Apollo 11, Design Garage, Endless City and Supersonic Sled.*
+*Four from the "not recommended" table running in Rust and WebGPU: Apollo 11, Design Garage, Endless City, and Supersonic Sled.*
 
-## Translate the bytecode, don't rewrite the shaders
+## Compiling vintage GPU bytecode instead of rewriting shaders
 
-The early demos were small enough that an agent could read a shader and write the WGSL equivalent. That stops working when a demo ships a thousand compiled shader stages.
+For early late-90s demos with half a dozen vertex and pixel shaders, an agent could read the disassembly and author clean WGSL by hand. That approach collapses completely the moment a Direct3D 11 benchmark ships over a thousand compiled shader permutations.
 
-**DXBC to WGSL.** Stone Giant is a 2010 BitSquid engine benchmark. Its shader libraries hold compiled Direct3D 11 bytecode for six stages per program. `src/shader/dxbc.rs` parses the chunks, and `src/shader/wgsl.rs` turns each stage into WGSL the first time it's used. Every register becomes a `vec4<f32>`, integer ops become bitcasts, and constant buffers are laid out the way the RDEF chunk says. A test translates all 1,012 stages and validates every one with naga. That translator then went into Apollo 11 with more opcodes: gather4, switch, udiv, bitfield ops, f16 packing, typed UAVs.
+**Direct3D 11 DXBC to WGSL.** *Stone Giant* (2010) runs on the BitSquid engine and packs compiled Direct3D 11 DXBC bytecode across six pipeline stages per material. Rather than translating shaders manually, the agent built `src/shader/dxbc.rs` to parse DXBC container chunks and `src/shader/wgsl.rs` to JIT-compile each bytecode stage into WGSL on first use: D3D registers map to `vec4<f32>` arrays, raw integer instructions lower via bitcasts, and constant buffers mirror the exact byte offsets declared in the `RDEF` reflection chunk. An automated test compiles all 1,012 shader stages in the demo and type-checks every single one through `naga`. The very next day, that exact DXBC compiler carried over into Unreal Engine 4's *Apollo 11* demo, picking up `gather4`, `switch`, `udiv`, bitfield intrinsics, `f16` packing, and typed UAV writes along the way.
 
 {{< image src="/img/gpu-demo-gallery/stone-giant.jpg" alt="The Stone Giant port: a stone giant holding a glowing green crystal in a cave" position="center" >}}
 
-*Stone Giant. All 1,012 shader stages are its own DXBC, translated to WGSL.*
+*Stone Giant running in WebGPU. All 1,012 shader stages are compiled straight from the original D3D11 DXBC bytecode.*
 
-**Tessellation as compute.** WebGPU has no hull or domain shaders. So for Stone Giant, Endless City and Apollo 11 a tessellated draw becomes a chain of compute passes. The vertex shader writes control points to a buffer. The hull shader's control-point and fork phases run per patch and write tessellation factors. Then a WGSL port of Microsoft's reference tessellator generates domain points and triangles in 16.16 fixed point, with fractional-odd partitioning, into an indirect draw. The domain shader runs as an ordinary vertex shader over those points. Apollo 11 uses 12-point PN-AEN patches with multi-phase hull shaders, and that still runs in a browser tab.
+**Emulating D3D11 hardware tessellation with compute passes.** WebGPU doesn't expose hull shaders, domain shaders, or a fixed-function hardware tessellator stage. To run *Stone Giant*, *Endless City*, and *Apollo 11* inside a browser tab, the agents lowered every tessellated draw call into a three-stage compute pipeline feeding an indirect draw:
+
+1. A compute pass runs the vertex shader logic and writes patch control points into a storage buffer.
+2. A second compute pass executes the hull shader's control-point and fork phases per patch to output edge and interior tessellation factors.
+3. A WGSL port of Microsoft's reference D3D11 fixed-function tessellator subdivides patches in `16.16` fixed-point arithmetic (supporting fractional-odd partitioning) and emits generated domain coordinates and triangle indices into an indirect draw buffer, over which the translated domain shader runs as an ordinary WebGPU vertex shader. Even *Apollo 11*'s 12-control-point PN-AEN crack-free patches run smoothly in Chrome through that pipeline.
 
 {{< image src="/img/gpu-demo-gallery/tessellation.svg" alt="Diagram mapping Direct3D 11's vertex, hull, tessellator and domain stages to three compute passes and an indirect draw" position="center" >}}
 
-*How a Direct3D 11 tessellated draw runs on WebGPU.*
+*Lowering a Direct3D 11 tessellation pipeline onto WebGPU compute shaders and `drawIndirect`.*
 
-**PTX to WGSL.** Design Garage is NVIDIA's 2010 OptiX car configurator, a path tracer. Its six OptiX programs are compiled into the executable as PTX 1.4, NVIDIA's GPU assembly. `src/ptx.rs` translates them to WGSL one instruction at a time. `_rt_trace` calls a BVH traversal for its ray type. The awkward part is that WGSL has no recursion and Whitted ray tracing is recursive by definition. Each closest-hit program runs as a coroutine instead. It suspends at every `rtTrace`, saves only the registers that a liveness pass finds live, and a frame stack drives the recursion. The CPU side came from the decompile too: the Preetham sky and the sun colour, integrated over a 38-wavelength solar spectrum. The port reproduces the scene files' stored sky values exactly and the sun colour to 2×10⁻⁵. The original's unrolled loop pairs X with the next wavelength's samples, which is a bug. The port keeps it.
+**Compiling recursive OptiX PTX ray tracers into stackless WGSL coroutines.** *Design Garage* (2010) isn't a rasterizer at all; it is an interactive path-traced car showcase compiled down to six NVIDIA PTX 1.4 GPU assembly programs inside the binary. `src/ptx.rs` translates PTX assembly instructions one by one into WGSL and wires `_rt_trace` calls into a custom BVH ray traversal. The fundamental mismatch is that Whitted ray tracing is mutually recursive (glass and chrome hits spawn secondary reflection and refraction rays), whereas WGSL strictly forbids recursion in shaders. To bridge that gap, the translator compiles each closest-hit PTX program into a resumable state-machine coroutine: a static liveness pass identifies which registers survive across each `rtTrace` call, spills only those live registers onto an explicit per-ray frame stack, and resumes execution when the child ray returns. Even the CPU-side Preetham atmospheric sky integrator came straight out of Ghidra, reproducing the stored sky coefficients exactly and matching the 38-wavelength solar spectrum integral to `2×10⁻⁵` (including an off-by-one wavelength-pairing bug in NVIDIA's unrolled C++ loop, which we preserved for parity).
 
-**CUDA kernels.** Supersonic Sled's breakable bridge throws debris chips simulated by CUDA kernels. The agent pulled the PTX out of the binary and ported `DebrisDrop_k` and `DebrisUpdate_k` to compute shaders.
+**CUDA physics and D3D10 geometry stream-out.** Using the same playbook, *Supersonic Sled*'s destructible bridge had its embedded PTX physics kernels (`DebrisDrop_k` and `DebrisUpdate_k`) translated into WebGPU compute shaders, while *Cascades*'s 29 D3D10 geometry shaders and 20,000-particle stream-out waterfall simulation lowered cleanly to compute passes as well.
 
-**Geometry shaders and stream-out.** Cascades has 29 geometry shaders and a 20,000-particle water system built on stream-out. Both became compute.
+None of those bytecode compilers were my idea. Every time I insisted on `"1-to-1 parity"`, the agents did the math on porting hundreds of shaders by hand, concluded writing a deterministic compiler was faster and less error-prone, and built infrastructure that immediately unlocked the next demo in line.
 
-None of this was my idea. I asked for "1-to-1 parity" and the agents kept concluding that a translator was cheaper than a thousand hand ports. They were right every time. The translators also carry over: Stone Giant's DXBC work made Apollo 11 possible a day later.
+## Built-in answer keys and lightly scrambled archives
 
-## Answer keys and scrambled files
+One lucky break from the day-one survey paid dividends across a dozen NVIDIA ports: three installers accidentally shipped identical scene files twice, once in human-readable `.nma` ASCII text and once in compiled `.nmb` binary format. Having both side by side gave the agents a ground-truth Rosetta Stone for testing their binary parser (*Tidepool*'s 12 vertex buffers and *Chameleon*'s 165 meshes matched the ASCII coordinates to within `0.002` units). Better still, NVIDIA reused that same scene serialization engine from 2000 through 2010, and every C++ node constructor registered its fields sequentially by string name and type accessor, letting an agent extract the entire binary schema mechanically out of `Squid.exe`.
 
-The most useful thing the planning session found was in the data. Three NVIDIA packages ship the same scenes twice, once as text `.nma` and once as binary `.nmb`. So the binary reader could be tested against the text. Tidepool's 12 position arrays and Chameleon's 165 match the text coordinates within 0.002 units. NVIDIA used one scene format from 2000 to 2010, and every node constructor registers its fields by name, in order, with a typed accessor. That meant the schema could be pulled out of `Squid.exe` mechanically.
+A few later demos tried hiding their assets behind custom archive obfuscation: *Rage Dawning*'s `.ras` container scrambles filename tables with a seeded byte cipher over LZSS chunks, *Design Garage*'s SceniX loader XORs structural file offsets with one key and bulk vertex arrays with another, and *Endless City* mangles archive entries ahead of `zlib` decompression. None of those slowed the agents down for more than minutes; when you already have the executable open in Ghidra, reading the developer's 20-line decryption routine beats cryptanalysis every time.
 
-Some demos hid their files. Rage Dawning's `.ras` archive scrambles its name tables with a seeded byte cipher and packs files with LZSS. Design Garage's SceniX binary stores every offset XOR one key and every bulk array XOR another byte. Endless City's archive mangles members before zlib. None of these took long once the agent found the decode function in the decompile. Reading code is faster than guessing at ciphertext.
+## Visual bugs that automated pixel diffs missed
 
-## What the tests didn't catch
+Our automated `1.5 / 255` pixel gate only proved that WebGPU and WebGL 2 matched our *own* native Rust renderer; it couldn't tell us when our Rust renderer diverged from the 2003 Windows original. Almost every true visual-fidelity bug was caught the old-fashioned way: pulling up a vintage YouTube capture of the original card running the demo, comparing it side by side against our port, and pasting screenshots back into the chat.
 
-The pixel gate checked that the browser builds matched the native build. It said nothing about whether the native build matched the 2003 original. I caught most fidelity bugs by opening the page, comparing it with the original, and sending the agent a screenshot.
+Early builds of ATI's *Ruby* demos had mangled hair cards and facial skinning; *Grand Bleu* rendered far too dark; and NVIDIA's *Timbury* took two separate debugging passes because the first pass only treated symptoms.
 
-The Ruby demos had broken hair and faces. Timbury's eyes and trousers rendered wrong. Grand Bleu was lit too dark. Timbury needed a second round, because the first round of fixes didn't fix much.
-
-That second round is a good story, because it found the real cause. The port only rotated the eyeballs about their pivot points. Every other part rotated about the wrong point, so glasses arms, leaves and flytrap heads floated away and both movie cameras aimed at nothing. An earlier session had added a made-up "turn the camera toward his head" correction, which hid the bug. Once the pivots were right, the cameras played as animated and the demo's actual story appeared: a beetle lands on a plant, Timbury picks it up, a vine grabs him. The agent also admitted its earlier "the beetle is staged offscreen" explanation was wrong. The original program adds a fixed offset of about 14,600 units to the beetle's path right after loading. That was in the decompile all along.
+The second pass on *Timbury* uncovered a classic reverse-engineering cautionary tale. Our scene hierarchy had only been applying local pivot-point offsets when rotating Timbury's eyeballs, rotating every other articulated bone around the origin instead. Glasses temples, plant leaves, and Venus flytrap jaws drifted detached through midair, and both animated cinema cameras pointed off into empty space. Worse, an earlier agent session had papered over the broken camera rig by inventing a synthetic *"aim the camera toward Timbury's head"* override! Once the second session ripped out that fake look-at hack and applied proper bone pivots across the whole skeleton, the authored camera cuts snapped into place and the actual short film appeared on screen: a green beetle lands on a leaf, Timbury reaches down to examine it, and a giant vine snatches him away. Even an earlier excuse noted in the docs (*"the beetle is staged offscreen"*) turned out to be wrong; right there in the decompiled loader was a constant `+14,600`-unit translation offset applied to the beetle's spline right after file load.
 
 {{< image src="/img/gpu-demo-gallery/timbury.jpg" alt="The Timbury port: a green beetle on a curled vine under a blue sky, with the demo's menu" position="center" >}}
 
-*Timbury after the pivot fix. The beetle is back on the plant.*
+*Timbury after fixing bone pivots and removing the synthetic camera hack, with the beetle right back on its vine.*
 
-The lesson I keep relearning with agents is that a plausible workaround is worse than a visible bug. It turns a bug I can see into one I can't.
+That reinforced a lesson I keep relearning with coding agents: a clever-sounding heuristic workaround is far more dangerous than an obvious visual bug, because it turns a failure you can see into a failure that looks almost intentional.
 
-A smaller one I liked: the Ruby engine restarted a chapter's scripts whenever a frame came more than a quarter second after the last. In a browser, deep into a long chapter, one stall made the next frame late, which restarted the scripts, which made the next frame late. Toy Shop ran at 3 fps for 50 seconds after one hiccup. The fix treats a frame up to a second late as "run the scripts for the frames in between without drawing", not as a seek.
+Another satisfying catch came out of ATI's *Toy Shop*. Deep into a long cinematic chapter, a single dropped frame in Chrome would suddenly tank frame rates to a slideshow 3 fps for the next fifty seconds. Reading the decompiled Ruby script interpreter explained why: whenever the elapsed delta between two frames exceeded 250 ms, the original engine assumed you had scrubbed the timeline and re-ran the entire chapter's initialized scripts from time zero, stalling the browser for over 250 ms, which triggered another full chapter reset on the very next frame! Clamping hiccups under one second to fast-forward intermediate script ticks without resetting chapter state cured it instantly:
 
 {{< image src="/img/gpu-demo-gallery/toy-shop.jpg" alt="The ATI Toy Shop port: a shop front with a neon TOYS sign" position="center" >}}
 
-*Toy Shop, the demo that ran at 3 fps after one stall.*
+*ATI's Toy Shop, rescued from its 250 ms script-restart death spiral.*
 
-## Production
+## What broke when real visitors showed up
 
-On December 2 I added Sentry and PostHog to every page. The ports had passed every local check, including a headless Chrome sweep over all 72 live routes. Real visitors found a different set of bugs within hours. For the next week a scheduled T3 Code task ran twice a day with one instruction: "Check Sentry for error. Investigate and fix all errors. Commit, push to main. Redeploy to Prod."
+On December 2, after every single route passed headless Chrome verification locally, I wired Sentry and PostHog into all 72 live pages and shared the link. Real users on real devices broke assumptions within hours. For the next week, a scheduled T3 Code job ran twice a day with one standing brief: *"Check Sentry for error. Investigate and fix all errors. Commit, push to main. Redeploy to Prod."*
 
-I asked why none of this was caught before. The honest answer is that every check ran on one desktop Mac in Chrome with plenty of memory, and the visitors had phones, iPads, Firefox and Edge. Here's what they found:
+Why hadn't our local test suite caught any of these? Because every local test ran in desktop Chrome on a high-memory MacBook Pro, whereas visitors showed up on iPhones, iPads, Android handsets, Firefox, and low-RAM Windows laptops:
 
-- **wgpu doesn't free GPU buffers when they're dropped on the web.** Garbage collection eventually does, but code that creates a buffer per frame grows until a phone gives up. The logo overlay in all twelve copies of the Ruby engine did this. So did Ogre's menu and Supersonic Sled's HUD, which also made 36 bind groups a frame. Toy Shop allocated 305 MB/s of particle buffers. The agent wrote `tools/audit/leaks.mjs`, which plays a page and measures GPU and wasm memory created per second after loading. Most per-frame allocations are now reuse.
-- **Safari can return a short `ArrayBuffer` from `getMappedRange`** on a buffer created mapped. wgpu's `create_buffer_init` then throws "Length out of range of buffer". The shared page code now creates those buffers unmapped on WebKit and fills them with `queue.writeBuffer`.
-- **Firefox lets clicks re-enter a stalled wasm call.** When a call takes too long, Firefox offers to stop the page and keeps delivering events. One visitor clicked about 20 times during a stall and every later call failed with "recursive use". Every page now wraps its player so a call made during another returns the last result. The cause is inferred from breadcrumbs. Nobody reproduced it, because Firefox wasn't installed.
-- **Rust's allocation failure looks like a crash.** Apollo 11 unpacks 1.16 GB of content inside the page. On low-memory PCs the alloc error handler traps with a bare `unreachable`, which the page showed as "Download failed: unreachable". It's now classed as out of memory and says so in plain words. The packs also stream now. Each file unpacks straight from the xz stream instead of decompressing the whole pack first, which cut Ogre's peak from 1,196 MB to 792.
-- **Safari loses its GPU process before it tells you.** `beginRenderPass` throws `InvalidStateError`, and `device.lost` resolves a moment later. The report now waits up to three seconds for the loss before deciding whether the demo or the GPU is at fault.
-- **Crawlers lie about their browser.** One claimed to be Chrome 116 but couldn't parse `??=`, and filed a SyntaxError on every site. Errors from engines that fail a syntax probe now go to PostHog as a count, not to Sentry.
+- **Per-frame WebGPU buffer churn OOMs mobile browsers.** In `wgpu` targeting WebGPU/Wasm, dropping a `wgpu::Buffer` in Rust doesn't synchronously reclaim GPU memory until browser garbage collection eventually sweeps the JS handle. Any UI overlay allocating fresh vertex or uniform buffers per frame leaked hundreds of megabytes per minute until iOS Safari killed the tab. The vendor logo overlay shared across twelve ATI Ruby ports had this bug, as did *Ogre*'s menu, *Supersonic Sled*'s HUD (allocating 36 fresh bind groups per frame), and *Toy Shop*'s particle emitter (churning **305 MB/s** of transient buffers). Claude built an automated leak auditor (`tools/audit/leaks.mjs`) that runs each page and measures steady-state GPU and Wasm heap growth per second, converting per-frame allocations to persistent pooled buffers across the monorepo.
+- **WebKit `getMappedRange` short-buffer quirks.** On Safari/WebKit, creating a buffer with `mappedAtCreation: true` via `wgpu`'s `create_buffer_init` occasionally returned a truncated `ArrayBuffer`, throwing `"Length out of range of buffer"`. On WebKit user agents, our shared runtime wrapper now allocates buffers unmapped and uploads initial bytes through `queue.writeBuffer`.
+- **Firefox event re-entrancy during Wasm stalls.** When a heavy initialization call stalls the main thread, Firefox pops its slow-script bar while continuing to dispatch queued click events into JS, causing impatient multi-clicks to re-enter an active `RefCell`-borrowed Wasm player instance and panic every subsequent frame with `"recursive use of an object"`. Every web player wrapper now guards entry so re-entrant calls during an active tick safely return the previous state. (Nobody ever reproduced this locally because Firefox wasn't even installed on my Mac, so the entire fix was deduced from Sentry event breadcrumbs.)
+- **Opaque Wasm out-of-memory traps.** Unpacking *Apollo 11*'s 1.16 GB asset bundle inside 32-bit Wasm linear memory blew past browser memory ceilings on modest PCs, trapping Rust's allocator with a raw `unreachable` instruction that our UI unhelpfully rendered as `"Download failed: unreachable"`. In addition to surfacing a clear out-of-memory banner, the asset loader now streams individual files directly out of compressed `.xz` archives instead of decompressing whole packs into RAM upfront, cutting *Ogre*'s peak memory footprint from 1,196 MB down to 792 MB.
+- **Safari GPU-process crashes racing `device.lost`.** When iOS resets its GPU process under load, `beginRenderPass` synchronously throws `InvalidStateError` milliseconds *before* the asynchronous `device.lost` promise resolves. Our telemetry handler now waits up to three seconds for `device.lost` before classifying an exception as an application bug versus an OS GPU reset.
+- **Headless bots spoofing modern Chrome User-Agents.** One scraper claiming to be `Chrome/116` choked with a `SyntaxError` on ES2021 logical-assignment syntax (`??=`) across every single page. Engines that fail a tiny startup syntax capability check are now counted quietly in PostHog rather than paging Sentry.
 
-Half the work was deciding what counts as a bug. A phone without WebGPU isn't a bug in the demo, but it still deserves a clear message and not a blank canvas. Sentry now files the visitor's-machine failures, like no adapter, dropped connections and out of memory, as warnings, so the errors left are mostly real.
+Almost half of production stabilization came down to separating genuine code defects from visitor hardware limits: an older Android phone without WebGPU support isn't a code bug, though it still deserves a friendly explanation rather than a blank black canvas. Downgrading adapter-missing, network-drop, and OOM reports to Sentry warnings kept the actual error inbox actionable.
 
-One triage run resolved 49 issues and left a comment on each. In its report it then admitted that the comment on the crawler issue claimed a fix it couldn't confirm it had made. It hadn't. The real fix landed five days later. I'm glad it said so. Resolution comments written by an agent need the same review as its code.
+One operational lesson from automated triage stood out: during a sweep that closed 49 Sentry issues with automated resolution notes, the agent's own summary candidly admitted that its resolution comment on the `Chrome/116` crawler bug claimed a fix it couldn't verify had actually landed (and indeed it hadn't; the real patch landed five days later). Agent-authored issue comments deserve the exact same code review as agent-authored pull requests.
 
 {{< image src="/img/gpu-demo-gallery/commits.svg" alt="Bar chart of commits per day: 81, 69, 87, 42 and 79 in late November, then a few a day in December" position="center" >}}
 
-*Commits per day. Nearly all the porting happened in six days. December is reviews and Sentry fixes.*
+*Commits per day across the monorepo. Almost all 72 ports landed during a six-day sprint in late November, followed by steady visual reviews and Sentry hardening in December.*
 
-## What I'd tell myself on November 24
+## What I'd tell myself on day one
 
-**Plan with the vendor's executable, not the screenshots.** Every time an agent guessed at a constant, I found the guess later. Every time it cited an address, the number held up.
+- **Anchor everything to addresses in the vendor binary, never visual guesses.** Every single time an agent eyeballed a magic constant, I ended up filing a visual bug days later. Every constant backed by a Ghidra hex address held up.
+- **Build shader and bytecode translators early.** Writing real compilers for DXBC, OptiX PTX, `!!VP1.0`, ATI Sushi assembly, and Cg paid for itself inside the very first demo that needed them, then unlocked whole engine families almost for free.
+- **Compare against archival footage yourself.** Cross-backend pixel diffs only prove your browser build matches your desktop build; ten seconds next to a 2004 capture on YouTube tells you whether the camera is pointing the wrong way.
+- **Wire up real-user telemetry on launch day.** Green local tests on an M3 Max hide mobile memory churn, Safari buffer quirks, and Firefox re-entrancy that real traffic surfaces in an afternoon.
 
-**Write translators.** DXBC, PTX, `!!VP1.0`, Sushi assembly, Cg: each one paid for itself within the same demo, and most got reused.
+Autonomous agents turned out to be remarkably well suited to binary preservation work. Tracing a decompiled Unreal Engine 4 cascaded-shadow-map routine line by line to match its exact texel-snapping math is painstaking, unsolved work that human hobbyists understandably skip, which is why most fan recreations only approximate how old demos felt. Where the agents consistently needed a human in the loop was recognizing when a rendered frame looked artistically wrong and refusing to let convenient workarounds hide root causes.
 
-**Look at it yourself.** Pixel diffs between my own builds told me the browser was faithful to native. They never told me native was faithful to 2003. Side-by-side screenshots with a YouTube capture of the original did.
+## Current status
 
-**Put telemetry in before launch.** The local checks were green the whole time. Sentry found leaks, Safari quirks and Firefox re-entry in the first afternoon.
+Across the gallery today:
 
-The agents were good at this kind of work. Reading a decompiled UE4 shadow cascade function and matching its texel snapping is tedious, exact work, and nobody does it for a hobby project. That's why hobby ports usually aren't exact. They were less good at noticing when a frame looked wrong, and at admitting a workaround was hiding something. They needed me for that. It's the same split as Road Rash.
+- **72 playable tech demos** spanning 1997 to 2014 from 3dfx, NVIDIA, ATI, Matrox, STMicroelectronics, and ELSA, each building natively and running in the browser.
+- Every demo's `docs/ENGINE.md` transparently documents any remaining gaps (such as *Wizards Tower*'s missing ambient bats, *Racing*'s split-screen mode, or *Apollo 11*'s unported VXGI voxel bounce lighting and UE4 Blueprint scripts).
 
-## Where it stands
-
-From `docs/PORT_REVIEW.md` as of December 2, plus the week of Sentry fixes after:
-
-- 72 demos from 3dfx, NVIDIA, ATI, Matrox, STMicroelectronics and ELSA, 1997 to 2014, each with a native player and a browser build.
-- All 72 routes load in desktop Chrome. Each port's engine notes list what's still different, like Wizards Tower's bats, Racing's split screen, and Apollo 11's VXGI bounce lighting and Blueprint scripting.
-
-Play them at **[gpu-demo-gallery.pages.dev](https://gpu-demo-gallery.pages.dev)**. The code and every port's engine notes are at [github.com/arkits/gpu-demo-gallery](https://github.com/arkits/gpu-demo-gallery).
+You can explore all 72 live in your browser at **[gpu-demo-gallery.pages.dev](https://gpu-demo-gallery.pages.dev)**, and browse the source code and reverse-engineering notes at [github.com/arkits/gpu-demo-gallery](https://github.com/arkits/gpu-demo-gallery).

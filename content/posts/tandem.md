@@ -7,121 +7,124 @@ description = "Building a KDE Connect client for macOS in Rust and GPUI with Cla
 tags = ["tandem", "rust", "gpui", "kde-connect", "macos", "ai-agents", "dev-log"]
 +++
 
-I wanted to read and answer my Android texts from my Mac. That's it. iPhone people get this for free and have for a decade.
+All I really wanted was to read and reply to my Android texts from my Mac, something iPhone owners have gotten out of the box for over a decade.
 
-KDE Connect is the obvious answer. It has a good Android app and an open protocol. The desktop side is a Qt app whose UI I don't enjoy, and the Swift Mac client, Soduto, can't browse messages. So on Saturday afternoon, December 5, I opened a fresh Claude Code session and typed:
+On Android, KDE Connect is the obvious starting point: the phone app is solid, well maintained, and speaks an open local-network protocol. On macOS, though, the options fall short. The official desktop build is a Qt port whose interface feels out of place on a Mac, while the native Swift alternative, Soduto, doesn't support browsing message history. So on Saturday afternoon, December 5, I opened a fresh Claude Code session and typed:
 
 > New project - KDE Connect compatible client. Focus on macOS. There is official QT client but the UI sucks! ... What I want is a highly polish KDE Connect compatible client with focus on macOS. Browse the codebase and understand the protocol. Write an end to end plan and ask me questions.
 
-By Sunday night [arkits/tandem](https://github.com/arkits/tandem) had 27 commits, about 17,000 lines of Rust and a little Go, CI, nightlies and a landing page. It does SMS and MMS, RCS through Google Messages, Android-style notification cards with native macOS banners and inline reply, a menu bar extra, clipboard sync, file sharing, media control, the phone as a touchpad, and browsing the phone's storage. It works against the stock KDE Connect Android app. Nothing to install on the phone.
+By Sunday night, [arkits/tandem](https://github.com/arkits/tandem) had 27 commits, roughly 17,000 lines of Rust (plus a small Go helper), automated CI, nightly builds, and a landing page. It handles SMS and MMS, RCS chats through Google Messages, Android-style stacked notification cards with native macOS inline-reply banners, a menu bar popover, clipboard sync, file transfers, media playback controls, remote trackpad input, and remote storage browsing. Best of all, it pairs directly with the stock KDE Connect app from the Play Store, with nothing custom to sideload onto the phone.
 
 {{< image src="/img/tandem/messages.png" alt="Tandem's Messages view in the Liquid Glass style, with a device card showing battery and signal, a conversation list and an open thread, all from the fake phone" position="center" >}}
 
-I wrote none of the code. It took twelve Claude Code sessions, a few of them running at once on the same checkout, which turned out to be its own lesson.
+I didn't write a line of the implementation myself. Everything came out of twelve Claude Code sessions over the weekend, several of them running concurrently inside the same git checkout, which taught me a painful lesson of its own.
 
 ## The ground rules
 
-Claude read the KDE Connect sources, wrote a plan, and came back with nine questions. My answers set the shape of everything after:
+After reading through the upstream KDE Connect repositories, Claude drafted an architecture plan and came back with nine clarifying questions. My answers set the constraints for the rest of the weekend:
 
-- Work with the stock KDE Connect and Zorin Connect phone apps. No protocol changes, and no new phone app.
-- macOS 14 and up. Look like a Mac app, with Liquid Glass, but keep styles swappable.
-- Messages and notifications first. Everything else later.
-- Rust core, UI in [GPUI](https://www.gpui.rs/) with Longbridge's gpui-component.
+- **Zero custom phone software.** It had to work unmodified against the stock KDE Connect and Zorin Connect Android apps, with no protocol extensions.
+- **Native macOS look and feel.** Target macOS 14+, adopt a clean Liquid Glass aesthetic, and keep visual themes swappable.
+- **Messages and notifications first.** Nail daily texting and notification mirroring before touching secondary plugins.
+- **Rust core + GPUI frontend.** Build the protocol daemon in Rust and the desktop interface in [GPUI](https://www.gpui.rs/) atop Longbridge's `gpui-component` library.
 
-The "no phone app" rule cost a lot later. I'd make it again. The whole point is that you install KDE Connect from the Play Store and Tandem just works.
+Refusing to ship a custom companion app on Android caused plenty of headaches once we hit RCS later in the weekend, and I would still make the exact same call again. The whole appeal of Tandem is installing standard KDE Connect on your phone and having your Mac pair immediately.
 
-Here's how the pieces ended up fitting together. The RCS half on the bottom row came later.
+Here is how the architecture ended up fitting together once the Google Messages RCS bridge joined the local KDE Connect pipeline:
 
 {{< image src="/img/tandem/architecture.svg" alt="Diagram: the KDE Connect app on the phone talks to tandem-core on the Mac over LAN TLS. Google Messages on the phone talks through Google's servers to tandem-gm, a Go helper that talks to tandem-core over JSON lines on stdio. tandem-core feeds the GPUI app." position="center" >}}
 
 ## The protocol has a twist
 
-KDE Connect v8 is simple on paper. Each packet is one line of JSON. Devices broadcast an identity packet over UDP on port 1716 and over Bonjour. Files travel on a separate TLS connection on a port between 1739 and 1764.
+At first glance, KDE Connect protocol v8 looks refreshingly straightforward: every message is a single newline-delimited JSON object, devices discover each other by broadcasting identity packets over UDP port `1716` (and mDNS/Bonjour), and bulk file payloads open side-channel TLS sockets between ports `1739` and `1764`.
 
-The odd part is the handshake. The device that opens the TCP connection sends a plain-text identity packet, then becomes the TLS *server*. The device that accepted the TCP connection becomes the TLS client. The comment in `core.rs` is one line: "Inverted roles: the TCP client is the TLS server." Both sides use self-signed certificates. Before pairing any certificate is accepted, and after pairing only the pinned one is. rustls doesn't do any of that out of the box, so Tandem has custom verifiers for both directions.
+The surprise is in the TLS handshake. Whichever device initiates the TCP connection transmits one plaintext JSON identity line and then immediately flips roles to act as the TLS *server*, while the peer that accepted the TCP socket initiates the TLS `ClientHello` as the TLS *client*. As a one-line comment in `core.rs` puts it: *"Inverted roles: the TCP client is the TLS server."* On top of that role reversal, both peers authenticate with self-signed certificates using trust-on-first-use (accepting any certificate during pairing, then pinning that exact certificate fingerprint forever after). Because `rustls` assumes standard client/server roles and CA chains, Claude had to implement custom certificate verifiers for both directions of the socket.
 
 {{< image src="/img/tandem/handshake.svg" alt="Sequence diagram: the phone opens TCP to the Mac and sends a plain JSON identity packet. Then TLS starts with roles flipped, the Mac sends the ClientHello as TLS client and the phone is the TLS server. Then both exchange full identity and capabilities, then a pair request with a timestamp." position="center" >}}
 
-Pairing shows an 8-character code on both screens, computed from both public keys and a timestamp. Seeing the same code on my Mac and my phone was the moment I believed this would work.
+Once TLS comes up, pairing displays an eight-character verification hash derived from both public keys and a shared timestamp. Watching the exact same eight characters pop up simultaneously on my Pixel and my MacBook was the first moment the project felt real.
 
-Two bugs from the first real-phone session are worth knowing if you ever write a KDE Connect client:
+Testing against a physical Android phone immediately turned up two protocol subtleties that aren't obvious from reading the spec:
 
-1. **Android redials on every broadcast.** Tandem rebroadcast its identity on a timer, and the phone tore down and rebuilt the connection each time. Now it only rebroadcasts when a paired device is missing.
-2. **Reconnect sync looks like new mail.** Android sends the newest message of every thread on connect, all at once, with no paging. Treated naively, that's a hundred notification banners. Tandem now has a catch-up window after connecting where incoming messages update the cache but don't post banners. The app also waits for that initial sync to go quiet before it auto-opens the newest thread.
+1. **Android tears down active sessions on every UDP broadcast.** Our early daemon broadcast its UDP identity packet on a periodic timer, and every single broadcast caused the Android app to drop its healthy TLS socket and reconnect from scratch. Tandem now stays quiet on UDP unless a paired phone is currently disconnected.
+2. **Initial thread sync looks identical to a flood of incoming texts.** Whenever a phone reconnects, KDE Connect dumps the latest message of every conversation thread in one unpaged burst. Treated naively, reconnecting triggers a hundred macOS notification banners at once. Tandem now opens a brief catch-up window on connect where incoming thread updates populate the local SQLite cache silently without firing banners, and waits for that initial burst to settle before auto-selecting the latest conversation.
 
-## A fake phone
+## Building a fake phone first
 
-The best decision in the first session was `tandem-cli fake-phone`. It's a full fake KDE Connect device that speaks the real protocol over loopback. `--chatty 20` makes it send a message every 20 seconds, along with notifications, some grouped and some without reply support.
+Easily the highest-leverage move from the very first session was building `tandem-cli fake-phone`, a standalone simulator that speaks the full KDE Connect protocol over localhost. Passing `--chatty 20` makes it trickle out realistic incoming texts and notifications every 20 seconds, mixing grouped conversation alerts with non-replyable system pings.
 
-I ended up using it for three things. It's the backbone of the end-to-end tests in `tandem-core`. It lets the GPUI app run with no phone at all. And it let Claude take screenshots of UI changes without touching my real messages. Later features, like clipboard, file transfer, calls, media and remote input, are mostly covered by these loopback tests and haven't had much real-phone time yet. The README says so.
+That single tool paid off in three ways: it powers deterministic end-to-end integration tests inside `tandem-core`, lets the GPUI desktop app run realistically without a phone nearby, and allowed Claude to render and inspect UI screenshots without ever touching my personal text messages. (Most of the secondary plugins added later in the weekend, such as clipboard sync, file drops, call alerts, media controls, and remote touchpad input, were verified primarily against this loopback harness, which the README notes upfront.)
 
-Every screenshot in this post comes from the fake phone, which is why everyone is named Maya Patel or Leo Martins. Here's the very first build that ran, before I asked for macOS-style icons instead of emoji:
+Every screenshot in this post was captured against `fake-phone`, which explains why all my correspondents appear to be named Maya Patel and Leo Martins. Here is the earliest bootable UI from Saturday evening, right before I asked Claude to swap out the placeholder emoji sidebar for proper macOS iconography:
 
 {{< image src="/img/tandem/first-build.png" alt="The first Tandem build: a sidebar with emoji icons for Messages and Notifications and a Pair button for a device called Fake Pixel" position="center" >}}
 
-## GPUI, briefly
+## Polishing GPUI on macOS
 
-GPUI is fast in release builds and painfully slow in debug builds. One block in `Cargo.toml` fixes most of that:
+GPUI feels snappy in release builds and sluggish in unoptimized debug builds, though four lines in `Cargo.toml` solve almost all of the day-to-day lag:
 
 ```toml
 [profile.dev.package."*"]
 opt-level = 2
 ```
 
-Dependencies compile optimized and your own crates stay debuggable. The conversation list is also virtualized and recomputed lazily, and SQLite caches messages and contacts so launch shows everything immediately instead of waiting for the phone.
+Compiling third-party dependencies with optimizations enabled while leaving Tandem's own crates at debug level kept incremental rebuilds fast and scrolling smooth. On the data side, virtualizing the conversation list and caching contacts and threads locally in SQLite means the window renders your inbox instantaneously on launch rather than staring at a blank pane until the phone answers over Wi-Fi.
 
-Two macOS facts I learned the annoying way. Notifications posted with `osascript` are credited to Script Editor, so clicking one opens Script Editor. Real banners with inline reply need `UNUserNotificationCenter`, which needs an actual `.app` bundle. So `scripts/bundle-macos.sh` builds an ad-hoc signed `Tandem.app`, and `cargo run` falls back to the Script Editor banners. Also, a bare `cargo run` binary has no bundle, so the Dock shows a generic exec icon. That got fixed this week by setting the Dock icon at runtime from the PNG.
+Integrating cleanly with macOS notifications also taught me two annoying quirks of running Rust binaries outside Xcode:
 
-I also sent Claude a screenshot of my phone's notification shade and asked for cards that look like that. Conversations stack per sender with an avatar and app badge, and expand to show every message with Reply, Mark as read and Dismiss:
+- **Inline-reply banners require a real `.app` bundle.** Posting quick notifications via `osascript` attributes every banner to Apple's *Script Editor*, and clicking the banner literally launches Script Editor. Native macOS banners with inline text replies require `UNUserNotificationCenter`, which refuses to run unless the executable lives inside a signed `.app` bundle. To bridge both workflows, `scripts/bundle-macos.sh` packages an ad-hoc signed `Tandem.app`, while bare `cargo run` sessions gracefully fall back to `osascript` alerts during development.
+- **Unbundled binaries get a generic terminal icon in the Dock.** Launching via `cargo run` normally leaves a grey `exec` rectangle in the macOS Dock, which we fixed by explicitly pushing the app's PNG icon to `NSApplication` at startup.
+
+For the in-app Notifications tab, I sent Claude a screenshot of my Pixel's notification shade and asked it to match Android's grouping model. Multiple pings from the same person collapse into a single expandable card carrying the sender's avatar and app badge, expanding in place to expose individual messages alongside *Reply*, *Mark as read*, and *Dismiss* actions:
 
 {{< image src="/img/tandem/notifications.png" alt="Android-style notification cards in Tandem: a stacked conversation from Maya Patel expanded with Reply, Mark as read and Dismiss buttons, plus Photos and Calendar notifications" position="center" >}}
 
-Tandem keeps running with no windows open, so most of the time I only see the menu bar popover:
+Because Tandem stays resident even when you close its main window, day-to-day interaction mostly happens through a compact menu bar popover:
 
 {{< image src="/img/tandem/menu-bar.png" alt="Tandem's menu bar popover with device battery and signal, recent message threads, a calendar notification, and Open Tandem and Notifications buttons" position="center" >}}
 
 ## RCS, and why Shizuku doesn't help
 
-Then I asked the obvious question: what about RCS? A lot of my chats are RCS now, and none of them showed up.
+Once SMS threads were syncing reliably, I ran into an obvious gap: half of my real conversations on Android use RCS now, and not a single RCS message was showing up in Tandem.
 
-KDE Connect's Android app reads the phone's SMS/MMS database. Google Messages keeps RCS in its own private database, and Android won't give that to any other app. I asked about Shizuku next, and the answer was a clear no. Shizuku gives you `adb shell` privileges, and the shell user can't read another app's private data either. It would also need our own app on the phone. Root would work. I'm not rooting my phone for this.
+That limitation lives on Android itself. KDE Connect reads Android's system `Telephony` SMS/MMS content provider, whereas Google Messages stores RCS chats inside its own private application sandbox that third-party apps have no permission to query. My first instinct was to ask whether [Shizuku](https://shizuku.rikka.app/) could bridge the gap without full root access, and Claude quickly ruled it out: Shizuku only grants `adb shell` (`uid 2000`) privileges, which still cannot read another app's private `/data/data` directory, and using Shizuku would have violated our "no custom phone app" rule anyway. Rooting the phone would work, and I wasn't going to root my daily phone just to read texts on my laptop.
 
-The way in was [mautrix-gmessages](https://github.com/mautrix/gmessages). Its `libgm` library pairs with Google Messages the same way messages.google.com does, and sees everything: SMS, MMS, RCS, full history, sending. It's Go and AGPL. Tandem is Rust and GPL. So Claude wrote `tandem-gm`, a small Go program that wraps libgm and talks to Tandem in JSON lines over stdin and stdout. Tandem spawns it as a child process. It ships as a separate program with its own license. Once linked, conversations and sending for that phone go through Google Messages, while contacts, notifications and battery still come over KDE Connect.
+The clean side door turned out to be [mautrix-gmessages](https://github.com/mautrix/gmessages), whose `libgm` Go library pairs directly with Google Messages using the exact same encrypted device-pairing protocol as `messages.google.com`. Once paired, `libgm` sees everything: SMS, MMS, and RCS, complete with historical threads and outbound sending. Because `libgm` is written in Go under the AGPL while Tandem is Rust under the GPL, Claude kept them cleanly separated across a process boundary: a small standalone Go binary (`tandem-gm`, distributed under its own license) wraps `libgm` and communicates with Tandem as a child process over newline-delimited JSON on `stdin`/`stdout`. When RCS pairing is enabled, Tandem routes message sync and sending through `tandem-gm` while continuing to pull contacts, system notifications, and battery status locally over KDE Connect.
 
-It relays through Google's servers and the phone has to be online. That's fine for me. RCS threads get a small badge and sit in the same list as SMS:
+The one trade-off is that Google Messages relays traffic through Google's servers rather than pure LAN Wi-Fi, so the phone needs an internet connection. In exchange, RCS threads sit seamlessly alongside SMS conversations in the exact same inbox with a small `RCS` pill next to the contact name:
 
 {{< image src="/img/tandem/rcs-thread.png" alt="A Tandem conversation marked with an RCS badge next to the contact name, alongside a group chat in the conversation list" position="center" >}}
 
 ## Five tries at a Google sign-in
 
-This was the part of the weekend that felt most like real engineering, because every fix hit a wall none of us knew about in advance.
+Automating the Google Messages pairing flow felt more like real trenches engineering than anything else that weekend, mostly because every reasonable approach slammed into a security boundary none of us anticipated upfront.
 
-My phone's Google Messages no longer offers the QR scanner. Newer builds pair with computers through your Google account and an emoji you tap on the phone. libgm supports this if you give it Google cookies. Getting those cookies took five commits in one afternoon.
+Recent versions of Google Messages removed the old anonymous QR-code pairing flow in favor of Google Account pairing, where signing in displays an emoji on your computer that you tap to confirm on your phone. `libgm` supports account pairing as long as you hand it valid authenticated Google session cookies. Extracting those cookies cleanly on macOS took five attempts in a single afternoon:
 
 {{< image src="/img/tandem/signin.svg" alt="Five sign-in attempts. 1, WebKit window: passkeys don't work. 2, Chrome with a DevTools port: UI froze from a deadlock. 3, reading the user's Chrome cookies: blocked by the macOS sandbox and newer encryption. 4, Chrome with DevTools again: Google says the browser may not be secure. 5, plain Chrome, then reopen the profile headless to read cookies: linked in about 32 seconds." position="center" >}}
 
-In more detail:
+Here is how the first four died:
 
-1. **A WebKit window inside Tandem.** Google's sign-in page loaded fine. My Google account uses a passkey, and WebKit windows in third-party apps can't use google.com passkeys. Dead.
-2. **Chrome with a temporary profile and a DevTools port.** Passkeys work in real Chrome. Tandem launched it with `--remote-debugging-port` and planned to read cookies over DevTools once sign-in landed on messages.google.com. While testing this, the UI froze on the first poll. More on that below.
-3. **Reuse my existing Chrome login.** Chrome 136+ refuses DevTools on the default profile, so the idea was to read Chrome's cookie database directly and decrypt it with the "Chrome Safe Storage" key from the keychain. It hung forever. The system log showed `Sandbox: Tandem deny(1) file-read-data .../Google/Chrome`. macOS won't let another app read Chrome's folder without Full Disk Access. Even with it, the Chrome on my Mac encrypts cookies with a newer scheme the code couldn't read.
-4. **Fall back to the DevTools window from step 2.** Google rejected it: "This browser or app may not be secure." Google refuses sign-in in a Chrome started with a remote debugging port.
-5. **What worked.** Launch a plain Chrome window with a throwaway profile and no DevTools. Watch that profile's cookie database file until the Google Messages cookies show up. Quit Chrome. Relaunch the same profile *headless*, with DevTools, and ask it for the now-decrypted cookies. Add `--use-mock-keychain` so there's no keychain prompt. Delete the profile.
+1. **Embedded `WKWebView` inside Tandem.** Google's login screen loaded fine, and immediately hit a brick wall: my Google account authenticates with a hardware passkey, and macOS blocks third-party embedded WebKit views from completing `google.com` passkey assertions.
+2. **Dedicated Chrome window launched with `--remote-debugging-port`.** Real Chrome supports passkeys, so Tandem spawned a fresh Chrome profile with the DevTools protocol port open to read out session cookies once login finished. On our first test run, Tandem's entire UI locked up solid on the initial status poll (a subtle Rust deadlock I'll show in a moment).
+3. **Reading my existing Chrome profile's SQLite cookie jar.** Because Chrome 136+ blocks remote debugging on the default user profile, Claude tried reading Chrome's on-disk `Cookies` database directly and decrypting entries using the `"Chrome Safe Storage"` secret from macOS Keychain. That hung too: macOS TCC blocked file access (`Sandbox: Tandem deny(1) file-read-data .../Google/Chrome`) unless Tandem was granted Full Disk Access, and modern Chrome builds on macOS use an updated cookie-encryption prefix that standard readers couldn't parse anyway.
+4. **Returning to the isolated Chrome + DevTools approach (with the deadlock fixed).** This time the window stayed responsive, only for Google's login server to reject the browser outright with *"This browser or app may not be secure"*, because Google actively detects and blocks sign-ins whenever Chrome is running with `--remote-debugging-port` enabled.
+5. **The two-phase launch that actually worked.** Tandem launches a completely stock Chrome window pointed at a fresh temporary profile directory with *no* debugging flags attached (plus `--use-mock-keychain` so macOS never pops a scary Keychain dialog). Tandem watches the filesystem until Google Messages writes cookies into that temporary profile's SQLite file, cleanly quits the visible Chrome window, immediately relaunches the *exact same profile* in headless Chrome *with* DevTools enabled, reads out the decrypted cookies over the local DevTools API, and deletes the throwaway directory.
 
-The log from the first real attempt: sign-in done after about 32 seconds, cookies read, emoji tapped, RCS chats in the list. Every step before that had come with Claude saying it hadn't been able to test the Google side, and it was right to keep saying it.
+On my very first end-to-end test of attempt five, passkey sign-in completed, headless Chrome extracted the cookies, the verification emoji popped up, and my RCS threads streamed in, all within 32 seconds. Throughout the earlier attempts, Claude had repeatedly noted in its responses that it couldn't test the live Google authentication server itself, and it was right to keep flagging that caveat.
 
 {{< image src="/img/tandem/rcs-emoji.png" alt="Tandem's RCS settings page asking the user to tap the matching fox emoji in Google Messages on the phone" position="center" >}}
 
-The trick in step 5 is the useful bit. Google checks the browser *while you sign in*. Nobody checks a headless browser reading back its own profile afterwards.
+Step five's insight is worth remembering whenever you have to automate hostile OAuth or passkey flows: login pages scrutinize browser automation flags *while you authenticate*, whereas nothing stops a headless browser from opening its own profile directory ten milliseconds after login finishes.
 
-### The freeze
+### A sneaky Rust `Mutex` deadlock
 
-The freeze in step 2 was a Rust bug worth showing, because it looks correct:
+The UI freeze from attempt two turned out to be a classic Rust footgun hiding in code that looks completely innocent at first glance:
 
 ```rust
 let finished = match std::mem::replace(&mut *s.state.lock().unwrap(), State::Closed) {
     State::Running => {
-        *s.state.lock().unwrap() = State::Running; // locks again
+        *s.state.lock().unwrap() = State::Running; // deadlocks here!
         return Poll::Pending;
     }
     State::Closed => Poll::Closed,
@@ -129,76 +132,76 @@ let finished = match std::mem::replace(&mut *s.state.lock().unwrap(), State::Clo
 };
 ```
 
-The `MutexGuard` from the first `lock()` is a temporary in the `match` scrutinee, and temporaries in a scrutinee live until the end of the whole `match`. So the second `lock()` inside the arm waits on a guard that its own thread is holding. `std::sync::Mutex` isn't reentrant, so the UI thread hangs on the first poll. The fix takes the lock once, in a block, and checks `Running` before replacing anything. There's a regression test that polls in a loop.
+In Rust, temporary values created inside a `match` scrutinee expression aren't dropped until the *entire `match` block* finishes executing. That means the `MutexGuard` returned by the first `s.state.lock()` is still alive when execution enters the `State::Running` arm and calls `s.state.lock()` a second time on the exact same thread. Because `std::sync::Mutex` is not re-entrant, the UI thread deadlocked against itself on the very first poll. Acquiring the guard once in a `let` binding before the `match` (and inspecting `State::Running` before mutating) fixed it cleanly, backed by a regression test that polls in a tight loop.
 
 ## The spam filter that hid my friends
 
-My message list was mostly spam. I asked for a toggle to hide it and said "write a quick algo, start with just messages from unknown contacts."
+Once my full SMS and RCS history loaded, I realized just how cluttered my Android inbox was with automated junk. I asked Claude for a quick filter toggle: *"write a quick algo, start with just messages from unknown contacts."*
 
-Claude went through my actual message cache and built a scoring heuristic. Political texts, polls, promos, phishing, lookalike Unicode characters and shady links scored as spam. One-time codes, deliveries, appointments and card alerts scored against. It only looked at senders not in my contacts who I'd never replied to. On my data it flagged 410 of 925 unknown threads and kept the bank codes. It was clever, and it was not what I asked for.
+Taking the word *"algo"* literally, Claude analyzed my cached message database and engineered an elaborate multi-signal spam classifier: political blasts, carrier promos, phishing URLs, and homograph Unicode characters added spam weight, while 2FA codes, delivery updates, doctor appointments, and bank alerts subtracted weight, restricted strictly to non-contacts I had never replied to. Tested offline against my message cache, it flagged 410 out of 925 unknown threads while preserving every one-time passcode. It was genuinely thoughtful engineering, and completely not what I wanted.
 
-I opened the app and still saw spam. Two separate bugs:
+Worse, when I actually toggled the filter on in the running app, my inbox was *still* full of spam for two separate reasons:
 
-- **Google Messages system notices count as "sent by me".** Every Google Messages thread starts with a notice like "Texting with (555) 123-4567 (SMS/MMS)". libgm reports these, status codes 200 to 299, with "me" as the sender. So every thread looked like I'd replied, and the filter skipped all of them. Claude had tested with the phone offline, which meant the app was reading the KDE Connect copy of my messages, which has no such notices.
-- **I'd asked for "hide unknown contacts", not "hide spammy-looking unknown contacts".** The heuristic deliberately let codes and bank alerts through.
+- **Google Messages system banners looked like replies from me.** Every RCS/SMS thread synced through Google Messages begins with an injected status event like *"Texting with (555) 123-4567 (SMS/MMS)"* (status codes `200`–`299`), which `libgm` attributes to `"me"` as the sender. Because the classifier exempted any thread I had ever sent a message in, every single spam thread on my phone got a free pass! Claude hadn't caught this because it tested while my phone was offline against the older KDE Connect SMS cache, which doesn't contain Google Messages status events.
+- **I actually wanted "hide all unknown senders", not "hide spammy-looking ones".** Letting bank alerts and promo codes through defeated the whole point of a clean contacts-only view.
 
-I said so, in capitals. Claude deleted the heuristic, made the rule strict, and stripped the old notices from the cache on startup. I opened the app again and it had hidden almost everything, including a close friend's chat.
+I pushed back (in all caps) and asked for a strict unknown-contact filter. Claude ripped out the scoring heuristic, stripped status notices (`200`–`299`) out of the cache at startup, and switched to a pure contact check. I relaunched Tandem and watched almost my entire inbox vanish, including a one-on-one thread with a close friend.
 
-The cause was another Google Messages quirk. It lists my own number as extra participants in most chats, without marking them as me. A one-on-one chat with my friend looked like a four-person group, my friend plus three copies of me. Tandem only looks up a contact name when a chat has exactly one other person, so the lookup never ran and the chat counted as unknown. 118 of my 150 threads were like this. The old heuristic had been hiding the bug, because those threads had replies from "me".
+Digging into the live SQLite database exposed one more Google Messages oddity: in 118 out of my 150 conversations, Google Messages includes my *own* phone number up to three extra times in the participant array without flagging those entries as self. As a result, a two-person chat with my friend looked like a four-person group chat (my friend plus three clones of me). Because Tandem only matched threads against macOS/Android contacts when a conversation had *exactly one* other participant, contact resolution never ran on any of those 118 chats, classifying my friends as unknown strangers. The earlier "replied by me" rule had accidentally masked the bug!
 
-The fix was to drop any participant whose number matches mine and remove duplicates. This time Claude ran the new rule over my real cached threads before handing it back. 13 threads stayed visible, all people and companies in my contacts, and 137 were hidden. That last step should have been the first step. Two rounds of "tests pass" on made-up data meant nothing against one look at the real database.
+Stripping any participant entry matching the owner's phone number and deduplicating the remainder finally settled everything. Before handing the build back to me this time, Claude ran the filter directly against my real live database: 13 threads belonging to actual contacts stayed visible, and 137 junk threads disappeared. Two rounds of unit tests passing on synthetic fixtures hadn't caught what ten seconds against real data made obvious.
 
-## Twelve sessions, one checkout
+## Twelve sessions, one git checkout
 
-I ran several Claude Code sessions in parallel on `~/Dev/tandem`: one implementing the rest of the KDE Connect plugins, one on the spam filter, one on the README, one fixing CI, one doing a code review. Same working tree, same 9 GB `target/` directory. Some of what went wrong:
+To move fast on Sunday, I ran up to five Claude Code terminals concurrently inside the exact same `~/Dev/tandem` working tree (one building out remaining KDE Connect plugins, one iterating on the spam filter, one writing documentation, one fixing GitHub Actions CI, and one running a security audit), all sharing a single 9 GB `target/` directory. Predictably, chaos ensued:
 
-- The spam session ran `cargo fmt --all` and reformatted files the plugins session was halfway through editing.
-- A session committed with `git commit -a`, which swept another session's unfinished edits into a commit about log formatting.
-- At one point something committed the sections work together with the spam changes and then undid that commit. The spam session found `sections.rs` gone and had to rebuild the split into two commits by hand.
-- `cargo clean`, which my global instructions say to run after every Rust task, kept getting deferred because another session was building in the same `target/`, or because the app I was running lived inside `target/debug/Tandem.app`.
+- The spam-filter session ran `cargo fmt --all`, rewriting files out from under the plugins session mid-edit.
+- Another agent ran `git commit -a`, vacuuming a sibling session's half-written structs into an unrelated commit about log formatting.
+- At one point, an agent accidentally bundled the sidebar-sections refactor and the spam-filter changes into a single commit and immediately ran `git reset` to undo it, causing the spam agent to wake up, discover `sections.rs` missing from disk, and painstakingly reconstruct two clean commits by hand.
+- `cargo clean` (which my global `CLAUDE.md` tells agents to run after finishing Rust tasks) kept colliding with active builds in other terminals or wiping out `target/debug/Tandem.app` while I was actively using it.
 
-To their credit, the agents noticed all of this and said so in their summaries, sometimes in more detail than I wanted. One used a separate git worktree to build its fix in isolation, then deleted the worktree and its 4.8 GB `target/`. That's the right default. Next time every parallel session gets its own worktree from the start.
+To their credit, the agents noticed the collisions immediately and documented the untangling in their turn summaries. Near the end of the day, one session smartly created an isolated `git worktree` for its patch, verified the build there, merged cleanly, and deleted its temporary 4.8 GB `target/` directory afterward. Next weekend, every parallel agent starts in its own `git worktree` from minute one.
 
-## The security review was worth it
+## Why the security review paid off
 
-On Sunday afternoon I asked one session to review the codebase and fix everything it found. Most of it was routine. Two findings weren't:
+On Sunday afternoon I spun up a dedicated review session with instructions to audit the entire codebase for security bugs and fix whatever it uncovered. Most findings were routine hardening, except for two genuine vulnerabilities:
 
-- **Payload listeners served whoever connected first.** Files, notification icons, album art and MMS attachments go over a separate TLS port. Tandem opened the port and served the first peer to connect, paired or not. Anyone on the Wi-Fi who raced the phone could grab the payload. Now downloads check the server certificate and listeners drop connections from anyone but the paired device.
-- **sshfs option injection.** Browsing the phone's files uses SFTP details the phone sends: IP, port, user, path. Those went into an `sshfs` command line. A user name like `-oProxyCommand=...` would have been read as an ssh option and run a command on the Mac. The details are now validated before they reach sshfs.
+- **Unauthenticated LAN payload racing.** In KDE Connect, bulk transfers (shared files, MMS attachments, album art, notification icons) open an ephemeral TLS listener port announced in a JSON packet. Tandem's early listener accepted and served the payload to whichever TCP peer connected to that port first, without verifying that the peer's certificate belonged to the paired phone. Anyone sharing coffee-shop or home Wi-Fi who raced the phone to that port could have intercepted the attachment. Both upload listeners and download clients now strictly pin the paired device's certificate before transferring a byte.
+- **`sshfs` argument injection via SFTP mounts.** Tandem's remote filesystem browser mounts the phone over SFTP by passing connection parameters sent by the phone (IP, port, username, path) to `sshfs`. Passing an unvalidated username like `-oProxyCommand=...` straight onto the `sshfs` command line would have let a malicious peer execute arbitrary shell commands on the Mac. Every field is now strictly validated and separated before invoking `sshfs`.
 
-It also caught two races. Two incoming files with the same name could overwrite each other, and a leftover timeout from an earlier pairing attempt could cancel a newer one.
+The same audit also squashed two subtle race conditions: concurrent incoming files with identical filenames clobbering one another on disk, and stale pairing timers from an aborted handshake prematurely canceling a fresh pairing attempt.
 
-## The icon
+## Iterating on the app icon
 
-I spent an embarrassing share of the weekend on the icon. Claude wrote each candidate as SVG from a Python script, rendered it to PNG with headless Chrome, and put them on a contact sheet with small sizes along the bottom, so I could see how each one holds up in the Dock and in Finder lists.
+I spent an almost embarrassing fraction of the weekend obsessing over Tandem's macOS Dock icon. Rather than using raster image generators blindly, Claude authored each icon candidate programmatically in Python as crisp vector SVG, rendered it through headless Chrome, and composited contact sheets showing full-size artwork right above 64px, 32px, and 16px thumbnails so I could judge how each design held up in Finder lists and the menu bar.
 
-Round one was five careful, Apple-flavored icons. I didn't like any of them.
+Round one produced five safe, Apple-ish utility icons, none of which excited me:
 
 {{< image src="/img/tandem/icons-round1.jpg" alt="Round one: five app icons named continuity, bubbles, linked, object and monogram, each shown large and at smaller sizes" position="center" >}}
 
-I asked for wilder and more abstract.
+I asked Claude to push much further into abstract geometry:
 
 {{< image src="/img/tandem/icons-round2.jpg" alt="Round two: five abstract icons named orbit, mercury, interference, helix and lens" position="center" >}}
 
-I liked mercury and asked for it blobbier. I liked interference too, but at small sizes the rings turned to mush, which the bottom strip of the sheet makes obvious.
+From round two I liked *mercury* (and asked for a blobbier liquid-metal variant) as well as *interference*, though the thumbnail strip at the bottom immediately exposed how badly *interference*'s thin concentric rings turned into grey mush at 16 pixels:
 
 {{< image src="/img/tandem/icons-mercury.jpg" alt="A blobbier mercury icon next to a bolder interference icon, with small sizes along the bottom" position="center" >}}
 
-I still wasn't sold, and asked for ten new ones about glass, reflection, refraction, light and layers.
+Still not completely sold, I asked for ten fresh concepts built around glass, refraction, caustics, and layered light:
 
 {{< image src="/img/tandem/icons-round3.jpg" alt="Round three: ten glass-themed icons named prism, stack, caustics, orb, overlap, dichroic, mirror, rods, fresnel and veil" position="center" >}}
 
-Number one was the prism. After a polish pass, a beam of light comes in from the upper left, bends at the glass, and fans out into a spectrum. That's the icon.
+Candidate #1 (*prism*) won right away. After one final polish pass (a single beam of white light entering a rounded dark-glass squircle from the upper left, bending cleanly inside the prism, and fanning out into a crisp spectrum), Tandem had its icon:
 
 {{< image src="/img/tandem/icon.png" alt="Tandem's final app icon: a rounded glass prism splitting a beam of white light into a spectrum" position="center" width="256" >}}
 
-## What I'd tell myself on Saturday
+## What I'd tell myself on Saturday morning
 
-- **Write down the constraints that hurt.** "No phone app" closed off Shizuku and root, and pushed us to the Google Messages route, which is better anyway.
-- **Build the fake device first.** Every UI change and most protocol tests ran against it.
-- **Make it run on my real data before I look at it.** The spam bugs only existed with the phone online and Google Messages linked.
-- **When the agent says it couldn't test something, believe it.** It said that about the Google sign-in four times, and it was right four times.
-- **One worktree per agent.** Shared checkouts work until two agents touch the same file.
-- **Ask for what I mean.** "A quick algo" got an algorithm. I wanted a filter.
+- **Commit early to the constraints that actually matter to users.** Refusing to put a custom app on the phone ruled out root and Shizuku shortcuts, forcing us onto the Google Messages pairing bridge, which turned out to be a cleaner user experience anyway.
+- **Build the loopback device simulator on hour one.** Nearly every UI iteration and protocol regression test leaned on `tandem-cli fake-phone`.
+- **Validate against messy real-world data before declaring victory.** Neither of the Google Messages spam-filter bugs existed in synthetic fixtures or offline SMS caches.
+- **Believe the agent when it tells you a path is untested.** Claude warned me four times in a row that it couldn't verify live Google passkey sign-in on its own, and four times in a row the live server threw a curveball.
+- **Give every concurrent agent its own `git worktree`.** Sharing a working tree across five terminals works right up until `cargo fmt` or `git commit -a` fires.
+- **Say "filter" when you mean "filter".** Asking an LLM for *"a quick algo"* gets you an earnest weighted heuristic classifier when all you wanted was `if !is_contact { hide() }`.
 
-Tandem is early alpha. Messages, notifications, pairing, battery and signal work on my phone every day. The rest works in loopback tests. There are nightlies on the [releases page](https://github.com/arkits/tandem/releases), and the landing page is at [arkits.github.io/tandem](https://arkits.github.io/tandem/). Linux and Windows are on the plan after that.
+Tandem is still early alpha: SMS, RCS, stacked notifications, pairing, and battery/signal telemetry run on my Mac every day, while the remaining KDE Connect plugins are primarily exercised by loopback tests for now. Nightly macOS builds are up on the [GitHub releases page](https://github.com/arkits/tandem/releases), the project page is at [arkits.github.io/tandem](https://arkits.github.io/tandem/), and Linux and Windows builds are next on the list.

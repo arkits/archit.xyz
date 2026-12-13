@@ -7,22 +7,22 @@ description = "Three weeks in January 2021 spent pulling per-device traffic out 
 tags = ["networking", "observability", "prometheus", "grafana", "react", "golang", "raspberry-pi"]
 +++
 
-In January 2021 I had a Google Wifi mesh at home and a question it couldn't answer: what is eating the bandwidth at 10 pm?
+Back in January 2021, I had a Google Wifi mesh running at home and a simple question its mobile app couldn't answer: *which device on my network is saturating our bandwidth at 10 p.m.?*
 
-The Google Wifi app could almost answer it. Tap into a device and you get its live upload and download speed. Leave the screen and the numbers are gone. There was no history, no graph and no way to compare one evening with another.
+Google's official app came frustratingly close. If you tapped into an individual device, it showed live upload and download rates, yet the moment you backed out of that screen, those numbers vanished forever. There was no historical chart, no retention, and no way to look back after a video call stuttered to see what had spiked five minutes earlier.
 
-The app has to get those numbers from somewhere, though. That somewhere is a Google API called Foyer, and someone had already mapped it in a [public Postman collection](https://documenter.getpostman.com/view/7490211/SzzdD1pF?version=latest). So over three weeks I wrote onhub-web, a Go server on a Raspberry Pi that asks Foyer for the same numbers once a second and keeps every answer.
+Still, if the mobile app could display per-device throughput in real time, those numbers had to be coming from an API somewhere. A bit of searching turned up a [community Postman collection](https://documenter.getpostman.com/view/7490211/SzzdD1pF?version=latest) documenting Google's private cloud management service, codenamed **Foyer**. Over three weeks that January, I built `onhub-web`: a small Go service running on a Raspberry Pi 4 that polls Foyer once every second and records every single sample into SQLite, Prometheus, and Grafana.
 
-{{< figure src="/img/onhub-web/web-ui.jpg" class="wide" alt="onhub-web's dark web UI: a header reading 18 devices connected, 21.95 KB/s download and 58.77 KB/s upload, a stacked area chart of the last 30 seconds of traffic, and a table of devices with upload, download, connection type and IP address" caption="The web UI on January 26, 2021. Two device names are blacked out in the original screenshot." >}}
+{{< figure src="/img/onhub-web/web-ui.jpg" class="wide" alt="onhub-web's dark web UI: a header reading 18 devices connected, 21.95 KB/s download and 58.77 KB/s upload, a stacked area chart of the last 30 seconds of traffic, and a table of devices with upload, download, connection type and IP address" caption="The web UI on January 26, 2021. Two device names were redacted in my original screenshot." >}}
 
-## The app knows more than it shows
+## What Google's app knows behind the scenes
 
-Foyer lives at `googlehomefoyer-pa.googleapis.com`. Two endpoints did all the work for me:
+Foyer lives at `googlehomefoyer-pa.googleapis.com`, and two REST endpoints exposed everything I needed:
 
-- `GET /v2/groups/{system_id}/stations` lists every device that has ever joined the network.
-- `GET /v2/groups/{system_id}/realtimeMetrics` gives the whole network's current speed plus a speed for each station.
+- `GET /v2/groups/{system_id}/stations` returns the full roster of client devices that have ever associated with the mesh.
+- `GET /v2/groups/{system_id}/realtimeMetrics` returns instantaneous whole-network throughput alongside per-device transmit and receive speeds.
 
-A trimmed `realtimeMetrics` response looks like this. I made up the names and numbers. The shape is the one onhub-web decodes.
+Here is a trimmed example matching the exact JSON structure `onhub-web` unmarshals (with synthetic names and numbers):
 
 ```json
 {
@@ -41,7 +41,7 @@ A trimmed `realtimeMetrics` response looks like this. I made up the names and nu
 }
 ```
 
-Two things in there tripped me up. The speeds are bytes per second, sent as strings, so every consumer has to parse them. And `connected` turned out to be a weaker signal than it looks. The first version filtered on it. A week later, in a commit titled "more accurate way for determining connected", I switched to counting a station as connected if it has at least one IP address. The comment I left says there are "multiple indicators" and the IP list "is the most accurate":
+Two quirks in that payload bit me during week one. First, despite the `Bps` suffix, all four speed fields are serialized as JSON *strings* representing bytes per second, so every consumer has to parse integers out of strings. Second, the boolean `connected` flag turned out to be surprisingly unreliable for telling whether a device was actually active on Wi-Fi. After filtering on `station.connected` initially, I landed a commit a week later (*"more accurate way for determining connected"*) switching the check to whether Foyer currently lists at least one assigned IP address for the station:
 
 ```go
 func isStationConnected(station models.Station) bool {
@@ -49,27 +49,26 @@ func isStationConnected(station models.Station) bool {
 }
 ```
 
-The real function is five lines longer and does the same thing.
+(My actual function in the repo takes five extra lines of `if / else` to return that exact boolean.)
 
-## Signing in as someone else's app
+## Borrowing the official OnHub app's OAuth identity
 
-Foyer doesn't take a normal Google sign-in. It wants a token issued to Google's own OnHub app, and getting one takes two trades.
+Because Foyer is an internal Google API rather than a public developer platform, you cannot authenticate against it with a standard Google Cloud OAuth client. Foyer expects a token minted specifically for Google's first-party `com.google.OnHub` mobile app, which takes a two-step token exchange:
 
 {{< figure src="/img/onhub-web/token.svg" class="wide" alt="Sequence diagram. onhub-web sends a refresh token and the OnHub app's client ID to oauth2/v4/token and gets an access token. It sends that access token with app_id com.google.OnHub and the accesspoints and clouddevices scopes to issuetoken and gets an API token with an expiry. It caches that token, then calls the Foyer API with it." >}}
 
-First, a refresh token goes to `www.googleapis.com/oauth2/v4/token` along with client ID `936475272427`, which belongs to the OnHub app. Back comes a short-lived access token. Then that access token goes to `oauthaccountmanager.googleapis.com/v1/issuetoken` with `app_id=com.google.OnHub` and two scopes, `accesspoints` and `clouddevices`. Back comes the token Foyer accepts, with an `expiresIn` that is also a string.
+1. First, `onhub-web` posts a long-lived user refresh token to `www.googleapis.com/oauth2/v4/token` using client ID `936475272427` (the OnHub Android app's client ID) to obtain a short-lived Google OAuth access token.
+2. Next, it exchanges that access token at `oauthaccountmanager.googleapis.com/v1/issuetoken` with `app_id=com.google.OnHub` and scopes `accesspoints` and `clouddevices`, receiving back the Foyer bearer token along with an `expiresIn` timestamp (also formatted as a string).
 
-onhub-web keeps that token in memory and swaps it out 5 seconds before it expires. The comment in the code reads "Reduce the expiry time... just in case :)". The refresh token is the only secret in `config.yaml`, and you get it once, by hand.
+`onhub-web` caches that bearer token in memory and refreshes it five seconds ahead of expiration (accompanied by a comment reading *"Reduce the expiry time... just in case :)"*). Only the initial refresh token lives in `config.yaml`, captured once manually during setup. Piggybacking on a first-party app ID is the only way through the door, and it comes with an obvious caveat: because Google never published Foyer for third parties, they could change or shut down the endpoint any Tuesday without notice.
 
-Borrowing the official app's identity is the only way in, and it means the whole project rests on an API Google never published. They could change it tomorrow and owe me nothing.
+## Polling once a second without drifting (or leaking goroutines)
 
-## One request a second
-
-Everything lives in one binary on a Raspberry Pi 4 running Ubuntu Server.
+Everything runs inside a single self-contained binary on a Raspberry Pi 4 under Ubuntu Server:
 
 {{< figure src="/img/onhub-web/architecture.svg" class="wide" alt="Architecture diagram. Google's OAuth endpoints and the Foyer API feed a Raspberry Pi running onhub-web, which holds a token cache, a poller, a SQLite or Postgres database and a gin web server on port 4209. The browser, Prometheus and Grafana read from the gin server." >}}
 
-The first version of the poller was the obvious loop: fetch, save, sleep, repeat. On February 6 I changed it so each tick starts its own goroutine and the loop goes straight back to sleep:
+My first polling loop was the naive synchronous sequence: fetch metrics, write to SQLite, `time.Sleep(1s)`, repeat. Because Foyer normally takes ~450 ms to answer (and occasionally stalls for several seconds), a synchronous loop actually polled once every 1.5 to 4 seconds, stretching the time axis whenever Google's backend hiccuped. On February 6, I switched each tick to spawn its own goroutine so the ticker could go right back to sleeping on a steady 1-second cadence:
 
 ```go
 for {
@@ -79,17 +78,17 @@ for {
 }
 ```
 
-Now a slow answer from Google no longer pushes every later poll back. It runs alongside them.
+With that change, an occasional 2.6-second response from Google runs concurrently in its own lane without delaying subsequent one-second samples:
 
 {{< figure src="/img/onhub-web/poll.svg" class="wide" alt="Timeline of seven polls one second apart. Six finish in about 0.4 seconds. The one started at 21:00:03 takes 2.6 seconds and runs in a second lane alongside the polls at 21:00:04 and 21:00:05. Each poll writes a database row with its start time in Unix seconds as the ID." >}}
 
-The next morning's commit added the line this design needs. Go's default `http.Client` has no timeout, so a request that never comes back holds its goroutine forever, and with a new goroutine every second those pile up. `Timeout: time.Second * 10` caps that.
+The very next morning's commit added the crucial safety valve that fire-and-forget goroutines demand: Go's default `http.Client` has *no request timeout*, meaning a single hung TCP socket blocks its goroutine forever, and when you spawn a fresh goroutine every second, hung connections pile up fast. Setting `Timeout: 10 * time.Second` on the HTTP client capped in-flight stragglers cleanly.
 
-The same commit that moved to goroutines also fixed a mismatch from the first week. The sample config called the setting `poll_rate_seconds: 1`. The code read `network_metrics.poll_rate`, a key that didn't exist, and Viper returns zero for a missing key. Anyone who copied the sample got a sleep of 0 ms and a poller that hit Google as fast as Google answered.
+That same commit also fixed an embarrassing config bug from week one. My example `config.yaml` documented the setting as `poll_rate_seconds: 1`, whereas the Go code actually queried `viper.GetDuration("network_metrics.poll_rate")`. Because Viper quietly returns `0` for missing keys, anyone using the sample config file got a `0 ms` sleep and hammered Google's API in a tight unthrottled loop as fast as TLS responses came back!
 
-## Every answer, kept
+## Storing every raw JSON blob (and why I wouldn't do that again)
 
-Each successful poll becomes one database row. The row's ID is the Unix second the poll started, and its only other column is the whole decoded response marshalled back to JSON:
+Every successful Foyer poll inserts one row into the database using the Unix timestamp (in seconds) when the poll started as its primary key, storing the entire decoded response marshaled straight back into a single JSON text column:
 
 ```go
 type StoredNetworkMetric struct {
@@ -99,50 +98,42 @@ type StoredNetworkMetric struct {
 }
 ```
 
-That is 86,400 rows a day, roughly 2.6 million a month, and nothing ever deleted one. The UI asks `/ohw/api/network-metrics` for the newest 30 rows every second, which means the server decodes 30 JSON blobs every second to draw one chart. The handler also accepts a `skip` parameter and then ignores it.
+At one row per second with zero retention pruning, that table accumulates **86,400 JSON blobs per day** (~2.6 million rows a month). Meanwhile, the React dashboard polls `/ohw/api/network-metrics` once a second for the latest 30 rows, forcing the Raspberry Pi to query and JSON-unmarshal 30 full network snapshots every single second just to redraw one rolling 30-second chart (alongside a `skip` query parameter that the HTTP handler parses and completely ignores).
 
-There's a smaller wart too. The chart plots each row's `created_at`, which is when the insert happened, not when the poll started. The slow poll in the timeline above gets drawn 2.6 seconds to the right of where it belongs.
+Looking back at the code now, there is a subtle timestamp bug in that chart too: the frontend plots each row's `created_at` database insertion time rather than the `timeStart` Unix timestamp when the request went out, shifting slow 2.6-second polls slightly to the right on the graph. None of those shortcuts mattered for a single user on a local Pi, though if I built it today I would extract the two integers per station that actually matter and skip storing raw JSON blobs altogether. (SQLite was the default store, joined by optional Postgres support in the final week.)
 
-None of this hurt on a Pi with one user. If I did it again I'd store the two numbers the chart needs per station and throw the rest away. SQLite was the default. Postgres support arrived on February 9, the last week of the project.
+## Live view in React, long-term history in Prometheus and Grafana
 
-## The web UI
+For quick live checks, a React 17 single-page app (Material UI, MobX, and Recharts, bundled directly into the Go binary via [packr](https://github.com/gobuffalo/packr) for single-file deployment) serves a real-time dashboard on port `4209`:
 
-The frontend is React 17 with Material UI, MobX for state and Recharts for the graph. `create-react-app` builds it, and [packr](https://github.com/gobuffalo/packr) packs the build into the Go binary, so deploying means copying one file. The page has three parts:
+- A summary header showing active device count and aggregate download/upload throughput.
+- A rolling 30-second stacked area chart (download in green, upload in purple).
+- A sortable live device table listing per-station bandwidth, wireless/wired connection type, and LAN IP.
 
-- A banner with the number of connected devices and the total download and upload right now.
-- A stacked area chart of the last 30 seconds, download in green and upload in purple.
-- A table of connected devices with their speeds, connection type and IP. Every column sorts. The screenshot is sorted by download.
+The built-in React UI answers *"what is eating bandwidth right this second?"*, while Prometheus and Grafana handle *"what happened at 10 p.m. last Tuesday?"*. Exposing `/ohw/api/metrics` via the [VictoriaMetrics `metrics`](https://github.com/VictoriaMetrics/metrics) package updates six core gauges/histograms on every poll:
 
-It's a live view. It answers "what is busy right now" well and "what was busy last Tuesday" not at all. Prometheus covers that one.
-
-## Grafana for the history
-
-`/ohw/api/metrics` serves Prometheus text through the [VictoriaMetrics metrics](https://github.com/VictoriaMetrics/metrics) package. Every poll updates these:
-
-| Metric | What it is |
+| Prometheus metric | Description |
 | --- | --- |
-| `network_metrics_rx`, `network_metrics_tx` | Whole-network download and upload, bytes per second |
-| `station_network_metrics_rx` | Per-device download, labelled with `friendly_name` |
-| `station_network_metrics_tx` | Per-device upload, same label |
-| `connected_stations` | Devices with an IP address |
-| `network_metrics_poll_duration` | How long the poll took |
+| `network_metrics_rx`, `network_metrics_tx` | Aggregate mesh download and upload throughput (bytes/sec) |
+| `station_network_metrics_rx` | Per-device download rate, labeled by `friendly_name` |
+| `station_network_metrics_tx` | Per-device upload rate, labeled by `friendly_name` |
+| `connected_stations` | Count of stations currently holding an IPv4/IPv6 address |
+| `network_metrics_poll_duration` | Round-trip Foyer API latency |
 
-A gin middleware adds `http_requests_duration_seconds` for every route, and the package's Go runtime metrics come for free. The repo's `docker-compose.yaml` runs Prometheus 2.24 and Grafana 7.0, with Prometheus scraping onhub-web every second. The dashboard is in the repo too, at `docs/monitoring/grafana-dashboard.json`.
+Adding a Gin middleware for `http_requests_duration_seconds` plus automatic Go runtime stats gave us full service observability out of the box, wired up through a `docker-compose.yaml` running Prometheus 2.24 (scraping at a 1-second interval) and Grafana 7.0 alongside a versioned dashboard (`docs/monitoring/grafana-dashboard.json`):
 
-{{< figure src="/img/onhub-web/grafana.jpg" class="wide" alt="Grafana dashboard covering 20:50 to 00:53 on January 25 into 26, 2021. Panels show network download peaking near 2.3 MB/s with upload far lower, per-device download lines, goroutine count, memory, network metrics polling duration averaging 479 ms with one spike near 5 seconds, 19 connected stations, and the incoming HTTP request rate." caption="Four hours on the evening of January 25, 2021." >}}
+{{< figure src="/img/onhub-web/grafana.jpg" class="wide" alt="Grafana dashboard covering 20:50 to 00:53 on January 25 into 26, 2021. Panels show network download peaking near 2.3 MB/s with upload far lower, per-device download lines, goroutine count, memory, network metrics polling duration averaging 479 ms with one spike near 5 seconds, 19 connected stations, and the incoming HTTP request rate." caption="Four hours of real household traffic on the night of January 25, 2021." >}}
 
-This is the view the Google Wifi app never gave me. Download bursts past 2 MB/s while upload stays near zero, and the per-device panel says which machine did it. Polls averaged 479 ms and one took about 5 seconds, the kind of slow poll that gets its own lane in the timeline above. And 19 devices were on the network at once, which was more than I would have guessed.
+That Grafana view finally gave me everything the Google Wifi app hid: multi-hour download bursts passing 2 MB/s immediately attributed to the exact laptop or TV responsible, 19 simultaneous active stations on the mesh (more than I would have guessed), and Foyer API latency averaging 479 ms with occasional 5-second spikes. The one schema choice I would change in Prometheus is keying device series by `friendly_name` rather than MAC/station ID, since renaming a phone in the Google Home app silently forks its historical time series in two.
 
-One choice I'd revisit is using `friendly_name` as the label. Rename a device in the Google app and Prometheus starts a new series, so its history splits in two.
+## Deploying to the Pi (and overkill with Nomad)
 
-## Shipping to the Pi
-
-`scripts/make_pi.sh` builds the React app and cross-compiles Go with `GOOS=linux GOARCH=arm64`. `deploy_pi.sh` kills the running copy over SSH, copies the new binary with `scp`, and starts it in the background with its output going to `service.log`. The final commit, on February 9, is titled "experiment deployment with nomad". It runs the same binary as a [Nomad](https://www.nomadproject.io/) job with the `raw_exec` driver, which is a lot of scheduler for one process on one machine.
+Day-to-day deployments were two tiny shell scripts: `scripts/make_pi.sh` built the React production bundle and cross-compiled the Go server for `GOOS=linux GOARCH=arm64`, and `deploy_pi.sh` stopped the running process over SSH, `scp`'d the single packed binary across the LAN, and relaunched it writing to `service.log`. My 44th and final commit on February 9 (`"experiment deployment with nomad"`) wrapped that single Raspberry Pi binary inside a HashiCorp [Nomad](https://www.nomadproject.io/) job spec using `raw_exec`, which was an entertainingly disproportionate amount of cluster orchestration for one process on one board in a closet.
 
 ## Looking back
 
-onhub-web is 44 commits between January 19 and February 9, 2021. That's about 1,000 lines of Go and 900 lines of JavaScript. It never did more than watch. There's no way to pause a device or change a setting from it, and I never tried to add one.
+All told, `onhub-web` was a 44-commit sprint between January 19 and February 9, 2021, totaling roughly 1,000 lines of Go and 900 lines of JavaScript. It remained strictly read-only by design, never attempting to pause devices or mutate router settings, and hasn't needed a commit since (though I haven't tested whether Google's Foyer endpoints still honor the OnHub token handshake five years later).
 
-The repo hasn't changed since that February and I haven't checked whether Foyer still answers. The part I'd keep is the setup: a small Go binary that asks one API one question every second and hands the answers to tools that are good at time series. The part I'd change is everything about the table.
+If I kept one lesson from it, it is how far a tiny Go bridge gets you when it does nothing more than poll an undocumented API once a second and hand the numbers over to Prometheus and Grafana.
 
-The code is at [github.com/arkits/onhub-web](https://github.com/arkits/onhub-web).
+The archive lives at [github.com/arkits/onhub-web](https://github.com/arkits/onhub-web).

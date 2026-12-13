@@ -39,7 +39,7 @@ The problem? Actuator is just an interface. You still need a good client to actu
 
 ## The Messy Reality
 
-At my previous job, I was supporting about 12 Spring applications across three teams. Dev, QA, and Prod environments. During incidents, just checking which services were healthy meant juggling URLs, auth headers, and curl commands.
+At my previous job, I was supporting about 12 Spring applications across three teams, each deployed across Dev, QA, and Prod environments. During incidents, just checking which services were healthy meant juggling URLs, auth headers, and `curl` commands.
 
 I watched coworkers wrestle with bash scripts and jq queries just to parse JSON responses. As we added more services, this approach fell apart.
 
@@ -129,7 +129,7 @@ The config file can live in git (even a private repo for sensitive URLs). When s
 
 ### HTTP Is Never Simple
 
-Corporate environments love making HTTP hard. Self-signed certs, proxy servers, weird auth headers. I wrapped all this in a `MakeHTTPCall` function that handles the complexity.
+Corporate environments love making HTTP complicated, between self-signed certificates, internal proxy servers, and custom auth headers. I wrapped all of that setup inside a single `MakeHTTPCall` helper so individual commands stay clean.
 
 The CLI mirrors curl flags where it makes sense:
 
@@ -172,7 +172,7 @@ All those `interface{}` casts make my eyes hurt. I keep meaning to refactor this
 
 Building CLI tools is weirdly satisfying and incredibly frustrating. You spend way too long on edge cases and output formatting.
 
-But watching teammates go from "ugh, I need to check the health of 5 services" to running one command? That's the good stuff. Less stress during incidents. Faster debugging. Actually useful tooling.
+Seeing teammates go from *"ugh, I need to check the health of five services"* to running a single command made the yak-shaving worthwhile: less stress during production incidents, faster triage, and tooling people actually reach for.
 
 If you're supporting Spring Boot services and tired of curl-jq pipelines, give it a try.
 
