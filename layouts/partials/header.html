@@ -1,10 +1,11 @@
+{{- $section := .Section -}}
 <header class="header">
-  <div class="ak__menu">
-    <a href="/">About</a>
-    <a href="/posts">Blog</a>
-    <a href="/projects">Projects</a>
-    <a target="_blank" href="https://github.com/arkits">GitHub</a>
-  </div>
+  <nav class="ak__menu" aria-label="Site">
+    <a href="/"{{ if .IsHome }} aria-current="page"{{ end }}>About</a>
+    <a href="/posts"{{ if eq $section "posts" }} aria-current="page"{{ end }}>Blog</a>
+    <a href="/projects"{{ if eq .RelPermalink "/projects/" }} aria-current="page"{{ end }}>Projects</a>
+    <a target="_blank" rel="noopener" href="https://github.com/arkits">GitHub</a>
+  </nav>
   <div class="header__inner">
     <div class="header__logo">{{ partial "logo.html" . }}</div>
   </div>

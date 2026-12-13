@@ -39,6 +39,64 @@ code {
   padding-bottom: 2rem;
 }
 
+/* Brackets instead of an underline: "[About]" on hover. They sit outside
+   the link's box so the words never shift. */
+.ak__menu a {
+  position: relative;
+  text-decoration: none;
+}
+
+.ak__menu a::before,
+.ak__menu a::after {
+  position: absolute;
+  top: 0;
+  opacity: 0;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.ak__menu a::before {
+  content: "[";
+  right: 100%;
+  margin-right: 0.15em;
+  transform: translateX(4px);
+}
+
+.ak__menu a::after {
+  content: "]";
+  left: 100%;
+  margin-left: 0.15em;
+  transform: translateX(-4px);
+}
+
+.ak__menu a:hover::before,
+.ak__menu a:hover::after,
+.ak__menu a:focus-visible::before,
+.ak__menu a:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+
+/* The current page reads as a filled tab, like the archit.xyz badge. */
+.ak__menu a[aria-current="page"] {
+  background: var(--accent);
+  color: var(--background, #202124);
+  padding: 0 0.35em;
+  margin: 0 -0.35em;
+}
+
+.ak__menu a[aria-current="page"]::before,
+.ak__menu a[aria-current="page"]::after {
+  color: var(--accent);
+}
+
+.ak__menu a[aria-current="page"]::before {
+  margin-right: 0.3em;
+}
+
+.ak__menu a[aria-current="page"]::after {
+  margin-left: 0.3em;
+}
+
 a:link {
   text-underline-offset: 4px;
 }
