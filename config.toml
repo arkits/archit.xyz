@@ -25,6 +25,16 @@ images = ["/img/og-default.png"]
 ReadMore = "Read more"
 readOtherPosts = "Read other posts"
 
+# Sentry browser loader (key is the public part of the DSN; safe to commit).
+[params.sentry]
+loaderKey = "ec9800b09296b5cce7ec3ac97fe869d1"
+tracesSampleRate = 0.2
+
+# Google Tag Manager container (GTM-XXXXXXX) or GA4 measurement ID (G-XXXXXXXXXX).
+# Leave empty to disable.
+[params.googleAnalytics]
+id = "G-T8MJRFXNRH"
+
 [languages.en]
 languageName = "English"
 title = "archit.xyz // Archit Khode"

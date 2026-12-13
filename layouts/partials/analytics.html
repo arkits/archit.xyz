@@ -1,0 +1,37 @@
+{{- /*
+  Sentry (errors + tracing via the CDN loader) and Google Analytics 4.
+  Both only load in production builds (`hugo`), not under `hugo server`.
+  IDs live in config.toml under [params.sentry] and [params.googleAnalytics].
+*/ -}}
+{{- if hugo.IsProduction -}}
+{{- with site.Params.sentry.loaderKey }}
+<script>
+  window.sentryOnLoad = function () {
+    Sentry.init({
+      environment: "production",
+      release: {{ now.UTC.Format "2006.01.02-1504" }},
+      tracesSampleRate: {{ site.Params.sentry.tracesSampleRate | default 0.2 }},
+    });
+  };
+</script>
+<script src="https://js.sentry-cdn.com/{{ . }}.min.js" crossorigin="anonymous" defer></script>
+{{- end }}
+{{- with site.Params.googleAnalytics.id }}
+{{- if hasPrefix . "GTM-" }}
+<script>
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+  var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+  j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer',{{ . }});
+</script>
+{{- else }}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', {{ . }});
+</script>
+{{- end }}
+{{- end }}
+{{- end -}}

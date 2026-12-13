@@ -150,4 +150,6 @@
 <script type="application/ld+json">{{ . | jsonify | safeJS }}</script>
 {{- end }}
 
+{{ partial "analytics.html" . }}
+
 {{ partial "view-transitions.html" . }}
