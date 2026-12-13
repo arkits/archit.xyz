@@ -77,10 +77,8 @@ a:hover {
 }
 
 img#logo-v {
-  border: none !important;
-  padding: 0 !important;
-  border-radius: 0 !important;
   box-shadow: none !important;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.28));
 }
 
 #archit-profile-img {

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="597" height="291" viewBox="0 0 597 291" fill="#fff">
+  <title>HRXT</title>
+  <path id="H" d="M16 12H82V60H16Z
+                  M16 68H64V108H90V12H138V206H90V156H64V206H16Z"/>
+  <path id="R" d="M152 12H232L285 96L263 131H213L284 200L263.62 231L200 169V206H152V68H200V96H235.71L213 60H152Z"/>
+  <!-- Both cuts are offset 8 units perpendicular to the continuous diagonal. -->
+  <path id="X" d="M249 12H307L476 269H418Z
+                  M418 12H476L396.287 133.22L367.287 89.119Z
+                  M249 269H307L357.713 191.881L328.713 147.78Z"/>
+  <path id="T" d="M493 12H585V60H461.436Z
+                  M498 68H546V206H498Z"/>
+</svg>
