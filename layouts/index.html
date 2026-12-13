@@ -5,12 +5,45 @@
 
     <br />
 
-    <div class="index-content framed">
+    <div class="index-content framed" id="greeting">
       <h1>Namaskar Mandali!</h1>
       <p>
         Hello, my name is Archit. Welcome to my corner of the internet. Feel free to click around :)
       </p>
     </div>
+    <script>
+      /* Stream the greeting in a few words at a time, the way a chat
+         reply arrives. Every word is in place from the start, just
+         invisible, so the box keeps its size and nothing below moves. */
+      (function () {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var heading = [], body = [];
+        document.querySelectorAll("#greeting h1, #greeting p").forEach(function (el) {
+          var list = el.tagName === "H1" ? heading : body;
+          var parts = el.textContent.trim().split(/(\s+)/);
+          el.textContent = "";
+          parts.forEach(function (part) {
+            if (/^\s+$/.test(part)) return el.append(part);
+            var w = document.createElement("span");
+            w.className = "sw-word";
+            w.textContent = part;
+            el.append(w);
+            list.push(w);
+          });
+        });
+        function show(w) { w.classList.add("is-in"); }
+        // The heading arrives one word at a time, slowly, after a beat.
+        heading.forEach(function (w, k) { setTimeout(show, 400 + k * 450, w); });
+        // Then the line below streams in a few words at a time.
+        var i = 0;
+        function tick() {
+          var n = 1 + Math.floor(Math.random() * 3);
+          for (; n > 0 && i < body.length; n--) show(body[i++]);
+          if (i < body.length) setTimeout(tick, 60 + Math.random() * 90);
+        }
+        setTimeout(tick, 400 + heading.length * 450 + 250);
+      })();
+    </script>
 
     <br />
 

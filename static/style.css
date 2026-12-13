@@ -930,3 +930,24 @@ img {
 .post-content picture {
   display: block;
 }
+
+/* Streaming-text reveal for the homepage greeting (layouts/index.html). */
+.sw-word {
+  opacity: 0;
+  filter: blur(4px);
+  transition: opacity 0.5s ease-out, filter 0.5s ease-out;
+}
+
+.sw-word.is-in {
+  opacity: 1;
+  filter: none;
+}
+
+#greeting h1 .sw-word {
+  filter: blur(6px);
+  transition-duration: 0.8s;
+}
+
+#greeting h1 .sw-word.is-in {
+  filter: none;
+}
