@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>The one chat message a Telegram game lives in, shown in three states. In the lobby it reads "Ludo, 3 of 4 players", lists Archit, Sam and a bot, and has Join, Leave, plus Bot, Start, Open board and Cancel buttons. Once the game starts the same message is edited to "Ludo, in play", shows each seat with how many tokens are home and an arrow at whoever's turn it is, and keeps only Open board and End game. When the game ends it is edited again to name the winner, with a New game button. Edits do not notify anyone, so the chat stays quiet; the only new message the bot sends is a ping after a player has sat on their turn for a minute.</title>
+  <rect width="960" height="500" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">The chat is the lobby, and one message is the scoreboard</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">Text and buttons exactly as convex/telegram/render.ts builds them. Each step is an edit, not a new message.</text>
+
+  <g font-size="12">
+    <!-- lobby -->
+    <rect x="30" y="96" width="280" height="330" rx="12" fill="#2a2b2f"/>
+    <text x="46" y="124" fill="#e6e6e6">🎲 Ludo — 3/4 players</text>
+    <circle cx="52" cy="156" r="6" fill="#e5534b"/><text x="66" y="160" fill="#e6e6e6">Archit</text>
+    <circle cx="52" cy="178" r="6" fill="#539bf5"/><text x="66" y="182" fill="#e6e6e6">Sam</text>
+    <circle cx="52" cy="200" r="6" fill="#57ab5a"/><text x="66" y="204" fill="#e6e6e6">Bot 3 🤖</text>
+    <text x="46" y="236" fill="#a0a4ab">Tap Join to take a seat,</text>
+    <text x="46" y="252" fill="#a0a4ab">or Start to begin.</text>
+    <g fill="#3a3b40"><rect x="40" y="276" width="126" height="34" rx="6"/><rect x="174" y="276" width="126" height="34" rx="6"/><rect x="40" y="316" width="126" height="34" rx="6"/><rect x="174" y="316" width="126" height="34" rx="6"/><rect x="40" y="356" width="126" height="34" rx="6"/><rect x="174" y="356" width="126" height="34" rx="6"/></g>
+    <g fill="#e6e6e6" text-anchor="middle"><text x="103" y="297">Join</text><text x="237" y="297">Leave</text><text x="103" y="337">+ Bot</text><text x="237" y="337">▶ Start</text><text x="103" y="377" fill="#e0803f">Open board</text><text x="237" y="377">✕ Cancel</text></g>
+    <text x="170" y="452" fill="#a0a4ab" text-anchor="middle">waiting</text>
+
+    <path d="M318 260 H344" stroke="#6c717b" stroke-width="1.5"/><text x="331" y="250" fill="#6c717b" text-anchor="middle" font-size="11">edit</text>
+
+    <!-- playing -->
+    <rect x="352" y="96" width="280" height="330" rx="12" fill="#2a2b2f"/>
+    <text x="368" y="124" fill="#e6e6e6">🎲 Ludo — in play</text>
+    <circle cx="374" cy="156" r="6" fill="#e5534b"/><text x="388" y="160" fill="#e6e6e6">Archit — 1/4 home</text>
+    <text x="388" y="176" fill="#e0803f">  ← turn</text>
+    <circle cx="374" cy="198" r="6" fill="#539bf5"/><text x="388" y="202" fill="#e6e6e6">Sam — 0/4 home</text>
+    <circle cx="374" cy="220" r="6" fill="#57ab5a"/><text x="388" y="224" fill="#e6e6e6">Bot 3 🤖 — 2/4 home</text>
+    <g fill="#3a3b40"><rect x="362" y="356" width="126" height="34" rx="6"/><rect x="496" y="356" width="126" height="34" rx="6"/></g>
+    <g fill="#e6e6e6" text-anchor="middle"><text x="425" y="377" fill="#e0803f">Open board</text><text x="559" y="377">End game</text></g>
+    <text x="492" y="452" fill="#a0a4ab" text-anchor="middle">playing · edits throttled to one per 3 s</text>
+
+    <path d="M640 260 H666" stroke="#6c717b" stroke-width="1.5"/><text x="653" y="250" fill="#6c717b" text-anchor="middle" font-size="11">edit</text>
+
+    <!-- finished -->
+    <rect x="674" y="96" width="256" height="330" rx="12" fill="#2a2b2f"/>
+    <text x="690" y="124" fill="#e6e6e6">🏆 Bot 3 wins!</text>
+    <circle cx="696" cy="156" r="6" fill="#e5534b"/><text x="710" y="160" fill="#e6e6e6">Archit — 3/4 home</text>
+    <circle cx="696" cy="178" r="6" fill="#539bf5"/><text x="710" y="182" fill="#e6e6e6">Sam — 1/4 home</text>
+    <circle cx="696" cy="200" r="6" fill="#57ab5a"/><text x="710" y="204" fill="#e6e6e6">Bot 3 🤖 — 4/4 home</text>
+    <rect x="684" y="356" width="236" height="34" rx="6" fill="#3a3b40"/>
+    <text x="802" y="377" fill="#e6e6e6" text-anchor="middle">🎲 New game</text>
+    <text x="802" y="452" fill="#a0a4ab" text-anchor="middle">finished</text>
+  </g>
+  <text x="30" y="484" fill="#a0a4ab" font-size="11">"Open board" is a t.me link with ?startapp=&lt;roomId&gt;. It opens the Mini App, which shows the same 3D board as the website.</text>
+</svg>

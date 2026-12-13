@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>How a stalled turn is handled without cancelling timers. Every turn change stamps turnStartedAt with a new value, say T, and schedules a check for 60 seconds later that carries T with it. Top lane: the player moves at 40 seconds, so the stamp becomes T2; when the check fires at 60 seconds it sees T2, not T, and does nothing. Bottom lane: the player does nothing. At 60 seconds the stamp is still T, so the bot pings the player in the chat and schedules a second check. At 120 seconds the stamp is still T, so the seat is handed to the bot AI and its auth token cleared. Reopening the board later runs claimSeat, which takes the seat back.</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6c717b"/></marker>
+  </defs>
+  <rect width="960" height="400" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">Stale timers cancel themselves</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">Each scheduled check carries the turnStartedAt it was armed with. If the room's stamp moved, the check is a no-op.</text>
+
+  <g font-size="11" fill="#a0a4ab" text-anchor="middle">
+    <text x="120" y="100">0 s</text><text x="360" y="100">40 s</text><text x="480" y="100">60 s</text><text x="840" y="100">120 s</text>
+  </g>
+  <g stroke="#3a3b40" stroke-dasharray="3 4"><path d="M120 108 V360"/><path d="M480 108 V360"/><path d="M840 108 V360"/></g>
+
+  <!-- lane 1 -->
+  <text x="30" y="150" fill="#e6e6e6" font-size="12" font-weight="700">plays</text>
+  <path d="M120 146 H920" stroke="#6c717b" stroke-width="1.2"/>
+  <g font-size="12">
+    <circle cx="120" cy="146" r="6" fill="#e0803f"/><text x="130" y="134" fill="#e0803f">stamp = T</text>
+    <circle cx="360" cy="146" r="6" fill="#57ab5a"/><text x="200" y="172" fill="#57ab5a">moves · stamp = T2</text>
+    <rect x="430" y="126" width="100" height="40" rx="6" fill="#2a2b2f" stroke="#6c717b"/>
+    <text x="480" y="143" fill="#e6e6e6" text-anchor="middle">check(T)</text>
+    <text x="480" y="158" fill="#a0a4ab" text-anchor="middle" font-size="11">T2 ≠ T → skip</text>
+  </g>
+
+  <!-- lane 2 -->
+  <text x="30" y="270" fill="#e6e6e6" font-size="12" font-weight="700">walks</text>
+  <text x="30" y="286" fill="#e6e6e6" font-size="12" font-weight="700">away</text>
+  <path d="M120 266 H920" stroke="#6c717b" stroke-width="1.2"/>
+  <g font-size="12">
+    <circle cx="120" cy="266" r="6" fill="#e0803f"/><text x="130" y="254" fill="#e0803f">stamp = T</text>
+    <rect x="370" y="232" width="220" height="68" rx="6" fill="#2a2b2f" stroke="#e0803f" stroke-opacity=".7"/>
+    <text x="480" y="252" fill="#e6e6e6" text-anchor="middle">check(T): ping</text>
+    <text x="480" y="270" fill="#a0a4ab" text-anchor="middle" font-size="11">"Sam, it's your turn 🎲"</text>
+    <text x="480" y="288" fill="#a0a4ab" text-anchor="middle" font-size="11">arm check(T) +60 s</text>
+    <rect x="740" y="232" width="190" height="68" rx="6" fill="#2a2b2f" stroke="#e5534b" stroke-opacity=".7"/>
+    <text x="835" y="252" fill="#e6e6e6" text-anchor="middle">check(T): handoff</text>
+    <text x="835" y="270" fill="#a0a4ab" text-anchor="middle" font-size="11">isBot = true, token cleared</text>
+    <text x="835" y="288" fill="#a0a4ab" text-anchor="middle" font-size="11">botPlay takes the turn</text>
+  </g>
+  <text x="120" y="340" fill="#a0a4ab" font-size="12">Reopening the board calls claimSeat, which flips isBot back and issues a fresh token.</text>
+  <text x="120" y="360" fill="#a0a4ab" font-size="12">A pending botPlay then finds a human seat and returns. Nothing had to be cancelled.</text>
+</svg>

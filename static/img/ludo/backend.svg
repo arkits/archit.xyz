@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>Two architectures. December 6: each browser holds a Socket.io connection to an Express server that keeps every room in a Map in memory, keyed by socket id, and sends a game-state event to the room after each action. A restart loses every game, and a dropped socket is a different player. December 9: each browser subscribes to a getRoom query and calls mutations such as rollDice and moveToken on Convex. The mutations validate with the same rules engine and write the rooms and players tables in a transaction, Convex re-runs the query and pushes the new room to every subscriber, and the scheduler runs botPlay after a delay to play bot turns.</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6c717b"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0803f"/></marker>
+  </defs>
+  <rect width="960" height="470" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">Three days in, the server went away</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">The rules came along. What changed is who holds the state.</text>
+
+  <!-- left: socket.io -->
+  <text x="30" y="104" fill="#57ab5a" font-size="14" font-weight="700">Dec 6 · Express + Socket.io</text>
+  <g font-size="12">
+    <rect x="30" y="124" width="120" height="40" rx="6" fill="#2a2b2f" stroke="#6c717b"/><text x="90" y="149" fill="#e6e6e6" text-anchor="middle">browser</text>
+    <rect x="30" y="176" width="120" height="40" rx="6" fill="#2a2b2f" stroke="#6c717b"/><text x="90" y="201" fill="#e6e6e6" text-anchor="middle">browser</text>
+    <rect x="30" y="228" width="120" height="40" rx="6" fill="#2a2b2f" stroke="#6c717b"/><text x="90" y="253" fill="#e6e6e6" text-anchor="middle">browser</text>
+    <path d="M152 144 C200 144 200 190 238 194" fill="none" stroke="#6c717b" stroke-width="1.5" marker-end="url(#a)"/>
+    <path d="M152 196 H238" stroke="#6c717b" stroke-width="1.5" marker-end="url(#a)"/>
+    <path d="M152 248 C200 248 200 204 238 200" fill="none" stroke="#6c717b" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="30" y="292" fill="#a0a4ab">roll-dice, move-token,</text>
+    <text x="30" y="308" fill="#a0a4ab">end-turn events</text>
+
+    <rect x="244" y="124" width="200" height="190" rx="8" fill="#2a2b2f" stroke="#57ab5a" stroke-opacity=".6"/>
+    <text x="260" y="150" fill="#e6e6e6" font-size="13" font-weight="700">Node process</text>
+    <text x="260" y="176" fill="#a0a4ab">GameRoomManager</text>
+    <rect x="260" y="188" width="168" height="54" rx="4" fill="#202124"/>
+    <text x="272" y="208" fill="#e0803f">Map&lt;roomId, room&gt;</text>
+    <text x="272" y="228" fill="#a0a4ab">player.id = socket.id</text>
+    <text x="260" y="266" fill="#a0a4ab">ludoEngine.ts</text>
+    <text x="260" y="286" fill="#a0a4ab">io.to(room).emit(state)</text>
+  </g>
+  <g font-size="12" fill="#a0a4ab">
+    <text x="30" y="350">✗ restart the server, lose every game</text>
+    <text x="30" y="372">✗ reconnect, become a new player</text>
+    <text x="30" y="394">✗ bots would need their own timers</text>
+    <text x="30" y="416">✗ a second process to deploy</text>
+  </g>
+
+  <path d="M470 90 V440" stroke="#3a3b40" stroke-width="1.5"/>
+
+  <!-- right: convex -->
+  <text x="500" y="104" fill="#539bf5" font-size="14" font-weight="700">Dec 9 · Convex</text>
+  <g font-size="12">
+    <rect x="500" y="124" width="120" height="40" rx="6" fill="#2a2b2f" stroke="#6c717b"/><text x="560" y="149" fill="#e6e6e6" text-anchor="middle">browser</text>
+    <rect x="500" y="228" width="120" height="40" rx="6" fill="#2a2b2f" stroke="#6c717b"/><text x="560" y="253" fill="#e6e6e6" text-anchor="middle">browser</text>
+
+    <rect x="690" y="116" width="244" height="210" rx="8" fill="#2a2b2f" stroke="#539bf5" stroke-opacity=".6"/>
+    <rect x="706" y="130" width="212" height="40" rx="4" fill="#202124"/>
+    <text x="718" y="148" fill="#e6e6e6">mutation</text><text x="718" y="163" fill="#a0a4ab" font-size="11">rollDice · moveToken · endTurn</text>
+    <rect x="706" y="180" width="212" height="40" rx="4" fill="#202124"/>
+    <text x="718" y="198" fill="#e6e6e6">tables</text><text x="718" y="213" fill="#a0a4ab" font-size="11">rooms · players</text>
+    <rect x="706" y="230" width="212" height="40" rx="4" fill="#202124"/>
+    <text x="718" y="248" fill="#e6e6e6">query</text><text x="718" y="263" fill="#a0a4ab" font-size="11">getRoom, re-run on every write</text>
+    <rect x="706" y="280" width="212" height="36" rx="4" fill="#202124" stroke="#e0803f" stroke-opacity=".6"/>
+    <text x="718" y="303" fill="#e0803f">scheduler → botPlay</text>
+
+    <path d="M622 140 H700" stroke="#6c717b" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="630" y="132" fill="#a0a4ab" font-size="11">call</text>
+    <path d="M704 250 H626" stroke="#539bf5" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="630" y="242" fill="#a0a4ab" font-size="11">push</text>
+    <text x="500" y="196" fill="#a0a4ab" font-size="11">every browser does both:</text>
+    <text x="500" y="212" fill="#a0a4ab" font-size="11">calls, and is pushed to</text>
+    <path d="M812 170 V178" stroke="#6c717b" stroke-width="1.5" marker-end="url(#a)"/>
+    <path d="M812 220 V228" stroke="#6c717b" stroke-width="1.5" marker-end="url(#a)"/>
+    <path d="M930 300 C960 300 960 150 922 150" fill="none" stroke="#e0803f" stroke-width="1.5" marker-end="url(#o)"/>
+  </g>
+  <g font-size="12" fill="#a0a4ab">
+    <text x="500" y="350">✓ the room lives in a database</text>
+    <text x="500" y="372">✓ each mutation is a transaction</text>
+    <text x="500" y="394">✓ clients never broadcast anything</text>
+    <text x="500" y="416">✓ bots are just a delayed mutation</text>
+  </g>
+</svg>

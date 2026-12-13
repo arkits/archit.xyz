@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>How the Mini App proves who the player is, and the bug that broke it. Telegram hands the page a query string of fields: auth_date, chat_instance, chat_type, hash, signature, start_param and user. The server sorts the fields, drops hash, joins the rest as key=value lines, and computes HMAC-SHA256 of that string with a key derived from the bot token. If it matches hash, claimSeat returns the seat's auth token. The first version also dropped signature, a field newer clients send for a different, third-party check. The tests passed because their fixtures had no signature field and their helper signed with the same buggy function, but every real launch failed.</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6c717b"/></marker>
+  </defs>
+  <rect width="960" height="440" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">One field too many left out</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">convex/telegram/verify.ts, before and after a8da2c0.</text>
+
+  <g font-size="12">
+    <rect x="30" y="92" width="250" height="196" rx="8" fill="#2a2b2f" stroke="#6c717b"/>
+    <text x="46" y="116" fill="#e6e6e6" font-weight="700">initData from Telegram</text>
+    <text x="46" y="142" fill="#a0a4ab">auth_date=1785…</text>
+    <text x="46" y="160" fill="#a0a4ab">chat_instance=…</text>
+    <text x="46" y="178" fill="#a0a4ab">chat_type=sender</text>
+    <text x="46" y="196" fill="#e0803f">hash=9f2c…</text>
+    <text x="46" y="214" fill="#539bf5">signature=Kx7…</text>
+    <text x="46" y="232" fill="#a0a4ab">start_param=K7QX2M</text>
+    <text x="46" y="250" fill="#a0a4ab">user={"id":…}</text>
+    <text x="46" y="274" fill="#6c717b" font-size="11">Bot API 8.0+ adds signature</text>
+
+    <path d="M284 150 H322" stroke="#6c717b" stroke-width="1.5" marker-end="url(#a)"/>
+    <path d="M284 240 H322" stroke="#6c717b" stroke-width="1.5" marker-end="url(#a)"/>
+
+    <!-- buggy -->
+    <rect x="330" y="92" width="290" height="112" rx="8" fill="#2d2520" stroke="#e5534b" stroke-opacity=".8"/>
+    <text x="346" y="116" fill="#e5534b" font-weight="700">first version</text>
+    <text x="346" y="138" fill="#a0a4ab">drop hash and signature</text>
+    <text x="346" y="160" fill="#a0a4ab">sort, join with \n</text>
+    <text x="346" y="182" fill="#a0a4ab">HMAC → never matches hash</text>
+
+    <!-- fixed -->
+    <rect x="330" y="214" width="290" height="112" rx="8" fill="#22291f" stroke="#57ab5a" stroke-opacity=".8"/>
+    <text x="346" y="238" fill="#57ab5a" font-weight="700">fixed</text>
+    <text x="346" y="260" fill="#a0a4ab">drop only hash</text>
+    <text x="346" y="282" fill="#a0a4ab">sort, join with \n</text>
+    <text x="346" y="304" fill="#a0a4ab">HMAC == hash ✓</text>
+
+    <path d="M624 270 H662" stroke="#6c717b" stroke-width="1.5" marker-end="url(#a)"/>
+
+    <rect x="670" y="214" width="260" height="112" rx="8" fill="#2a2b2f" stroke="#6c717b"/>
+    <text x="686" y="238" fill="#e6e6e6" font-weight="700">claimSeat</text>
+    <text x="686" y="260" fill="#a0a4ab">auth_date &lt; 15 min old</text>
+    <text x="686" y="282" fill="#a0a4ab">find seat by user.id</text>
+    <text x="686" y="304" fill="#a0a4ab">→ the seat's authToken</text>
+
+    <rect x="670" y="92" width="260" height="112" rx="8" fill="#2a2b2f" stroke="#3a3b40"/>
+    <text x="686" y="116" fill="#e6e6e6" font-weight="700">key</text>
+    <text x="686" y="138" fill="#a0a4ab">HMAC_SHA256(</text>
+    <text x="686" y="156" fill="#a0a4ab">  key = "WebAppData",</text>
+    <text x="686" y="174" fill="#a0a4ab">  msg = bot token)</text>
+    <path d="M800 204 V214" stroke="#3a3b40"/>
+  </g>
+  <g font-size="12" fill="#a0a4ab">
+    <text x="30" y="362">Why the tests passed anyway: no fixture had a signature field, and the test helper signed</text>
+    <text x="30" y="380">payloads with the same buildDataCheckString it was testing. Wrong in the same way twice is consistent.</text>
+    <text x="30" y="410">The fix added an assertion on the exact string, and a tamper test that changes signature.</text>
+  </g>
+</svg>

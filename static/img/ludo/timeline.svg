@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>Commits per day to the Ludo repository: 41 in all, in three bursts. December 6 to 12, 2025: 25 commits, starting with a Socket.io server on December 6, a move to Convex on December 9, bots on December 10 and a PWA and 3D-looking CSS dice on December 11. Then nothing for seven months. July 10 and 12, 2026: 6 commits, a WebGL board and a code review. July 27, 2026: 10 commits in one day adding Telegram.</title>
+  <rect width="960" height="420" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">41 commits, three sittings</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">Commits per day to the Ludo repository.</text>
+
+  <path d="M40 320 H920" stroke="#6c717b" stroke-width="1.5"/>
+  <!-- scale: 1 commit = 18px -->
+  <g fill="#57ab5a" fill-opacity=".85">
+    <rect x="60"  y="266" width="34" height="54" rx="2"/>
+    <rect x="104" y="266" width="34" height="54" rx="2"/>
+    <rect x="192" y="266" width="34" height="54" rx="2"/>
+    <rect x="236" y="158" width="34" height="162" rx="2"/>
+    <rect x="280" y="212" width="34" height="108" rx="2"/>
+    <rect x="324" y="302" width="34" height="18" rx="2"/>
+  </g>
+  <g fill="#539bf5" fill-opacity=".85">
+    <rect x="520" y="230" width="34" height="90" rx="2"/>
+    <rect x="608" y="302" width="34" height="18" rx="2"/>
+  </g>
+  <rect x="790" y="140" width="34" height="180" rx="2" fill="#e0803f" fill-opacity=".9"/>
+
+  <g fill="#e6e6e6" font-size="12" text-anchor="middle">
+    <text x="77" y="258">3</text><text x="121" y="258">3</text><text x="209" y="258">3</text>
+    <text x="253" y="150">9</text><text x="297" y="204">6</text><text x="341" y="294">1</text>
+    <text x="537" y="222">5</text><text x="625" y="294">1</text><text x="807" y="132">10</text>
+  </g>
+  <g fill="#a0a4ab" font-size="11" text-anchor="middle">
+    <text x="77" y="338">6</text><text x="121" y="338">7</text><text x="165" y="338">8</text><text x="209" y="338">9</text>
+    <text x="253" y="338">10</text><text x="297" y="338">11</text><text x="341" y="338">12</text>
+    <text x="537" y="338">10</text><text x="581" y="338">11</text><text x="625" y="338">12</text>
+    <text x="807" y="338">27</text>
+  </g>
+  <text x="200" y="362" fill="#57ab5a" font-size="13" text-anchor="middle" font-weight="700">Dec 2025</text>
+  <text x="581" y="362" fill="#539bf5" font-size="13" text-anchor="middle" font-weight="700">Jul 2026</text>
+  <text x="807" y="362" fill="#e0803f" font-size="13" text-anchor="middle" font-weight="700">Jul 27</text>
+
+  <!-- breaks -->
+  <g stroke="#6c717b" stroke-width="1.5"><path d="M410 326 L418 314 M420 326 L428 314"/><path d="M700 326 L708 314 M710 326 L718 314"/></g>
+  <text x="464" y="306" fill="#6c717b" font-size="12" text-anchor="middle">7 months</text>
+  <text x="754" y="306" fill="#6c717b" font-size="12" text-anchor="middle">2 weeks</text>
+
+  <!-- annotations -->
+  <g font-size="11" fill="#a0a4ab">
+    <path d="M77 244 V110" stroke="#6c717b" stroke-dasharray="3 3"/>
+    <text x="84" y="104">Socket.io server</text>
+    <path d="M209 244 V130" stroke="#6c717b" stroke-dasharray="3 3"/>
+    <text x="216" y="124">Convex</text>
+    <path d="M253 136 V96" stroke="#6c717b" stroke-dasharray="3 3"/>
+    <text x="260" y="90">bots, history, PWA</text>
+    <path d="M537 208 V110" stroke="#6c717b" stroke-dasharray="3 3"/>
+    <text x="544" y="104">WebGL board</text>
+    <path d="M625 280 V150" stroke="#6c717b" stroke-dasharray="3 3"/>
+    <text x="632" y="144">review</text>
+    <text x="762" y="104">Telegram</text>
+  </g>
+  <g font-size="11">
+    <rect x="40" y="384" width="12" height="12" rx="2" fill="#57ab5a"/><text x="58" y="394" fill="#a0a4ab">December, in Cursor</text>
+    <rect x="250" y="384" width="12" height="12" rx="2" fill="#539bf5"/><text x="268" y="394" fill="#a0a4ab">co-written with Claude, from a spec</text>
+    <rect x="530" y="384" width="12" height="12" rx="2" fill="#e0803f"/><text x="548" y="394" fill="#a0a4ab">Claude again, in one day</text>
+  </g>
+</svg>

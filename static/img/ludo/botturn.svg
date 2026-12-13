@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>A bot turn on a time axis. At 0 seconds a human's move commits and commitTurnChange schedules botPlay 1.5 seconds later. At 1.5 seconds botPlay rolls the die and schedules itself 2 seconds later. At 3.5 seconds botPlay scores each legal move and plays the best one, which commits the turn change again; if the next seat is a bot too, the cycle repeats. Each bot turn takes 3.5 seconds, during which the client tosses the die and hops the pawn. On the right, the bot's scoring: finishing a token is worth 200, a capture 100, leaving the base 50, a token in the home column 30 plus 5 per square, a safe square 10, and progress around the loop half a point per square.</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0803f"/></marker>
+  </defs>
+  <rect width="960" height="430" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">A bot is a mutation that reschedules itself</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">No timers, no worker process. convex/game.ts, internal.game.botPlay.</text>
+
+  <!-- axis -->
+  <path d="M40 300 H620" stroke="#6c717b" stroke-width="1.5"/>
+  <g fill="#a0a4ab" font-size="11" text-anchor="middle">
+    <path d="M60 300 V306" stroke="#6c717b"/><text x="60" y="322">0 s</text>
+    <path d="M240 300 V306" stroke="#6c717b"/><text x="240" y="322">1.5 s</text>
+    <path d="M480 300 V306" stroke="#6c717b"/><text x="480" y="322">3.5 s</text>
+  </g>
+
+  <g font-size="12">
+    <rect x="40" y="100" width="160" height="96" rx="8" fill="#2a2b2f" stroke="#6c717b"/>
+    <text x="54" y="124" fill="#e6e6e6" font-weight="700">human moves</text>
+    <text x="54" y="146" fill="#a0a4ab">moveTokenMutation</text>
+    <text x="54" y="164" fill="#a0a4ab">→ commitTurnChange</text>
+    <text x="54" y="182" fill="#a0a4ab">  next seat is a bot</text>
+
+    <rect x="232" y="100" width="190" height="96" rx="8" fill="#2a2b2f" stroke="#e0803f" stroke-opacity=".7"/>
+    <text x="246" y="124" fill="#e6e6e6" font-weight="700">botPlay #1</text>
+    <text x="246" y="146" fill="#a0a4ab">hasRolledDice = false</text>
+    <text x="246" y="164" fill="#a0a4ab">→ applyRollToRoom</text>
+    <text x="246" y="182" fill="#a0a4ab">→ runAfter(2000, self)</text>
+
+    <rect x="456" y="100" width="164" height="96" rx="8" fill="#2a2b2f" stroke="#e0803f" stroke-opacity=".7"/>
+    <text x="470" y="124" fill="#e6e6e6" font-weight="700">botPlay #2</text>
+    <text x="470" y="146" fill="#a0a4ab">chooseBotMove</text>
+    <text x="470" y="164" fill="#a0a4ab">→ applyMove…</text>
+    <text x="470" y="182" fill="#a0a4ab">→ commitTurnChange</text>
+
+    <path d="M120 200 V250 Q120 262 132 262 H228 Q240 262 240 250 V204" fill="none" stroke="#e0803f" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="134" y="282" fill="#e0803f" font-size="11">runAfter(1500)</text>
+    <path d="M330 200 V250 Q330 262 342 262 H468 Q480 262 480 250 V204" fill="none" stroke="#e0803f" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="358" y="282" fill="#e0803f" font-size="11">runAfter(2000)</text>
+    <path d="M560 200 V250 Q560 262 572 262 H600" fill="none" stroke="#e0803f" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="566" y="282" fill="#e0803f" font-size="11">next bot…</text>
+  </g>
+  <g font-size="11" fill="#a0a4ab">
+    <text x="40" y="350">Meanwhile the client: die tossed onto the board, settles face-up,</text>
+    <text x="40" y="366">pawn hops square by square. The delays exist so a human can follow.</text>
+    <text x="40" y="394">If no human seat is left, botPlay ends the game instead of looping.</text>
+  </g>
+
+  <!-- scoring -->
+  <rect x="650" y="100" width="280" height="290" rx="8" fill="#2a2b2f" stroke="#3a3b40"/>
+  <text x="666" y="126" fill="#e6e6e6" font-size="13" font-weight="700">chooseBotMove scores</text>
+  <g font-size="12">
+    <text x="666" y="158" fill="#a0a4ab">finish a token</text><text x="914" y="158" fill="#e0803f" text-anchor="end">+200</text>
+    <text x="666" y="184" fill="#a0a4ab">capture</text><text x="914" y="184" fill="#e0803f" text-anchor="end">+100</text>
+    <text x="666" y="210" fill="#a0a4ab">leave the base</text><text x="914" y="210" fill="#e0803f" text-anchor="end">+50</text>
+    <text x="666" y="236" fill="#a0a4ab">in home column</text><text x="914" y="236" fill="#e0803f" text-anchor="end">30 + 5/sq</text>
+    <text x="666" y="262" fill="#a0a4ab">land on safe square</text><text x="914" y="262" fill="#e0803f" text-anchor="end">+10</text>
+    <text x="666" y="288" fill="#a0a4ab">progress on loop</text><text x="914" y="288" fill="#e0803f" text-anchor="end">+½ /sq</text>
+  </g>
+  <path d="M666 306 H914" stroke="#3a3b40"/>
+  <text x="666" y="330" fill="#a0a4ab" font-size="11">Highest score wins. No lookahead,</text>
+  <text x="666" y="346" fill="#a0a4ab" font-size="11">no fear of being captured.</text>
+  <text x="666" y="372" fill="#a0a4ab" font-size="11">Greedy, and good enough.</text>
+</svg>
