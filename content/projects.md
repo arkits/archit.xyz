@@ -96,6 +96,8 @@ projects:
         url: "https://carrom.archit.xyz"
       - label: "github"
         url: "https://github.com/arkits/carrom"
+      - label: "blog post"
+        url: "/posts/carrom"
   - name: "ludo"
     icon: "/img/project-icons/ludo.svg"
     year: "2025"

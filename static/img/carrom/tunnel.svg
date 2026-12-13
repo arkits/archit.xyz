@@ -1,0 +1,39 @@
+<svg xml:space="preserve" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>Why the engine solves for the moment of impact. Left: sampling a 4 metre per second striker every sixtieth of a second moves it 6.7 centimetres per step, so a coin that sits off to one side falls between two samples and the striker passes through it. Right: solving the quadratic for when the two discs touch finds the exact contact point between the samples, and the coin is hit.</title>
+  <rect width="960" height="400" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">Don't sample. Solve for the time.</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">Drawn to scale, 10 px = 1 cm. Striker at 4 m/s, a glancing line past one coin.</text>
+  <g font-size="12">
+    <rect x="30" y="90" width="440" height="280" rx="8" fill="#2a2b2f"/>
+    <text x="50" y="118" fill="#e6e6e6" font-size="14" font-weight="700">Step and check, 1/60 s</text>
+    <text x="50" y="138" fill="#a0a4ab">6.7 cm per step. No sample overlaps.</text>
+    <line x1="60" x2="440" y1="240" y2="240" stroke="#6c717b" stroke-dasharray="4 4"/>
+    <circle cx="90" cy="240" r="20.6" fill="none" stroke="#e0803f" stroke-width="2"/>
+    <circle cx="157" cy="240" r="20.6" fill="none" stroke="#e0803f" stroke-width="2"/>
+    <circle cx="224" cy="240" r="20.6" fill="none" stroke="#e0803f" stroke-width="2"/>
+    <circle cx="291" cy="240" r="20.6" fill="none" stroke="#e0803f" stroke-width="2"/>
+    <circle cx="358" cy="240" r="20.6" fill="#e0803f" stroke="#e0803f" stroke-width="2"/>
+    <circle cx="190" cy="215" r="15.1" fill="#d8d2c0"/>
+    <text x="190" y="186" fill="#a0a4ab" text-anchor="middle">coin, never touched</text>
+    <text x="90" y="285" fill="#a0a4ab" text-anchor="middle">n</text><text x="157" y="285" fill="#a0a4ab" text-anchor="middle">n+1</text><text x="224" y="285" fill="#a0a4ab" text-anchor="middle">n+2</text><text x="291" y="285" fill="#a0a4ab" text-anchor="middle">n+3</text><text x="358" y="285" fill="#a0a4ab" text-anchor="middle">n+4</text>
+    <text x="50" y="340" fill="#a0a4ab">The striker tunnels. A smaller step only</text>
+    <text x="50" y="358" fill="#a0a4ab">makes it rarer.</text>
+
+    <rect x="490" y="90" width="440" height="280" rx="8" fill="#2a2b2f"/>
+    <text x="510" y="118" fill="#e6e6e6" font-size="14" font-weight="700">Exact time of impact</text>
+    <text x="510" y="138" fill="#a0a4ab">|p + v·t| = r₁ + r₂, smallest root</text>
+    <line x1="520" x2="625" y1="240" y2="240" stroke="#6c717b" stroke-dasharray="4 4"/>
+    <circle cx="550" cy="240" r="20.6" fill="none" stroke="#e0803f" stroke-width="2"/>
+    <circle cx="617" cy="240" r="20.6" fill="none" stroke="#e0803f" stroke-width="2"/>
+    <circle cx="624.7" cy="240" r="20.6" fill="#e0803f"/>
+    <circle cx="650" cy="215" r="15.1" fill="#d8d2c0"/>
+    <line x1="624.7" y1="240" x2="650" y2="215" stroke="#202124" stroke-width="1.5"/>
+    <path d="M662 203 L716 150" stroke="#d8d2c0" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M640 248 L760 268" stroke="#e0803f" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="724" y="172" fill="#a0a4ab">coin knocked away</text>
+    <text x="680" y="295" fill="#a0a4ab">contact at t = 0.0019 s</text>
+    <text x="680" y="313" fill="#a0a4ab">after frame n+1</text>
+    <text x="510" y="340" fill="#a0a4ab">Advance everything to that instant, resolve</text>
+    <text x="510" y="358" fill="#a0a4ab">one impulse, look for the next contact.</text>
+  </g>
+</svg>
