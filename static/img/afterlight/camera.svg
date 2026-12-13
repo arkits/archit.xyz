@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>The bodycam camera, in the order the final shader applies it. A light meter samples 32 by 20 points of the HDR image with a highlight weight and a cap on any one light. The lens bends the image with barrel distortion and splits red and blue only at the edges. A clamped sharpen. Five levels of bloom and a five-bladed sun star with two ghost rings. Exposure with a damped iris overshoot. Vignette. Cooler white balance in the shadows. A filmic curve. Grain that fades in highlights. Finally a rounded lens-housing mask at the corners.</title>
+  <defs>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6c717b"/></marker>
+  </defs>
+  <rect width="960" height="400" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">One shader turns a render into footage</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">In order, from linear HDR to the screen. Blue steps scale with the "Bodycam lens" slider.</text>
+
+  <g font-size="12">
+    <!-- row 1 -->
+    <rect x="30" y="90" width="170" height="118" rx="8" fill="#2a2b2f"/>
+    <text x="44" y="114" fill="#e6e6e6" font-weight="700">1 Light meter</text>
+    <text x="44" y="136" fill="#a0a4ab">32×20 samples,</text>
+    <text x="44" y="154" fill="#a0a4ab">log average,</text>
+    <text x="44" y="172" fill="#a0a4ab">highlight weight,</text>
+    <text x="44" y="190" fill="#a0a4ab">capped lamps</text>
+
+    <rect x="214" y="90" width="170" height="118" rx="8" fill="#1f2a38" stroke="#539bf5"/>
+    <text x="228" y="114" fill="#e6e6e6" font-weight="700">2 Lens</text>
+    <text x="228" y="136" fill="#a0a4ab">barrel distortion,</text>
+    <text x="228" y="154" fill="#a0a4ab">red/blue fringe</text>
+    <text x="228" y="172" fill="#a0a4ab">only near edges,</text>
+    <text x="228" y="190" fill="#a0a4ab">centre stays sharp</text>
+
+    <rect x="398" y="90" width="170" height="118" rx="8" fill="#2a2b2f"/>
+    <text x="412" y="114" fill="#e6e6e6" font-weight="700">3 Sharpen</text>
+    <text x="412" y="136" fill="#a0a4ab">4-tap unsharp</text>
+    <text x="412" y="154" fill="#a0a4ab">mask, clamped</text>
+    <text x="412" y="172" fill="#a0a4ab">to -20%/+29%</text>
+
+    <rect x="582" y="90" width="170" height="118" rx="8" fill="#1f2a38" stroke="#539bf5"/>
+    <text x="596" y="114" fill="#e6e6e6" font-weight="700">4 Bloom, flare</text>
+    <text x="596" y="136" fill="#a0a4ab">5 bloom levels,</text>
+    <text x="596" y="154" fill="#a0a4ab">5-blade sun star,</text>
+    <text x="596" y="172" fill="#a0a4ab">2 ghost rings,</text>
+    <text x="596" y="190" fill="#a0a4ab">smudge texture</text>
+
+    <rect x="766" y="90" width="164" height="118" rx="8" fill="#1f2a38" stroke="#539bf5"/>
+    <text x="780" y="114" fill="#e6e6e6" font-weight="700">5 Exposure</text>
+    <text x="780" y="136" fill="#a0a4ab">meter × EV, plus</text>
+    <text x="780" y="154" fill="#a0a4ab">a damped iris</text>
+    <text x="780" y="172" fill="#a0a4ab">overshoot when</text>
+    <text x="780" y="190" fill="#a0a4ab">light changes</text>
+
+    <!-- row 2 -->
+    <rect x="30" y="250" width="170" height="118" rx="8" fill="#1f2a38" stroke="#539bf5"/>
+    <text x="44" y="274" fill="#e6e6e6" font-weight="700">6 Vignette</text>
+    <text x="44" y="296" fill="#a0a4ab">r² + r⁴ falloff,</text>
+    <text x="44" y="314" fill="#a0a4ab">stronger with</text>
+    <text x="44" y="332" fill="#a0a4ab">the bodycam on</text>
+
+    <rect x="214" y="250" width="170" height="118" rx="8" fill="#1f2a38" stroke="#539bf5"/>
+    <text x="228" y="274" fill="#e6e6e6" font-weight="700">7 White balance</text>
+    <text x="228" y="296" fill="#a0a4ab">shadows pushed</text>
+    <text x="228" y="314" fill="#a0a4ab">cool, so amber</text>
+    <text x="228" y="332" fill="#a0a4ab">sunlight pops</text>
+
+    <rect x="398" y="250" width="170" height="118" rx="8" fill="#2a2b2f"/>
+    <text x="412" y="274" fill="#e6e6e6" font-weight="700">8 Film curve</text>
+    <text x="412" y="296" fill="#a0a4ab">ACES-style fit;</text>
+    <text x="412" y="314" fill="#a0a4ab">HDR keeps a long</text>
+    <text x="412" y="332" fill="#a0a4ab">shoulder above</text>
+    <text x="412" y="350" fill="#a0a4ab">paper white</text>
+
+    <rect x="582" y="250" width="170" height="118" rx="8" fill="#1f2a38" stroke="#539bf5"/>
+    <text x="596" y="274" fill="#e6e6e6" font-weight="700">9 Grain</text>
+    <text x="596" y="296" fill="#a0a4ab">per-frame noise,</text>
+    <text x="596" y="314" fill="#a0a4ab">71% weaker in</text>
+    <text x="596" y="332" fill="#a0a4ab">highlights</text>
+
+    <rect x="766" y="250" width="164" height="118" rx="8" fill="#1f2a38" stroke="#539bf5"/>
+    <text x="780" y="274" fill="#e6e6e6" font-weight="700">10 Housing</text>
+    <text x="780" y="296" fill="#a0a4ab">rounded mask</text>
+    <text x="780" y="314" fill="#a0a4ab">where the image</text>
+    <text x="780" y="332" fill="#a0a4ab">circle runs out</text>
+  </g>
+  <path d="M848 210 V 228 H 115 V 246" stroke="#6c717b" stroke-width="1.6" fill="none" marker-end="url(#c)"/>
+</svg>
