@@ -1,8 +1,7 @@
 {{- /*
   Splits "Title: Subtitle" on the first colon unless a subtitle is set
-  explicitly. Returns the parts plus a view-transition-name shared by the
-  post's card in the list and its header on the post page, so the title can
-  morph between the two.
+  explicitly. The blog list uses it to show the same title the post page
+  does, so the view transition can morph one into the other.
 */ -}}
 {{- $title := .Title -}}
 {{- $subtitle := .Params.subtitle -}}
@@ -13,5 +12,4 @@
   {{- $subtitle = delimit (after 1 $parts) ": " -}}
   {{- $split = true -}}
 {{- end -}}
-{{- $vt := printf "vt-%s" (anchorize .RelPermalink) -}}
-{{- return dict "title" $title "subtitle" $subtitle "split" $split "vt" $vt -}}
+{{- return dict "title" $title "subtitle" $subtitle "split" $split -}}

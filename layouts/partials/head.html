@@ -149,3 +149,5 @@
 {{- with $ld }}
 <script type="application/ld+json">{{ . | jsonify | safeJS }}</script>
 {{- end }}
+
+{{ partial "view-transitions.html" . }}

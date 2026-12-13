@@ -1,0 +1,100 @@
+{{- /*
+  Names the elements that should move between pages, only for the
+  navigation that is happening. Naming every card in the HTML lifts all of
+  them out of the page snapshot, and the unclicked ones then hang over the
+  new page while they fade.
+
+  - A post's card (blog list or projects page) and the post's header share
+    `post-title` / `post-date`, in both directions.
+  - The logo and menu (named in style.css) only stay pinned when both
+    pages are scrolled to the top, so they sit in the same place on both.
+    Otherwise they would slide in from where the scroll left them, so they
+    join the normal page fade instead.
+
+  The old page (pageswap) decides what it named and hands that to the new
+  page (pagereveal) through sessionStorage, so the two always agree and
+  this works without the Navigation API. Must run in <head>: pagereveal
+  fires before the first frame.
+*/ -}}
+<script>
+(function () {
+  if (!("onpagereveal" in window)) return;
+  var KEY = "vt-handoff";
+  var named = [];
+
+  function path(u) {
+    try {
+      var x = new URL(u, location.href);
+      return x.origin === location.origin ? x.pathname.replace(/\/?$/, "/") : null;
+    } catch (e) { return null; }
+  }
+  function isPost(p) { return !!p && /^\/posts\/(?!page\/)[^/]+\/$/.test(p); }
+  function $(s) { return document.querySelector(s); }
+  function onScreen(el) {
+    if (!el) return false;
+    var r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < innerHeight && r.width > 0;
+  }
+  function name(el, n) { if (el) { el.style.viewTransitionName = n; named.push(el); } }
+  function unpinHeader() { name($("#logo-v"), "none"); name($(".header"), "none"); }
+  function clear() { named.splice(0).forEach(function (el) { el.style.viewTransitionName = ""; }); }
+
+  // This page's half of a post <-> card pair with the page at `other`.
+  function shared(other) {
+    var here = path(location.href);
+    if (isPost(here)) {
+      if (!other || isPost(other)) return {}; // post -> post: nothing to morph
+      return { title: $(".post-header-title"), date: $(".post-header-meta time") };
+    }
+    if (!isPost(other)) return {};
+    var links = document.querySelectorAll(".card a[href]");
+    for (var i = 0; i < links.length; i++) {
+      if (path(links[i].href) === other) {
+        var card = links[i].closest(".card");
+        // Blog cards wrap the part of the title the post page shows in .vt-title;
+        // project cards only have .card-title. (Not one selector: the h3 comes first.)
+        return { title: card.querySelector(".vt-title") || card.querySelector(".card-title"), date: card.querySelector(".card-date") };
+      }
+    }
+    return {};
+  }
+
+  // pageswap has no target URL without the Navigation API, so remember clicks.
+  var clicked = null;
+  addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    clicked = a ? a.href : null;
+  }, true);
+
+  addEventListener("pageswap", function (e) {
+    clear();
+    if (!e.viewTransition) return;
+    var to = path((e.activation && e.activation.entry && e.activation.entry.url) || clicked);
+    var s = shared(to);
+    var hand = {
+      from: path(location.href), to: to, at: Date.now(),
+      top: scrollY < 2, title: onScreen(s.title), date: false
+    };
+    if (hand.title) { name(s.title, "post-title"); if (onScreen(s.date)) { name(s.date, "post-date"); hand.date = true; } }
+    if (!hand.top) unpinHeader();
+    try { sessionStorage.setItem(KEY, JSON.stringify(hand)); } catch (err) {}
+  });
+
+  addEventListener("pagereveal", function (e) {
+    clear();
+    var hand = null;
+    try { hand = JSON.parse(sessionStorage.getItem(KEY)); sessionStorage.removeItem(KEY); } catch (err) {}
+    if (!e.viewTransition) return;
+    if (!hand || Date.now() - hand.at > 10000 || (hand.to && hand.to !== path(location.href))) {
+      hand = {}; // don't know what the old page showed: just fade
+    }
+    if (!hand.top || scrollY >= 2) unpinHeader();
+    if (hand.title) {
+      var s = shared(hand.from);
+      if (s.title) name(s.title, "post-title");
+      if (hand.date && s.date) name(s.date, "post-date");
+    }
+    e.viewTransition.finished.finally(clear);
+  });
+})();
+</script>
