@@ -1,6 +1,12 @@
-baseurl = "/"
+baseURL = "https://archit.xyz/"
 languageCode = "en-us"
 theme = "terminal"
+enableRobotsTXT = true
+enableGitInfo = true
+
+# Only tags are used; this stops Hugo generating an empty /categories/ section.
+[taxonomies]
+tag = "tags"
 
 [pagination]
 pagerSize = 5
@@ -13,6 +19,9 @@ showLanguageSelector = false
 fullWidthTheme = false
 centerTheme = true
 favicon = "favicon.ico"
+author = "Archit Khode"
+description = "Archit Khode is a software engineer in San Francisco. Write-ups of side projects in games, graphics, reverse engineering, Rust and the web."
+images = ["/img/og-default.png"]
 ReadMore = "Read more"
 readOtherPosts = "Read other posts"
 
@@ -34,6 +43,21 @@ changeFreq = ''
 disable = false
 filename = 'sitemap.xml'
 priority = -1
+
+# Expose images and stylesheets in static/ to Hugo Pipes (image dimensions,
+# WebP, resizing, one bundled CSS file) without moving them. Declaring any
+# mount replaces the defaults, so the static and assets mounts are restated.
+[module]
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "static"
+    target = "assets"
+    includeFiles = ["img/**", "style.css", "fonts/plex.css"]
 
 [markup]
   [markup.highlight]

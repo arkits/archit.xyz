@@ -1,0 +1,59 @@
+{{- /*
+  Renders an <img> for a path under /img/ with intrinsic width/height (so the
+  layout does not shift while it loads), WebP variants in a srcset for raster
+  images, and lazy loading unless `eager` is set.
+
+  Params (dict): src, alt, class, style, title, width (display width in px,
+  optional), eager (bool), sizes (optional), extra (safe HTMLAttr, optional).
+*/ -}}
+{{- $src := .src -}}
+{{- $w := 0 -}}{{- $h := 0 -}}
+{{- $srcset := "" -}}
+{{- $sizes := .sizes | default "(max-width: 896px) calc(100vw - 40px), 864px" -}}
+{{- $local := and (hasPrefix $src "/") (not (hasPrefix $src "//")) -}}
+{{- $ext := lower (path.Ext $src) -}}
+{{- if $local -}}
+  {{- if in (slice ".jpg" ".jpeg" ".png" ".webp") $ext -}}
+    {{- with resources.Get (strings.TrimPrefix "/" $src) -}}
+      {{- $img := . -}}
+      {{- $q := cond (eq $ext ".png") "q88" "q80" -}}
+      {{- $max := cond (gt $img.Width 1600) 1600 $img.Width -}}
+      {{- $set := slice -}}
+      {{- range $tw := slice 480 720 1080 -}}
+        {{- if lt $tw $max -}}
+          {{- $r := $img.Resize (printf "%dx webp %s" $tw $q) -}}
+          {{- $set = $set | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $full := $img.Resize (printf "%dx webp %s" $max $q) -}}
+      {{- $set = $set | append (printf "%s %dw" $full.RelPermalink $full.Width) -}}
+      {{- $src = $full.RelPermalink -}}
+      {{- $srcset = delimit $set ", " -}}
+      {{- $w = $full.Width -}}{{- $h = $full.Height -}}
+    {{- end -}}
+  {{- else if eq $ext ".svg" -}}
+    {{- $file := printf "static%s" $src -}}
+    {{- if fileExists $file -}}
+      {{- with findRESubmatch `viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)` (os.ReadFile $file) 1 -}}
+        {{- $w = index (index . 0) 1 | float | math.Round | int -}}
+        {{- $h = index (index . 0) 2 | float | math.Round | int -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- /* A requested display width scales the intrinsic size to match. */ -}}
+{{- with .width -}}
+  {{- $dw := int . -}}
+  {{- if $w }}{{ $h = div (mul $h $dw) $w }}{{ end -}}
+  {{- $w = $dw -}}
+  {{- $sizes = printf "(max-width: %dpx) calc(100vw - 40px), %dpx" (add $dw 40) $dw -}}
+{{- end -}}
+<img src="{{ $src }}"
+  {{- with $srcset }} srcset="{{ . }}" sizes="{{ $sizes }}"{{ end }}
+  {{- with .alt }} alt="{{ . | plainify }}"{{ else }} alt=""{{ end }}
+  {{- if $w }} width="{{ $w }}" height="{{ $h }}"{{ end }}
+  {{- with .class }} class="{{ . }}"{{ end }}
+  {{- with .title }} title="{{ . }}"{{ end }}
+  {{- with .style }} style="{{ . | safeCSS }}"{{ end }}
+  {{- if .eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async"
+  {{- with .extra }} {{ . }}{{ end }}>

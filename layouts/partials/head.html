@@ -1,0 +1,151 @@
+{{- /*
+  Replaces the theme's head.html. Title is printed by baseof.html.
+*/ -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+{{- /* ---- Description: front matter, then projects intro, then summary. */ -}}
+{{- $desc := site.Params.description -}}
+{{- if not .IsHome -}}
+  {{- with .Description -}}{{ $desc = . }}
+  {{- else with .Params.intro -}}{{ $desc = . }}
+  {{- else with .Summary -}}{{ $desc = . }}
+  {{- end -}}
+{{- end -}}
+{{- $desc = $desc | markdownify | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 300 -}}
+
+{{- $title := cond .IsHome site.Title (.Title | markdownify | plainify | htmlUnescape) -}}
+
+{{- /* ---- Share image: cover, thumbnail, front-matter images, first raster
+  figure in the post, then the site default. SVGs are skipped because social
+  networks do not render them. Local images get real dimensions, and anything
+  wider than 1200px is scaled down to keep the preview fetch small. */ -}}
+{{- $candidates := slice -}}
+{{- with .Params.cover }}{{ $candidates = $candidates | append . }}{{ end -}}
+{{- with .Params.thumbnail }}{{ $candidates = $candidates | append . }}{{ end -}}
+{{- with .Params.images }}{{ $candidates = $candidates | append . }}{{ end -}}
+{{- if .IsPage -}}
+  {{- range findRESubmatch `src="(/img/[^"]+\.(?:jpe?g|png|webp))"` .RawContent 1 -}}
+    {{- $candidates = $candidates | append (index . 1) -}}
+  {{- end -}}
+{{- end -}}
+{{- $candidates = $candidates | append site.Params.images -}}
+{{- $ogImage := "" -}}
+{{- $ogW := 0 -}}
+{{- $ogH := 0 -}}
+{{- range $candidates -}}
+  {{- if and (not $ogImage) (not (strings.HasSuffix (lower .) ".svg")) -}}
+    {{- $res := cond (hasPrefix . "http") nil (resources.Get (strings.TrimPrefix "/" .)) -}}
+    {{- with $res -}}
+      {{- $img := . -}}
+      {{- if gt $img.Width 1200 }}{{ $img = $img.Resize "1200x q82" }}{{ end -}}
+      {{- $ogImage = $img.Permalink -}}
+      {{- $ogW = $img.Width -}}
+      {{- $ogH = $img.Height -}}
+    {{- else -}}
+      {{- $ogImage = absURL . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ site.Params.author }}">
+{{- if or (eq .Kind "taxonomy") (eq .Kind "term") .Params.noindex }}
+<meta name="robots" content="noindex, follow">
+{{- end }}
+<link rel="canonical" href="{{ .Permalink }}">
+<meta name="theme-color" content="#202124">
+<meta name="color-scheme" content="dark">
+
+{{- /* ---- Styles: theme CSS + self-hosted Plex + style.css in one file. */}}
+<link rel="preload" href="/fonts/IBMPlexSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
+{{- $css := slice -}}
+{{- range resources.Match "css/*.css" }}{{ $css = $css | append . }}{{ end -}}
+{{- $css = $css | append (resources.Get "fonts/plex.css") (resources.Get "style.css") -}}
+{{- $bundle := $css | resources.Concat "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $bundle.RelPermalink }}">
+
+{{- /* ---- Icons. */}}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+{{- /* ---- Open Graph. */}}
+<meta property="og:site_name" content="archit.xyz">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- with $ogImage }}
+<meta property="og:image" content="{{ . }}">
+{{- if $ogW }}
+<meta property="og:image:width" content="{{ $ogW }}">
+<meta property="og:image:height" content="{{ $ogH }}">
+{{- end }}
+<meta property="og:image:alt" content="{{ $title }}">
+{{- end }}
+{{- if and .IsPage (not .Date.IsZero) }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- if .Lastmod.After .Date }}
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+<meta property="article:author" content="{{ site.Params.author }}">
+{{- range .Params.tags }}
+<meta property="article:tag" content="{{ . }}">
+{{- end }}
+{{- end }}
+
+{{- /* ---- Twitter / X (falls back to og:* for anything not set here). */}}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+{{- with $ogImage }}
+<meta name="twitter:image" content="{{ . }}">
+{{- end }}
+
+{{- /* ---- Feeds and identity. */}}
+{{- with site.Home.OutputFormats.Get "RSS" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}
+<link rel="me" href="https://mastodon.social/@archit">
+
+{{- /* ---- Structured data. */ -}}
+{{- $person := dict
+  "@type" "Person"
+  "name" site.Params.author
+  "url" site.Home.Permalink
+  "jobTitle" "Software Engineer"
+  "image" (absURL "img/archit-profile.jpeg")
+  "sameAs" (slice "https://github.com/arkits" "https://www.linkedin.com/in/architkhode/" "https://mastodon.social/@archit")
+-}}
+{{- $ld := dict -}}
+{{- if .IsHome -}}
+  {{- $ld = dict
+    "@context" "https://schema.org"
+    "@graph" (slice
+      (dict "@type" "WebSite" "@id" (printf "%s#website" site.Home.Permalink) "url" site.Home.Permalink "name" "archit.xyz" "description" $desc "author" $person)
+      (merge $person (dict "@id" (printf "%s#person" site.Home.Permalink)))
+    )
+  -}}
+{{- else if and .IsPage (eq .Section "posts") -}}
+  {{- $ld = dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" $title
+    "description" $desc
+    "url" .Permalink
+    "mainEntityOfPage" .Permalink
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "author" $person
+    "publisher" $person
+    "keywords" (delimit (.Params.tags | default slice) ", ")
+  -}}
+  {{- with $ogImage }}{{ $ld = merge $ld (dict "image" .) }}{{ end -}}
+{{- end -}}
+{{- with $ld }}
+<script type="application/ld+json">{{ . | jsonify | safeJS }}</script>
+{{- end }}

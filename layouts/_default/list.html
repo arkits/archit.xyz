@@ -8,7 +8,7 @@
 
   <div class="card-list">
     {{ $prevYear := "" }}
-    {{ range .Paginator.Pages }}
+    {{ range $i, $p := .Paginator.Pages }}
     {{ $year := .Date.Format "2006" }}
     {{ if and (not .Date.IsZero) (ne $year $prevYear) }}
       <h2 class="card-year"><span>{{ $year }}</span></h2>
@@ -37,7 +37,7 @@
         </div>
         {{ with $cover }}
           <figure class="card-media">
-            <img src="{{ . }}" alt="" loading="lazy">
+            {{ partial "responsive-img.html" (dict "src" . "eager" (eq $i 0) "sizes" "(max-width: 720px) calc(100vw - 40px), 220px") }}
           </figure>
         {{ end }}
       </div>

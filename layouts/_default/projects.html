@@ -50,7 +50,7 @@
         </div>
         {{ with $p.image }}
           <figure class="card-media">
-            <img src="{{ . | relURL }}" alt="{{ $p.image_alt | default (printf "%s preview" $p.name) }}" loading="lazy">
+            {{ partial "responsive-img.html" (dict "src" . "alt" ($p.image_alt | default (printf "%s preview" $p.name)) "sizes" "(max-width: 720px) calc(100vw - 40px), 220px") }}
           </figure>
         {{ end }}
       </div>

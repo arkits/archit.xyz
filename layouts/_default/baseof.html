@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+  {{ block "title" . }}
+    <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title | markdownify | plainify | htmlUnescape }} // archit.xyz{{ end }}</title>
+  {{ end }}
+  {{ partial "head.html" . }}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="site-logo">
+  <a href="/">{{ partial "logo-mark.html" . }}</a>
+</div>
+
+<div class="container center">
+
+  {{ partial "header.html" . }}
+
+  <main class="content" id="main">
+    {{ block "main" . }}
+    {{ end }}
+  </main>
+
+  {{ block "footer" . }}
+    {{ partial "footer.html" . }}
+  {{ end }}
+</div>
+
+</body>
+</html>

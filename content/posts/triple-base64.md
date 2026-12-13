@@ -2,6 +2,7 @@
 title = "Triple Base64: How to Peel It, and Why It All Turns Into Vm0w"
 date = "2025-11-29"
 thumbnail = "/img/triple-base64/converge.svg"
+images = ["/img/triple-base64/og.png"]
 author = "Archit"
 description = "What stacking Base64 does to a string, why every stack drifts toward the same prefix, and a Node.js decoder that knows when to stop. Tested against all 235,976 words in the system dictionary."
 tags = ["security", "base64", "javascript", "nodejs"]

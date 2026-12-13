@@ -1,0 +1,11 @@
+{{- /* The theme's image shortcode, rendered through responsive-img.html. */ -}}
+{{- with .Get "src" -}}
+{{- partial "responsive-img.html" (dict
+  "src" .
+  "alt" ($.Get "alt")
+  "class" ($.Get "position" | default "left")
+  "style" ($.Get "style")
+  "width" ($.Get "width")
+  "eager" (eq $.Ordinal 0)
+) -}}
+{{- end -}}

@@ -1,14 +1,9 @@
 <footer class="footer">
-  <center>
+  <p class="footer-line">
     (C) {{ now.Year }} // Archit Khode //
-    <a target="_blank" href="https://archit.xyz/">archit.xyz</a> //
-    <a target="_blank" href="https://github.com/arkits/archit.xyz">Yes, the repo is public</a>
-  </center>
+    <a href="/">archit.xyz</a> //
+    <a target="_blank" rel="noopener" href="https://github.com/arkits/archit.xyz">Yes, the repo is public</a>
+  </p>
 </footer>
 
-<script src="{{ "assets/main.js" | absURL }}"></script>
-<script src="{{ "assets/prism.js" | absURL }}"></script>
-<script src="/js/code.js"></script>
-
-<!-- Extended footer section-->
-{{ partial "extended_footer.html" . }}
+<script src="/js/code.js" defer></script>

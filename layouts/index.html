@@ -1,5 +1,5 @@
 {{ define "main" }}
-<main aria-role="main">
+<div class="homepage">
   <header class="homepage-header"></header>
   <div class="homepage-content">
 
@@ -14,13 +14,13 @@
 
     <br />
 
-    <h1>About</h1>
+    <h2>About</h2>
 
     <div class="about-container">
 
       <div class="about-item" style="padding-right: 2rem;">
         I'm a Software Engineer with interdisciplinary experience in Computer Engineering, Electronics, DevOps,
-        Data Science and Business Analytics. Currently, I work at <a target=" _blank"
+        Data Science and Business Analytics. Currently, I work at <a target="_blank" rel="noopener"
           href="https://www.capitalone.com/">Capital One</a> (San Francisco, CA) on Data Standardization,
         Ontology and Knowledge Graph related problems.
 
@@ -31,14 +31,14 @@
         explore
         new tech and work on <a href="/projects">personal projects</a>.
 
-        <h4>Socials</h4>
+        <h3>Socials</h3>
 
         <ul>
           <li>
-            <a target=" _blank" href="https://www.linkedin.com/in/architkhode/">LinkedIn</a>
+            <a target="_blank" rel="noopener me" href="https://www.linkedin.com/in/architkhode/">LinkedIn</a>
           </li>
           <li>
-            <a target="_blank" href="https://github.com/arkits/">GitHub</a>
+            <a target="_blank" rel="noopener me" href="https://github.com/arkits/">GitHub</a>
           </li>
         </ul>
 
@@ -47,7 +47,10 @@
       </div>
 
       <div class="about-item" style="width: 100%;">
-        <img src="/img/archit-profile.jpeg" alt="archit-profile" id="archit-profile-img" />
+        {{ with resources.Get "img/archit-profile.jpeg" }}
+        {{ $l := .Resize "460x webp q82" }}{{ $s := .Resize "240x webp q82" }}
+        <img src="{{ $l.RelPermalink }}" srcset="{{ $s.RelPermalink }} 240w, {{ $l.RelPermalink }} 460w" sizes="(max-width: 684px) 60vw, 230px" alt="Portrait of Archit Khode" id="archit-profile-img" width="460" height="460" fetchpriority="high" />
+        {{ end }}
         <p class="image-caption">↳ That's me!</p>
       </div>
 
@@ -57,12 +60,15 @@
     <br />
     <br />
 
-    <img src="/img/header.jpeg" alt="about-banner" />
+    {{ with resources.Get "img/header.jpeg" }}
+    {{ $w := .Resize "1400x webp q80" }}{{ $s := .Resize "700x webp q80" }}
+    <img src="{{ $w.RelPermalink }}" srcset="{{ $s.RelPermalink }} 700w, {{ $w.RelPermalink }} 1400w" sizes="(max-width: 896px) 100vw, 864px" width="{{ $w.Width }}" height="{{ $w.Height }}" alt="Rows of colorful prayer flags against a blue sky in Ladakh" loading="lazy" decoding="async" />
+    {{ end }}
     <p class="image-caption">↳ Prayer Flags in Ladakh, India</p>
 
     <br />
     <br />
     <br />
 
-</main>
+</div>
 {{ end }}

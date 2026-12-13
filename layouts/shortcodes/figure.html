@@ -1,0 +1,26 @@
+{{- /* Hugo's built-in figure, rendered through responsive-img.html. */ -}}
+{{- $wide := in (.Get "class" | default "") "wide" -}}
+<figure{{ with .Get "class" }} class="{{ . }}"{{ end }}>
+  {{- if .Get "link" -}}
+    <a href="{{ .Get "link" }}"{{ with .Get "target" }} target="{{ . }}"{{ end }}{{ with .Get "rel" }} rel="{{ . }}"{{ end }}>
+  {{- end -}}
+  {{- partial "responsive-img.html" (dict
+    "src" (.Get "src")
+    "alt" (or (.Get "alt") (.Get "caption" | markdownify | plainify))
+    "width" (.Get "width")
+    "eager" (eq .Ordinal 0)
+    "sizes" (cond $wide "(max-width: 992px) calc(100vw - 32px), 960px" "")
+  ) -}}
+  {{- if .Get "link" }}</a>{{ end -}}
+  {{- if or (or (.Get "title") (.Get "caption")) (.Get "attr") -}}
+    <figcaption>
+      {{- with .Get "title" }}<h4>{{ . }}</h4>{{ end -}}
+      {{- if or (.Get "caption") (.Get "attr") -}}<p>
+        {{- .Get "caption" | markdownify -}}
+        {{- with .Get "attrlink" }}<a href="{{ . }}">{{ end -}}
+        {{- .Get "attr" | markdownify -}}
+        {{- if .Get "attrlink" }}</a>{{ end -}}
+      </p>{{- end -}}
+    </figcaption>
+  {{- end -}}
+</figure>

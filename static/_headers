@@ -1,0 +1,16 @@
+# Cloudflare Pages response headers. Rules that match the same path have their
+# values joined, so each path below is covered by exactly one rule.
+
+# Fingerprinted by Hugo (content hash in the filename).
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=2592000
+
+# Resized images carry a hash in their name; originals rarely change.
+/img/*
+  Cache-Control: public, max-age=604800
+
+/js/*
+  Cache-Control: public, max-age=86400
