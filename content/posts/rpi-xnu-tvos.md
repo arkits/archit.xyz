@@ -1,6 +1,7 @@
 +++
 title = "tvOS on a Raspberry Pi 4, in 42 Hours"
 date = "2026-12-12"
+thumbnail = "/img/rpi-xnu-tvos/pi-home.jpg"
 author = "Archit"
 description = "A dev log of booting Apple's XNU kernel and the real tvOS 26.4 user interface on a Raspberry Pi 4, first in QEMU and then on the board under my TV, by steering Claude Code and Codex."
 tags = ["rpi-xnu-tvos", "xnu", "tvos", "raspberry-pi", "qemu", "reverse-engineering", "ai-agents", "dev-log"]

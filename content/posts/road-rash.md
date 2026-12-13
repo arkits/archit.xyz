@@ -1,6 +1,7 @@
 +++
 title = "Road Rash: Six Weeks, Five Agents, One 1996 EXE"
 date = "2026-11-22"
+thumbnail = "/img/road-rash/start.jpg"
 author = "Archit"
 description = "A dev log of porting the Windows 95 Road Rash to native C++ on macOS, Android, Linux, Windows and the browser, mostly by directing a crowd of AI coding agents."
 tags = ["road-rash", "reverse-engineering", "c++", "sdl3", "webassembly", "ai-agents", "retro", "dev-log"]

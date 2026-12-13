@@ -1,6 +1,7 @@
 +++
 title = "Tandem: My Phone on My Mac, in a Weekend"
 date = "2026-12-05"
+thumbnail = "/img/tandem/messages.png"
 author = "Archit"
 description = "Building a KDE Connect client for macOS in Rust and GPUI with Claude Code. Inverted TLS, an RCS side door through Google Messages, five tries at a Google sign-in, and a spam filter that hid my friends."
 tags = ["tandem", "rust", "gpui", "kde-connect", "macos", "ai-agents", "dev-log"]

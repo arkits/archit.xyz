@@ -1,6 +1,7 @@
 +++
 title = "onhub-web: A Raspberry Pi That Watches My Wifi"
 date = "2021-02-09"
+thumbnail = "/img/onhub-web/web-ui.jpg"
 author = "Archit"
 description = "Three weeks in January 2021 spent pulling per-device traffic out of Google Wifi's private API, once a second, into SQLite, Prometheus and Grafana."
 tags = ["networking", "observability", "prometheus", "grafana", "react", "golang", "raspberry-pi"]

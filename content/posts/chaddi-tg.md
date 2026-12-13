@@ -1,6 +1,7 @@
 +++
 title = "chaddi-tg: Seven Years of a Group Chat Bot"
 date = "2026-12-01"
+thumbnail = "/img/chaddi-tg/commits.svg"
 author = "Archit"
 description = "A Telegram bot that has lived in my friends' group chat since 2019. A fake currency, a spaCy-powered mom joke generator, a dice game that mutes people, an AI that can read ten million old messages, and the agents that maintain it now."
 tags = ["chaddi-tg", "telegram", "python", "spacy", "postgres", "ai-agents", "dev-log"]

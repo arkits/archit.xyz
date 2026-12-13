@@ -1,6 +1,7 @@
 +++
 title = "FLYBY2: Four Tries at a 90s Screensaver"
 date = "2026-12-08"
+thumbnail = "/img/flyby/classic.jpg"
 author = "Archit"
 description = "Three ports of Soji Yamakawa's FLYBY2 that looked right and weren't, then a Rust port that matches the original C bit for bit, and a flight sim built around it."
 tags = ["flyby", "rust", "webgpu", "wasm", "retro", "ai-agents", "dev-log"]

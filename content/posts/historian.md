@@ -1,6 +1,7 @@
 +++
 title = "Historian: Six Years, Three Rewrites, One Table"
 date = "2026-02-18"
+thumbnail = "/img/historian/dashboard.jpg"
 author = "Archit"
 description = "Historian collects what I read, like and listen to into one searchable timeline. It started in the 2020 lockdown, got rebuilt in 2022, and was thrown out and rewritten in 2026. The table it writes to has barely changed."
 tags = ["historian", "typescript", "bun", "postgres", "full-text-search", "browser-extension", "dev-log"]

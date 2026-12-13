@@ -1,6 +1,7 @@
 +++
 title = "moonlight-rs: a game-streaming client and host in one week of Rust"
 date = "2026-11-30"
+thumbnail = "/img/moonlight-rs/client-hosts.jpg"
 author = "Archit"
 description = "Notes from rebuilding the Moonlight client, a Sunshine-compatible host and a WebRTC browser client in Rust, mostly by directing Claude Code."
 tags = ["moonlight-rs", "rust", "game-streaming", "gpui", "webrtc", "ai-agents", "dev-log"]

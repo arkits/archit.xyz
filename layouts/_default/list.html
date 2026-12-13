@@ -22,7 +22,7 @@
       </header>
 
       {{ $cover := "" }}
-      {{ with .Params.cover }}{{ $cover = . | relURL }}{{ end }}
+      {{ with .Params.thumbnail | default .Params.cover }}{{ $cover = . | relURL }}{{ end }}
       <div class="card-body{{ if $cover }} has-media{{ end }}">
         <div class="card-text">
           <h3 class="card-title post-card-title">
