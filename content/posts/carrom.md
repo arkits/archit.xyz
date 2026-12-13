@@ -1,6 +1,6 @@
 +++
 title = "Carrom: The Physics Took an Evening, the Feel Took Two Weeks"
-date = "2026-12-13"
+date = "2026-08-16"
 thumbnail = "/img/carrom/hero.jpg"
 author = "Archit"
 description = "Building a 3D carrom game for the browser with Claude Code. A deterministic physics engine and a bot were done in one evening and never changed again. Everything after that was the camera, the wood grain, a menu that wouldn't come back, and teaching the bot to look like it was aiming."
