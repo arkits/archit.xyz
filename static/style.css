@@ -755,3 +755,81 @@ blockquote .highlight {
     padding-left: 1rem;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* View transitions between pages (Chrome/Edge 126+, Safari 18.2+).    */
+/* Other browsers just navigate as before.                            */
+/* ------------------------------------------------------------------ */
+
+@view-transition {
+  navigation: auto;
+}
+
+/* The logo and menu are the same on every page: keep them still while
+   the content below changes. */
+#logo-v {
+  view-transition-name: site-logo;
+}
+
+.header {
+  view-transition-name: site-menu;
+}
+
+/* A post's title and date carry the same name on its card in the list and
+   on the post page (set inline from layouts/partials/title-parts.html), so
+   they move into place instead of fading. */
+.vt-title {
+  display: inline-block;
+}
+
+.vt-title,
+.post-header-title {
+  view-transition-class: post-title;
+}
+
+.post-header-title {
+  width: fit-content;
+}
+
+.card-date,
+.post-header-meta time {
+  view-transition-class: post-date;
+}
+
+/* The title changes font and size between the two pages. Scale the
+   snapshots by height only, so the text grows without stretching. */
+::view-transition-old(*.post-title),
+::view-transition-new(*.post-title) {
+  height: 100%;
+  width: auto;
+}
+
+::view-transition-group(*.post-title),
+::view-transition-group(*.post-date) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Everything else: the old page fades out quickly, the new one fades in
+   with a slight rise. */
+::view-transition-old(root) {
+  animation: 160ms ease-in both vt-fade-out;
+}
+
+::view-transition-new(root) {
+  animation: 320ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both vt-rise-in;
+}
+
+@keyframes vt-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes vt-rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

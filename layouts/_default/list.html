@@ -14,10 +14,11 @@
       <h2 class="card-year"><span>{{ $year }}</span></h2>
       {{ $prevYear = $year }}
     {{ end }}
+    {{ $t := partial "title-parts.html" . }}
     <article class="card post-card">
       <header class="card-head">
         {{ if .Date }}
-          <time class="card-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "post-date" . }}</time>
+          <time class="card-date" datetime="{{ .Date.Format "2006-01-02" }}" style="view-transition-name: {{ $t.vt }}-date">{{ partial "post-date" . }}</time>
         {{ end }}
       </header>
 
@@ -26,7 +27,7 @@
       <div class="card-body{{ if $cover }} has-media{{ end }}">
         <div class="card-text">
           <h3 class="card-title post-card-title">
-            <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
+            <a href="{{ .RelPermalink }}"><span class="vt-title" style="view-transition-name: {{ $t.vt }}-title">{{ $t.title | markdownify }}</span>{{ if $t.split }}: {{ $t.subtitle | markdownify }}{{ end }}</a>
           </h3>
           {{ if .Description }}
             <p class="card-desc">{{ .Description | markdownify }}</p>

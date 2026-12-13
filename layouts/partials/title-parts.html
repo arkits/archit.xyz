@@ -1,0 +1,17 @@
+{{- /*
+  Splits "Title: Subtitle" on the first colon unless a subtitle is set
+  explicitly. Returns the parts plus a view-transition-name shared by the
+  post's card in the list and its header on the post page, so the title can
+  morph between the two.
+*/ -}}
+{{- $title := .Title -}}
+{{- $subtitle := .Params.subtitle -}}
+{{- $split := false -}}
+{{- if and (not $subtitle) (in .Title ": ") -}}
+  {{- $parts := split .Title ": " -}}
+  {{- $title = index $parts 0 -}}
+  {{- $subtitle = delimit (after 1 $parts) ": " -}}
+  {{- $split = true -}}
+{{- end -}}
+{{- $vt := printf "vt-%s" (anchorize .RelPermalink) -}}
+{{- return dict "title" $title "subtitle" $subtitle "split" $split "vt" $vt -}}
