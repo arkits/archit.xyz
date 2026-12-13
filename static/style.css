@@ -78,7 +78,7 @@ a:hover {
 
 img#logo-v {
   box-shadow: none !important;
-  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.28));
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55)) drop-shadow(0 12px 18px rgba(0, 0, 0, 0.75));
 }
 
 #archit-profile-img {
@@ -567,4 +567,186 @@ img {
   position: relative;
   left: 50%;
   transform: translateX(-50%);
+}
+
+/* Quotes: terminal input card */
+blockquote:not(.twitter-tweet) {
+  --q-tint: color-mix(in srgb, var(--accent) 7%, transparent);
+  position: relative;
+  margin: 2.25rem 0;
+  padding: 1.15rem 1.5rem 1.15rem 3.1rem;
+  border: none;
+  border-left: 2px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background:
+    linear-gradient(90deg, var(--q-tint), color-mix(in srgb, var(--accent) 2.5%, transparent) 70%),
+    #26272b;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 8px 24px -12px rgba(0, 0, 0, 0.55);
+  font-size: 0.96em;
+  line-height: 1.6;
+  color: color-mix(in srgb, currentColor 90%, transparent);
+}
+
+blockquote:not(.twitter-tweet)::before {
+  content: "\203A";
+  left: 1.2rem;
+  top: 1.02rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 1.25em;
+  line-height: 1.3;
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+blockquote:not(.twitter-tweet) p {
+  margin: 0 0 0.85em;
+}
+
+blockquote:not(.twitter-tweet) > :last-child {
+  margin-bottom: 0;
+}
+
+blockquote:not(.twitter-tweet) ul,
+blockquote:not(.twitter-tweet) ol {
+  margin: 0.4em 0 0.85em 2.5ch;
+}
+
+blockquote:not(.twitter-tweet) li {
+  margin: 0.15em 0;
+}
+
+blockquote:not(.twitter-tweet) code {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 684px) {
+  blockquote:not(.twitter-tweet) {
+    padding: 1rem 1.1rem 1rem 2.4rem;
+  }
+  blockquote:not(.twitter-tweet)::before {
+    left: 0.85rem;
+    top: 0.92rem;
+  }
+}
+
+/* Code blocks: same card language as quotes */
+.highlight {
+  --c-tint: color-mix(in srgb, var(--accent) 5%, transparent);
+  position: relative;
+  margin: 2.25rem 0;
+  border: none;
+  border-left: 2px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background:
+    linear-gradient(90deg, var(--c-tint), color-mix(in srgb, var(--accent) 1.5%, transparent) 70%),
+    #1b1c1f;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 8px 24px -12px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.highlight .code-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.9rem 0.55rem 1.2rem;
+  background: rgba(255, 255, 255, 0.025);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  line-height: 1;
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
+  color: #8b8f98;
+}
+
+.highlight .code-lang::before {
+  content: "\203A";
+  margin-right: 0.55em;
+  color: var(--accent);
+  font-size: 1.25em;
+  vertical-align: -0.06em;
+}
+
+.highlight .copy-button {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  background: transparent;
+  color: #8b8f98;
+  font: inherit;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: color 0.15s, border-color 0.15s, opacity 0.15s;
+}
+
+.highlight:hover .copy-button,
+.highlight .copy-button:focus-visible {
+  opacity: 1;
+}
+
+.highlight .copy-button:hover,
+.highlight .copy-button.is-copied {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.highlight pre,
+.highlight pre.chroma {
+  margin: 0;
+  padding: 1.1rem 1.4rem 1.15rem 1.2rem;
+  border: none;
+  border-radius: 0;
+  background: transparent !important;
+  font-size: 0.86rem !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.highlight pre code {
+  display: block;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: inherit !important;
+  line-height: 1.65 !important;
+}
+
+.highlight pre::-webkit-scrollbar {
+  height: 8px;
+}
+
+.highlight pre::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+/* Plain fenced blocks without a language */
+pre:not(.chroma) {
+  margin: 2.25rem 0;
+  padding: 1.1rem 1.4rem 1.15rem 1.2rem;
+  border: none;
+  border-left: 2px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: #1b1c1f !important;
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.55);
+  font-size: 0.86rem !important;
+}
+
+blockquote pre:not(.chroma),
+blockquote .highlight {
+  margin: 0.85em 0;
+}
+
+@media (max-width: 684px) {
+  .highlight pre,
+  .highlight pre.chroma,
+  pre:not(.chroma) {
+    padding: 0.95rem 1rem;
+  }
+  .highlight .code-title {
+    padding-left: 1rem;
+  }
 }
