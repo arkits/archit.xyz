@@ -777,12 +777,14 @@ blockquote .highlight {
 
 /* A post's title and date carry the same name on its card in the list and
    on the post page (set inline from layouts/partials/title-parts.html), so
-   they move into place instead of fading. */
+   they move into place instead of fading. Project cards that link to a
+   post share that post's title name (layouts/_default/projects.html). */
 .vt-title {
   display: inline-block;
 }
 
 .vt-title,
+.projects-page .card-title,
 .post-header-title {
   view-transition-class: post-title;
 }

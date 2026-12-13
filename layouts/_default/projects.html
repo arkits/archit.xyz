@@ -26,7 +26,15 @@
         {{ else }}
           <span class="card-icon card-icon-fallback" aria-hidden="true">{{ substr $p.name 0 1 }}</span>
         {{ end }}
-        <h3 class="card-title">{{ $p.name }}</h3>
+        {{- /* If the project links to its blog post, share that post's
+               view-transition-name so the name morphs into the post title. */ -}}
+        {{ $vt := "" }}
+        {{ range $p.links }}
+          {{ if and (not $vt) (hasPrefix .url "/posts/") }}
+            {{ with site.GetPage .url }}{{ $vt = (partial "title-parts.html" .).vt }}{{ end }}
+          {{ end }}
+        {{ end }}
+        <h3 class="card-title"{{ with $vt }} style="view-transition-name: {{ . }}-title"{{ end }}>{{ $p.name }}</h3>
         {{ with $p.status }}<span class="card-status">[{{ . }}]</span>{{ end }}
       </header>
 
