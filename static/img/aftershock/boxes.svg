@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>Aftershock's city is a list of boxes. Each box is four 32-bit words: its minimum corner and size on a grid of 1/640 of a metre, a material number from 0 to 127, and the number of the moving body it belongs to, if any. Cuts snap to a coarser 1.25 cm grid. The standing city holds up to 393,216 boxes, and loose debris starts with room for 524,288 and grows to 3,801,088.</title>
+  <rect width="960" height="470" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">The city is a list of boxes</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">No meshes for buildings. Every wall, sill, rail and sign letter is an axis-aligned box.</text>
+
+  <!-- facade -->
+  <g>
+    <rect x="40" y="96" width="380" height="330" fill="#2a2b2f"/>
+    <!-- floors -->
+    <g fill="#954f39">
+      <rect x="40" y="96" width="380" height="22"/>
+      <rect x="40" y="196" width="380" height="16"/>
+      <rect x="40" y="290" width="380" height="16"/>
+      <rect x="40" y="384" width="380" height="42"/>
+      <rect x="40" y="118" width="26" height="266"/>
+      <rect x="394" y="118" width="26" height="266"/>
+      <rect x="160" y="118" width="22" height="266"/>
+      <rect x="278" y="118" width="22" height="266"/>
+    </g>
+    <!-- windows -->
+    <g fill="#3d5b6b" stroke="#252c30" stroke-width="3">
+      <rect x="76" y="128" width="74" height="58"/><rect x="192" y="128" width="76" height="58"/><rect x="310" y="128" width="74" height="58"/>
+      <rect x="76" y="222" width="74" height="58"/><rect x="192" y="222" width="76" height="58"/><rect x="310" y="222" width="74" height="58"/>
+      <rect x="76" y="316" width="74" height="58"/><rect x="192" y="316" width="76" height="58"/><rect x="310" y="316" width="74" height="58"/>
+    </g>
+    <g fill="#d9cfba"><rect x="70" y="186" width="86" height="8"/><rect x="186" y="186" width="88" height="8"/><rect x="304" y="186" width="86" height="8"/>
+      <rect x="70" y="280" width="86" height="8"/><rect x="186" y="280" width="88" height="8"/><rect x="304" y="280" width="86" height="8"/></g>
+    <!-- crater: stepped cut -->
+    <path d="M250 196 H300 V206 H318 V222 H330 V250 H322 V270 H310 V290 H282 V300 H262 V290 H246 V272 H236 V246 H240 V222 H246 V206 H250 Z" fill="#202124"/>
+    <!-- loose pieces -->
+    <g fill="#954f39">
+      <rect x="342" y="252" width="10" height="7" transform="rotate(18 347 255)"/>
+      <rect x="360" y="270" width="7" height="6" transform="rotate(-25 363 273)"/>
+      <rect x="350" y="300" width="12" height="7" transform="rotate(40 356 303)"/>
+      <rect x="226" y="306" width="8" height="6" transform="rotate(-12 230 309)"/>
+      <rect x="370" y="236" width="6" height="5"/>
+    </g>
+    <g fill="#3d5b6b"><rect x="336" y="232" width="6" height="4" transform="rotate(30 339 234)"/><rect x="356" y="286" width="5" height="4"/></g>
+    <!-- grid hint over crater -->
+    <g stroke="#e0803f" stroke-opacity=".55" stroke-width="1">
+      <path d="M236 206 V300 M246 206 V300 M256 206 V300 M266 206 V300 M276 206 V300 M286 206 V300 M296 206 V300 M306 206 V300 M316 206 V300 M326 206 V300"/>
+      <path d="M232 206 H334 M232 216 H334 M232 226 H334 M232 236 H334 M232 246 H334 M232 256 H334 M232 266 H334 M232 276 H334 M232 286 H334 M232 296 H334"/>
+    </g>
+    <text x="230" y="448" fill="#e0803f" font-size="12">cuts snap to a 1.25 cm grid</text>
+  </g>
+
+  <!-- word layout -->
+  <text x="460" y="108" fill="#e6e6e6" font-size="14" font-weight="700">One box = 16 bytes</text>
+  <g font-size="12">
+    <rect x="460" y="122" width="110" height="46" rx="5" fill="#2a2b2f" stroke="#539bf5" stroke-opacity=".6"/>
+    <text x="472" y="142" fill="#e6e6e6">x</text><text x="472" y="159" fill="#a0a4ab">min | size</text>
+    <rect x="576" y="122" width="110" height="46" rx="5" fill="#2a2b2f" stroke="#539bf5" stroke-opacity=".6"/>
+    <text x="588" y="142" fill="#e6e6e6">y</text><text x="588" y="159" fill="#a0a4ab">min | size</text>
+    <rect x="692" y="122" width="110" height="46" rx="5" fill="#2a2b2f" stroke="#539bf5" stroke-opacity=".6"/>
+    <text x="704" y="142" fill="#e6e6e6">z</text><text x="704" y="159" fill="#a0a4ab">min | size</text>
+    <rect x="808" y="122" width="122" height="46" rx="5" fill="#2d2520" stroke="#e0803f"/>
+    <text x="820" y="142" fill="#e6e6e6">flags</text><text x="820" y="159" fill="#a0a4ab">body | mat</text>
+    <text x="460" y="190" fill="#a0a4ab">Positions in 1/640 m. Material in 7 bits,</text>
+    <text x="460" y="208" fill="#a0a4ab">a body index in 13 more (0 = still standing).</text>
+  </g>
+
+  <text x="460" y="250" fill="#e6e6e6" font-size="14" font-weight="700">Budgets in spans.js</text>
+  <g font-size="12">
+    <text x="460" y="276" fill="#a0a4ab">standing boxes</text><text x="930" y="276" fill="#e6e6e6" text-anchor="end">393,216</text>
+    <text x="460" y="298" fill="#a0a4ab">loose debris at start</text><text x="930" y="298" fill="#e6e6e6" text-anchor="end">524,288</text>
+    <text x="460" y="320" fill="#a0a4ab">loose debris, maximum</text><text x="930" y="320" fill="#e6e6e6" text-anchor="end">3,801,088</text>
+    <text x="460" y="342" fill="#a0a4ab">glass panes</text><text x="930" y="342" fill="#e6e6e6" text-anchor="end">131,072</text>
+    <text x="460" y="364" fill="#a0a4ab">tree canopy rows</text><text x="930" y="364" fill="#e6e6e6" text-anchor="end">81,920</text>
+    <path d="M460 382 H930" stroke="#3a3c41"/>
+    <text x="460" y="406" fill="#a0a4ab">The GPU reads the same words the</text>
+    <text x="460" y="424" fill="#a0a4ab">simulation writes: cityFxSolids, cityFxLoose.</text>
+  </g>
+</svg>

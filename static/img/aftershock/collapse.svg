@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>What one rocket sets off. The impact cuts boxes on the 1.25 cm grid. Pieces that come free become rigid bodies whose mass is material density times volume, with friction and bounce from a per-pair material table. Each material also gives off a share of fine dust, which becomes one of up to 512 dust jets in a 128 by 48 by 96 air grid that knows where the walls are; the dust drifts and settles into a dust bed. Lighting follows the damage: blockers are voxelised into a 128 by 48 by 128 field for bounced light, shadow maps redraw what moves and what broke, and glass panes feed the reflection passes.</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6c717b"/></marker>
+  </defs>
+  <rect width="960" height="540" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">What one rocket sets off</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">Every system reads the same box list, so damage shows up everywhere at once.</text>
+
+  <g font-size="12">
+    <rect x="30" y="92" width="200" height="104" rx="8" fill="#2d2520" stroke="#e0803f"/>
+    <text x="46" y="118" fill="#e6e6e6" font-size="14" font-weight="700">Impact</text>
+    <text x="46" y="140" fill="#a0a4ab">split, subtract and</text>
+    <text x="46" y="158" fill="#a0a4ab">re-weld box runs on</text>
+    <text x="46" y="176" fill="#a0a4ab">the 1.25 cm cut grid</text>
+
+    <path d="M234 144 H282" stroke="#6c717b" stroke-width="1.6" marker-end="url(#a)"/>
+
+    <rect x="290" y="92" width="300" height="104" rx="8" fill="#2a2b2f" stroke="#e0803f" stroke-opacity=".5"/>
+    <text x="306" y="118" fill="#e6e6e6" font-size="14" font-weight="700">Loose bodies</text>
+    <text x="306" y="140" fill="#a0a4ab">mass = density × volume</text>
+    <text x="306" y="158" fill="#a0a4ab">friction = √(μa·μb), bounce blended</text>
+    <text x="306" y="176" fill="#a0a4ab">gravity 9.81, bodies wake and sleep</text>
+
+    <path d="M594 144 H642" stroke="#6c717b" stroke-width="1.6" marker-end="url(#a)"/>
+
+    <rect x="650" y="92" width="280" height="104" rx="8" fill="#2a2b2f" stroke="#e0803f" stroke-opacity=".5"/>
+    <text x="666" y="118" fill="#e6e6e6" font-size="14" font-weight="700">Rubble</text>
+    <text x="666" y="140" fill="#a0a4ab">chips, spalls and clasts;</text>
+    <text x="666" y="158" fill="#a0a4ab">gravel and scree banks;</text>
+    <text x="666" y="176" fill="#a0a4ab">things on top land on it</text>
+
+    <!-- dust row -->
+    <path d="M440 200 V236" stroke="#6c717b" stroke-width="1.6" marker-end="url(#a)"/>
+    <rect x="30" y="244" width="900" height="110" rx="8" fill="#2a2a24" stroke="#c9b27a" stroke-opacity=".6"/>
+    <text x="46" y="270" fill="#c9b27a" font-size="14" font-weight="700">Dust</text>
+    <text x="46" y="294" fill="#a0a4ab">each material has a dust value: plaster, drywall and stucco 1.55, timber, oak and asphalt 0.19</text>
+    <text x="46" y="314" fill="#a0a4ab">→ up to 512 dust jets → a 128×48×96 air grid with the city's walls in it</text>
+    <text x="46" y="334" fill="#a0a4ab">→ the cloud drifts on the breeze around the walls, then settles into a dust bed on the ground</text>
+
+    <!-- light row -->
+    <path d="M440 358 V394" stroke="#6c717b" stroke-width="1.6" marker-end="url(#a)"/>
+    <rect x="30" y="402" width="290" height="110" rx="8" fill="#1f2a38" stroke="#539bf5"/>
+    <text x="46" y="428" fill="#e6e6e6" font-size="14" font-weight="700">Bounced light</text>
+    <text x="46" y="450" fill="#a0a4ab">"Voxelise light blockers"</text>
+    <text x="46" y="468" fill="#a0a4ab">into 128×48×128, then</text>
+    <text x="46" y="486" fill="#a0a4ab">"Diffuse interreflection"</text>
+
+    <rect x="335" y="402" width="290" height="110" rx="8" fill="#1f2a38" stroke="#539bf5"/>
+    <text x="351" y="428" fill="#e6e6e6" font-size="14" font-weight="700">Shadows</text>
+    <text x="351" y="450" fill="#a0a4ab">"What moves in the sun"</text>
+    <text x="351" y="468" fill="#a0a4ab">"Broken stone in the sun"</text>
+    <text x="351" y="486" fill="#a0a4ab">near, wide and skyline maps</text>
+
+    <rect x="640" y="402" width="290" height="110" rx="8" fill="#1f2a38" stroke="#539bf5"/>
+    <text x="656" y="428" fill="#e6e6e6" font-size="14" font-weight="700">Reflections</text>
+    <text x="656" y="450" fill="#a0a4ab">pick the big glass planes,</text>
+    <text x="656" y="468" fill="#a0a4ab">re-render "Glass across</text>
+    <text x="656" y="486" fill="#a0a4ab">the street" from a mirror</text>
+  </g>
+</svg>

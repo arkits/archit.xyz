@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="IBM Plex Mono, ui-monospace, Menlo, Consolas, monospace">
+  <title>A frame of Aftershock in the game's own pass names. Sun: what stands in the sun, what moves in the sun, broken stone in the sun, sunlight across the skyline. Bounce: voxelise light blockers, light emitting surfaces, diffuse interreflection. Mirrors: road reflections, glass across the avenue, glass across the street. Scene: drawn into an rg11b10ufloat target with a 32-bit depth buffer. Tone: exposure metering, exposure, bloom bright parts, bloom shrink, bloom spread. Out: final picture, smooth edges, onto the screen. All on WebGPU in WGSL.</title>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6c717b"/></marker>
+  </defs>
+  <rect width="960" height="430" rx="10" fill="#202124"/>
+  <text x="30" y="40" fill="#e6e6e6" font-size="18" font-weight="700">A frame, in the game's own words</text>
+  <text x="30" y="64" fill="#a0a4ab" font-size="13">Pass labels copied from the shipped modules. WebGPU and WGSL throughout.</text>
+
+  <g font-size="12">
+    <rect x="30" y="90" width="230" height="150" rx="8" fill="#2d2520" stroke="#e0803f"/>
+    <text x="44" y="114" fill="#e0803f" font-weight="700">SUN</text>
+    <text x="44" y="138" fill="#a0a4ab">What stands in the sun</text>
+    <text x="44" y="158" fill="#a0a4ab">What moves in the sun</text>
+    <text x="44" y="178" fill="#a0a4ab">Broken stone in the sun</text>
+    <text x="44" y="198" fill="#a0a4ab">Crowns in the sun</text>
+    <text x="44" y="218" fill="#a0a4ab">Sunlight across the skyline</text>
+
+    <rect x="272" y="90" width="200" height="150" rx="8" fill="#2a2b2f" stroke="#e0803f" stroke-opacity=".5"/>
+    <text x="286" y="114" fill="#e0803f" font-weight="700">BOUNCE</text>
+    <text x="286" y="138" fill="#a0a4ab">Voxelise light blockers</text>
+    <text x="286" y="158" fill="#a0a4ab">Light emitting surfaces</text>
+    <text x="286" y="178" fill="#a0a4ab">Diffuse interreflection</text>
+
+    <rect x="484" y="90" width="208" height="150" rx="8" fill="#2a2b2f" stroke="#e0803f" stroke-opacity=".5"/>
+    <text x="498" y="114" fill="#e0803f" font-weight="700">MIRRORS</text>
+    <text x="498" y="138" fill="#a0a4ab">Road reflections</text>
+    <text x="498" y="158" fill="#a0a4ab">Glass across the avenue</text>
+    <text x="498" y="178" fill="#a0a4ab">Glass across the street</text>
+
+    <rect x="704" y="90" width="226" height="150" rx="8" fill="#2a2b2f" stroke="#e0803f" stroke-opacity=".5"/>
+    <text x="719" y="114" fill="#e0803f" font-weight="700">AIR</text>
+    <text x="719" y="138" fill="#a0a4ab">Air passing through</text>
+    <text x="719" y="156" fill="#a0a4ab">the crowns (tree wind)</text>
+    <text x="719" y="180" fill="#a0a4ab">dust and ash in a</text>
+    <text x="719" y="198" fill="#a0a4ab">128×48×96 grid</text>
+
+    <path d="M480 246 V270" stroke="#6c717b" stroke-width="1.6" marker-end="url(#f)"/>
+
+    <rect x="30" y="276" width="270" height="124" rx="8" fill="#1f2a38" stroke="#539bf5"/>
+    <text x="44" y="300" fill="#539bf5" font-weight="700">SCENE</text>
+    <text x="44" y="324" fill="#a0a4ab">HDR target, rg11b10ufloat</text>
+    <text x="44" y="344" fill="#a0a4ab">depth32float</text>
+    <text x="44" y="364" fill="#a0a4ab">poses blended between</text>
+    <text x="44" y="382" fill="#a0a4ab">simulation ticks</text>
+
+    <path d="M304 338 H336" stroke="#6c717b" stroke-width="1.6" marker-end="url(#f)"/>
+
+    <rect x="340" y="276" width="270" height="124" rx="8" fill="#1f2a38" stroke="#539bf5"/>
+    <text x="354" y="300" fill="#539bf5" font-weight="700">TONE</text>
+    <text x="354" y="324" fill="#a0a4ab">exposure metering</text>
+    <text x="354" y="344" fill="#a0a4ab">exposure</text>
+    <text x="354" y="364" fill="#a0a4ab">bloom bright parts, shrink</text>
+    <text x="354" y="382" fill="#a0a4ab">at 1/4, 1/16, 1/64, spread</text>
+
+    <path d="M614 338 H646" stroke="#6c717b" stroke-width="1.6" marker-end="url(#f)"/>
+
+    <rect x="650" y="276" width="280" height="124" rx="8" fill="#1f2a38" stroke="#539bf5"/>
+    <text x="664" y="300" fill="#539bf5" font-weight="700">OUT</text>
+    <text x="664" y="324" fill="#a0a4ab">final picture</text>
+    <text x="664" y="344" fill="#a0a4ab">final picture, smooth edges</text>
+    <text x="664" y="364" fill="#a0a4ab">onto the screen</text>
+  </g>
+</svg>
